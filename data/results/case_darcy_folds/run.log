@@ -1,0 +1,37 @@
+data (10000, 1024) (10000, 1024)
+fold 0 seed 0 done  q(.05)=0.0453  field@.05=[0.9541982421875, 0.9541982421875, 0.9541982421875]
+fold 0 seed 1 done  q(.05)=0.0443  field@.05=[0.953689453125, 0.953689453125, 0.953689453125]
+fold 1 seed 0 done  q(.05)=0.0466  field@.05=[0.95041015625, 0.95041015625, 0.95041015625]
+fold 1 seed 1 done  q(.05)=0.0475  field@.05=[0.95074609375, 0.95074609375, 0.95074609375]
+fold 2 seed 0 done  q(.05)=0.0486  field@.05=[0.95680615234375, 0.95680615234375, 0.95680615234375]
+fold 2 seed 1 done  q(.05)=0.0489  field@.05=[0.95629833984375, 0.95629833984375, 0.95629833984375]
+fold 3 seed 0 done  q(.05)=0.0447  field@.05=[0.9461220703125, 0.9461220703125, 0.9461220703125]
+fold 3 seed 1 done  q(.05)=0.0446  field@.05=[0.94633544921875, 0.94633544921875, 0.94633544921875]
+fold 4 seed 0 done  q(.05)=0.0408  field@.05=[0.9423349609375, 0.9423349609375, 0.9423349609375]
+fold 4 seed 1 done  q(.05)=0.0416  field@.05=[0.94287744140625, 0.94287744140625, 0.94287744140625]
+Traceback (most recent call last):
+  File "D:\Paper\FEM\04_prototype\code\case_darcy_folds.py", line 301, in <module>
+    main()
+  File "D:\Paper\FEM\04_prototype\code\case_darcy_folds.py", line 227, in main
+    _write_summary(df, cdf, pooled, n)
+  File "D:\Paper\FEM\04_prototype\code\case_darcy_folds.py", line 289, in _write_summary
+    A(f"- Original 2k single-split reported crossing ≈ 0.050 with ±1.3pp noise. "
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unsupported format string passed to NoneType.__format__
+postprocess: loaded 10 prediction sets
+
+=== max gap_pp by alpha (pooled 10k, seed0) ===
+  alpha=0.08     field=942.7132 prop=0.8562 dir=0.9018 gap=+4.560
+  alpha=0.07     field=952.7549 prop=0.8715 dir=0.9018 gap=+3.030
+  alpha=0.06     field=962.8299 prop=0.8876 dir=0.9018 gap=+1.420
+  alpha=0.05     field=972.7737 prop=0.9019 dir=0.9018 gap=-0.010
+  alpha=0.04     field=982.6430 prop=0.9157 dir=0.9018 gap=-1.390
+  alpha=0.03     field=992.9075 prop=0.9309 dir=0.9018 gap=-2.910
+  alpha=0.02     field=1003.3468 prop=0.9459 dir=0.9018 gap=-4.410
+  alpha=0.01     field=1013.8094 prop=0.9657 dir=0.9018 gap=-6.390
+  alpha=0.005    field=1019.0191 prop=0.9785 dir=0.9018 gap=-7.670
+  alpha=0.001    field=1022.9681 prop=0.9928 dir=0.9018 gap=-9.100
+  alpha=0.0005   field=1023.4413 prop=0.9953 dir=0.9018 gap=-9.350
+  alpha=0.0001   field=1023.8428 prop=0.9985 dir=0.9018 gap=-9.670
+crossing max range: 0.04667 - 0.05481 ; pooled: 0.05006993006993007
+elapsed 63 s

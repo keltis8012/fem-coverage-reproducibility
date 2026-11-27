@@ -1,0 +1,63 @@
+[data] psi13 Xtr=(60000, 784) Y=(60000, 13) m=13 fit/val/cal=51000/4500/4500 test=10000 (0.2s)
+[train] ep1/10 mse=2.1340e-02 2.13s
+[train] ep2/10 mse=5.9098e-03 2.04s
+[train] ep3/10 mse=4.5966e-03 1.88s
+[train] ep4/10 mse=3.8314e-03 1.86s
+[train] ep5/10 mse=3.2043e-03 1.84s
+[train] ep6/10 mse=2.8882e-03 1.93s
+[train] ep7/10 mse=2.5949e-03 1.72s
+[train] ep8/10 mse=2.4037e-03 2.15s
+[train] ep9/10 mse=2.2482e-03 1.87s
+[train] ep10/10 mse=2.1255e-03 1.83s
+[splitcp] q=0.1209 field_cov=0.9501 qoi_prop_cov=0.5741
+[qoi-direct] q=0.2189 cov=0.9044 (target 0.90)
+[mc] gauss95 field=0.9367 | +cp field=0.9490 qoi=0.9588
+{
+  "data": "psi13",
+  "m": 13,
+  "params_M": 0.270093,
+  "seed": 0,
+  "epochs": 10,
+  "batch": 128,
+  "alpha_field": 0.05,
+  "alpha_q": 0.1,
+  "device": "cuda",
+  "torch": "2.14.1+cu126",
+  "epoch_s_mean": 1.9025531609853108,
+  "train_s": 19.257002592086792,
+  "peak_gpu_GB": 0.02285824,
+  "n_fit": 51000,
+  "n_cal": 4500,
+  "n_test": 10000,
+  "infer_s": 0.07547760009765625,
+  "point_mse_norm": 0.0028069561813026667,
+  "splitcp_field_cal": {
+    "cov_field": 0.950123076923077,
+    "cov_qoi_prop": 0.5741,
+    "width_field": 0.24176575243473053,
+    "width_qoi": 0.24176569283008575,
+    "q": 0.12088286876678467
+  },
+  "qoi_direct_cp": {
+    "cov_qoi_direct": 0.9044,
+    "q": 0.21894288063049316,
+    "alpha_q": 0.1
+  },
+  "mc_infer_s": 0.9983396530151367,
+  "mc_gauss95": {
+    "cov_field": 0.9367076923076924,
+    "cov_qoi_prop": 0.9448,
+    "width_field": 0.09567122161388397,
+    "width_qoi": 0.32705265283584595
+  },
+  "mc_plus_cp": {
+    "cov_field": 0.9490461538461539,
+    "cov_qoi_prop": 0.9588,
+    "width_field": 0.10440980643033981,
+    "width_qoi": 0.3569256365299225,
+    "q": 2.139026165008545
+  },
+  "coverage_transfer_gap_pp": 33.029999999999994,
+  "kappa_ub_alpha_ratio": 2.0
+}
+[done] D:\Paper\FEM\04_prototype\results\smoke_psi13.json

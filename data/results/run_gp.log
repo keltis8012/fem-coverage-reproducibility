@@ -1,0 +1,11 @@
+D:\install\anaconda\envs\uqbench\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[data] X=(10000, 784) Y=(10000, 784) (1.1s)
+[pca] K=32 解释方差 98.55% (0.8s)
+[gp] it1/6 loss=0.0991 137.58s peak=3.613GB
+[gp] it2/6 loss=0.0638 132.89s peak=3.613GB
+[gp] it3/6 loss=0.0477 137.44s peak=3.613GB
+[gp] it4/6 loss=0.0424 131.55s peak=3.613GB
+[gp] it5/6 loss=0.0407 125.70s peak=3.613GB
+[gp] it6/6 loss=0.0398 125.78s peak=3.613GB
+[gp][summary] iters=6 per_iter_mean=131.83s train_total=791.0s peak_gpu=3.613GB K=32 M=1024 n=8000

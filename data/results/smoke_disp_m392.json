@@ -1,0 +1,48 @@
+{
+  "data": "disp_m392",
+  "m": 392,
+  "params_M": 0.367496,
+  "seed": 0,
+  "epochs": 10,
+  "batch": 128,
+  "alpha_field": 0.05,
+  "alpha_q": 0.1,
+  "device": "cuda",
+  "torch": "2.14.1+cu126",
+  "epoch_s_mean": 1.8712726963890924,
+  "train_s": 18.972466230392456,
+  "peak_gpu_GB": 0.025194496,
+  "n_fit": 51000,
+  "n_cal": 4500,
+  "n_test": 10000,
+  "infer_s": 0.10883188247680664,
+  "point_mse_norm": 0.001612118212506175,
+  "splitcp_field_cal": {
+    "cov_field": 0.9518155612244898,
+    "cov_qoi_prop": 0.9938,
+    "width_field": 0.1687820851802826,
+    "width_qoi": 0.16878128051757812,
+    "q": 0.08439072966575623
+  },
+  "qoi_direct_cp": {
+    "cov_qoi_direct": 0.8993,
+    "q": 0.04863762855529785,
+    "alpha_q": 0.1
+  },
+  "mc_infer_s": 2.6364829540252686,
+  "mc_gauss95": {
+    "cov_field": 0.9144502551020408,
+    "cov_qoi_prop": 0.9993,
+    "width_field": 0.1344231367111206,
+    "width_qoi": 0.26023635268211365
+  },
+  "mc_plus_cp": {
+    "cov_field": 0.9520372448979592,
+    "cov_qoi_prop": 1.0,
+    "width_field": 0.16429740190505981,
+    "width_qoi": 0.31816548109054565,
+    "q": 2.3955931663513184
+  },
+  "coverage_transfer_gap_pp": -9.450000000000003,
+  "kappa_ub_alpha_ratio": 2.0
+}

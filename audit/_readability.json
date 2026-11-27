@@ -1,0 +1,155 @@
+{
+ "rows": [
+  {
+   "name": "118526",
+   "words": 10028,
+   "sents": 398,
+   "paras": 66,
+   "sent_mean": 25.175879396984925,
+   "sent_sd": 11.338076601019264,
+   "pct_gt40": 8.291457286432161,
+   "pct_lt8": 2.512562814070352,
+   "para_mean": 151.93939393939394,
+   "para_median": 130.5,
+   "para_sd": 99.37926720975479,
+   "pct_para_gt250": 16.666666666666668,
+   "nomin_per_k": 47.1679297965696,
+   "passive_pct": 27.1356783919598,
+   "comma_per_sent": 1.3718592964824121,
+   "relpron_per_sent": 0.30402010050251255,
+   "subord_per_sent": 0.41959798994974873,
+   "nest_index": 0.7236180904522613,
+   "pct_sent_gt2rel": 3.2663316582914574
+  },
+  {
+   "name": "118159",
+   "words": 6793,
+   "sents": 297,
+   "paras": 90,
+   "sent_mean": 22.855218855218855,
+   "sent_sd": 10.977291284374365,
+   "pct_gt40": 4.713804713804714,
+   "pct_lt8": 3.367003367003367,
+   "para_mean": 75.47777777777777,
+   "para_median": 68.5,
+   "para_sd": 39.056434319179665,
+   "pct_para_gt250": 0.0,
+   "nomin_per_k": 50.64036508170175,
+   "passive_pct": 26.936026936026938,
+   "comma_per_sent": 1.2727272727272727,
+   "relpron_per_sent": 0.3333333333333333,
+   "subord_per_sent": 0.2760942760942761,
+   "nest_index": 0.6094276094276094,
+   "pct_sent_gt2rel": 7.070707070707071
+  },
+  {
+   "name": "118449",
+   "words": 8129,
+   "sents": 257,
+   "paras": 71,
+   "sent_mean": 31.595330739299612,
+   "sent_sd": 17.638822851404186,
+   "pct_gt40": 24.90272373540856,
+   "pct_lt8": 1.9455252918287937,
+   "para_mean": 114.49295774647888,
+   "para_median": 100,
+   "para_sd": 65.44170037208511,
+   "pct_para_gt250": 5.633802816901408,
+   "nomin_per_k": 43.17874277278878,
+   "passive_pct": 33.0739299610895,
+   "comma_per_sent": 1.8793774319066148,
+   "relpron_per_sent": 0.6070038910505836,
+   "subord_per_sent": 0.6536964980544747,
+   "nest_index": 1.2607003891050583,
+   "pct_sent_gt2rel": 15.17509727626459
+  },
+  {
+   "name": "ours (v2)",
+   "words": 7234,
+   "sents": 310,
+   "paras": 78,
+   "sent_mean": 23.316129032258065,
+   "sent_sd": 11.924631509128991,
+   "pct_gt40": 9.67741935483871,
+   "pct_lt8": 6.451612903225806,
+   "para_mean": 92.74358974358974,
+   "para_median": 84.5,
+   "para_sd": 52.16306677939565,
+   "pct_para_gt250": 0.0,
+   "nomin_per_k": 30.273707492397016,
+   "passive_pct": 33.225806451612904,
+   "comma_per_sent": 1.5064516129032257,
+   "relpron_per_sent": 0.5935483870967742,
+   "subord_per_sent": 0.3774193548387097,
+   "nest_index": 0.9709677419354839,
+   "pct_sent_gt2rel": 12.258064516129032
+  }
+ ],
+ "terms": [
+  {
+   "term": "m_eff",
+   "found": true,
+   "pos": 14238,
+   "section": "2.3 Effective sites, the crossing and identifiability",
+   "para_index": 25,
+   "cues": [
+    "we write",
+    "where",
+    "is the",
+    "read off"
+   ],
+   "defined_in_sentence": true
+  },
+  {
+   "term": "kappa",
+   "found": true,
+   "pos": 14536,
+   "section": "2.3 Effective sites, the crossing and identifiability",
+   "para_index": 25,
+   "cues": [
+    "we write",
+    "is defined",
+    "where",
+    "is the",
+    "read off",
+    "is a"
+   ],
+   "defined_in_sentence": true
+  },
+  {
+   "term": "split conformal",
+   "found": true,
+   "pos": 18411,
+   "section": "3.2 Surrogate and calibration rules",
+   "para_index": 34,
+   "cues": [
+    "where",
+    "is the",
+    "is a"
+   ],
+   "defined_in_sentence": false
+  },
+  {
+   "term": "coverage",
+   "found": true,
+   "pos": 189,
+   "section": "Abstract",
+   "para_index": 0,
+   "cues": [],
+   "defined_in_sentence": false
+  },
+  {
+   "term": "propagated",
+   "found": true,
+   "pos": 12068,
+   "section": "2.2 Propagating a field interval versus calibrating the functional",
+   "para_index": 20,
+   "cues": [
+    "is the",
+    "read off",
+    "is a"
+   ],
+   "defined_in_sentence": true
+  }
+ ]
+}

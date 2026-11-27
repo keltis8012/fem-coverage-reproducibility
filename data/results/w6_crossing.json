@@ -1,0 +1,181 @@
+{
+ "_note": "Regenerated from w6_final.csv. Supersedes the earlier version whose kappa_hat used cov_simultaneous_allpix (invalid for the QoI criterion). Do not reuse old values 0.009011/11.097.",
+ "_p_source_col": "cov_qoi_propagated",
+ "_interpolation": "log-linear in (ln(1-alpha), ln p)",
+ "mechmnist_dispY|max": {
+  "alpha_star": "NA",
+  "kappa_hat": "NA",
+  "no_crossing": "true",
+  "gap_direction": "over",
+  "width_ratio_at_0.05": "1.755",
+  "rows": [
+   [
+    0.0001,
+    1.0,
+    0.9017
+   ],
+   [
+    0.0005,
+    1.0,
+    0.9017
+   ],
+   [
+    0.001,
+    1.0,
+    0.9017
+   ],
+   [
+    0.01,
+    0.9991,
+    0.9017
+   ],
+   [
+    0.05,
+    0.9914,
+    0.9017
+   ],
+   [
+    0.06,
+    0.9883,
+    0.9017
+   ],
+   [
+    0.08,
+    0.9784,
+    0.9017
+   ]
+  ]
+ },
+ "mechmnist_dispY|integral": {
+  "alpha_star": "NA",
+  "kappa_hat": "NA",
+  "no_crossing": "true",
+  "gap_direction": "trivial",
+  "width_ratio_at_0.05": "2.953",
+  "rows": [
+   [
+    0.0001,
+    1.0,
+    0.9061
+   ],
+   [
+    0.0005,
+    1.0,
+    0.9061
+   ],
+   [
+    0.001,
+    0.9999,
+    0.9061
+   ],
+   [
+    0.01,
+    0.999,
+    0.9061
+   ],
+   [
+    0.05,
+    0.9976,
+    0.9061
+   ],
+   [
+    0.06,
+    0.9973,
+    0.9061
+   ],
+   [
+    0.08,
+    0.9951,
+    0.9061
+   ]
+  ]
+ },
+ "mechmnist_psi|max": {
+  "alpha_star": "0.0095752",
+  "kappa_hat": "10.9507",
+  "no_crossing": "false",
+  "gap_direction": "under",
+  "width_ratio_at_0.05": "0.591",
+  "rows": [
+   [
+    0.0001,
+    0.9993,
+    0.9018
+   ],
+   [
+    0.0005,
+    0.9948,
+    0.9018
+   ],
+   [
+    0.001,
+    0.9887,
+    0.9018
+   ],
+   [
+    0.01,
+    0.8958,
+    0.9018
+   ],
+   [
+    0.05,
+    0.5808,
+    0.9018
+   ],
+   [
+    0.06,
+    0.5203,
+    0.9018
+   ],
+   [
+    0.08,
+    0.4209,
+    0.9018
+   ]
+  ]
+ },
+ "mechmnist_psi|integral": {
+  "alpha_star": "NA",
+  "kappa_hat": "NA",
+  "no_crossing": "true",
+  "gap_direction": "trivial",
+  "width_ratio_at_0.05": "4.229",
+  "rows": [
+   [
+    0.0001,
+    1.0,
+    0.8979
+   ],
+   [
+    0.0005,
+    1.0,
+    0.8979
+   ],
+   [
+    0.001,
+    1.0,
+    0.8979
+   ],
+   [
+    0.01,
+    1.0,
+    0.8979
+   ],
+   [
+    0.05,
+    1.0,
+    0.8979
+   ],
+   [
+    0.06,
+    0.9999,
+    0.8979
+   ],
+   [
+    0.08,
+    0.9998,
+    0.8979
+   ]
+  ]
+ }
+}

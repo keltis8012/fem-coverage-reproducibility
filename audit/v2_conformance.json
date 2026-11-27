@@ -1,0 +1,108 @@
+{
+ "sections": {
+  "A controlled measurement of how conformal field coverage transmits to derived quantities of interest": {
+   "words": 6,
+   "sents": 1,
+   "mean": 6,
+   "conn": 0,
+   "cites": 0,
+   "figs": 0,
+   "tabs": 0
+  },
+  "Abstract": {
+   "words": 200,
+   "sents": 11,
+   "mean": 18.181818181818183,
+   "conn": 0,
+   "cites": 0,
+   "figs": 0,
+   "tabs": 0
+  },
+  "Highlights": {
+   "words": 65,
+   "sents": 5,
+   "mean": 13,
+   "conn": 0,
+   "cites": 0,
+   "figs": 0,
+   "tabs": 0
+  },
+  "1. Introduction": {
+   "words": 1288,
+   "sents": 59,
+   "mean": 21.779661016949152,
+   "conn": 3,
+   "cites": 17,
+   "figs": 0,
+   "tabs": 0
+  },
+  "2. Problem setting and definitions": {
+   "words": 1018,
+   "sents": 41,
+   "mean": 24.829268292682926,
+   "conn": 0,
+   "cites": 4,
+   "figs": 0,
+   "tabs": 0
+  },
+  "3. Experimental protocol": {
+   "words": 819,
+   "sents": 34,
+   "mean": 24.08823529411765,
+   "conn": 0,
+   "cites": 5,
+   "figs": 0,
+   "tabs": 0
+  },
+  "4. Results": {
+   "words": 2581,
+   "sents": 109,
+   "mean": 23.678899082568808,
+   "conn": 1,
+   "cites": 1,
+   "figs": 14,
+   "tabs": 2
+  },
+  "5. Discussion": {
+   "words": 1034,
+   "sents": 44,
+   "mean": 23.5,
+   "conn": 0,
+   "cites": 3,
+   "figs": 0,
+   "tabs": 0
+  },
+  "6. Conclusion": {
+   "words": 457,
+   "sents": 13,
+   "mean": 34.92307692307692,
+   "conn": 0,
+   "cites": 0,
+   "figs": 0,
+   "tabs": 0
+  },
+  "Data and code availability": {
+   "words": 80,
+   "sents": 4,
+   "mean": 20,
+   "conn": 0,
+   "cites": 1,
+   "figs": 0,
+   "tabs": 0
+  }
+ },
+ "body": {
+  "words": 7548,
+  "sents": 320,
+  "mean": 23.56875,
+  "sd": 12.298689907364118,
+  "long40": 10.625,
+  "passive": 31.25,
+  "we": 2.1197668256491786,
+  "cites": 4.1070482246952835,
+  "conn": 1.25,
+  "figs": 5,
+  "tabs": 2,
+  "words_per_fig": 1509.6
+ }
+}

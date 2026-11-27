@@ -1,0 +1,50 @@
+[mechmnist_dispY] ep1/10 done
+[mechmnist_dispY] ep2/10 done
+[mechmnist_dispY] ep3/10 done
+[mechmnist_dispY] ep4/10 done
+[mechmnist_dispY] ep5/10 done
+[mechmnist_dispY] ep6/10 done
+[mechmnist_dispY] ep7/10 done
+[mechmnist_dispY] ep8/10 done
+[mechmnist_dispY] ep9/10 done
+[mechmnist_dispY] ep10/10 done
+[mechmnist_dispY] a=0.08 max      marg=0.9223 simul=0.0000 qoi=0.9784 direct=0.9017
+[mechmnist_dispY] a=0.08 integral marg=0.9223 simul=0.0000 qoi=0.9951 direct=0.9061
+[mechmnist_dispY] a=0.06 max      marg=0.9421 simul=0.0000 qoi=0.9883 direct=0.9017
+[mechmnist_dispY] a=0.06 integral marg=0.9421 simul=0.0000 qoi=0.9973 direct=0.9061
+[mechmnist_dispY] a=0.05 max      marg=0.9519 simul=0.0004 qoi=0.9914 direct=0.9017
+[mechmnist_dispY] a=0.05 integral marg=0.9519 simul=0.0004 qoi=0.9976 direct=0.9061
+[mechmnist_dispY] a=0.01 max      marg=0.9908 simul=0.1758 qoi=0.9991 direct=0.9017
+[mechmnist_dispY] a=0.01 integral marg=0.9908 simul=0.1758 qoi=0.9990 direct=0.9061
+[mechmnist_dispY] a=0.001 max      marg=0.9992 simul=0.8310 qoi=1.0000 direct=0.9017
+[mechmnist_dispY] a=0.001 integral marg=0.9992 simul=0.8310 qoi=0.9999 direct=0.9061
+[mechmnist_dispY] a=0.0005 max      marg=0.9996 simul=0.9243 qoi=1.0000 direct=0.9017
+[mechmnist_dispY] a=0.0005 integral marg=0.9996 simul=0.9243 qoi=1.0000 direct=0.9061
+[mechmnist_dispY] a=0.0001 max      marg=0.9999 simul=0.9909 qoi=1.0000 direct=0.9017
+[mechmnist_dispY] a=0.0001 integral marg=0.9999 simul=0.9909 qoi=1.0000 direct=0.9061
+[mechmnist_psi] ep1/10 done
+[mechmnist_psi] ep2/10 done
+[mechmnist_psi] ep3/10 done
+[mechmnist_psi] ep4/10 done
+[mechmnist_psi] ep5/10 done
+[mechmnist_psi] ep6/10 done
+[mechmnist_psi] ep7/10 done
+[mechmnist_psi] ep8/10 done
+[mechmnist_psi] ep9/10 done
+[mechmnist_psi] ep10/10 done
+[mechmnist_psi] a=0.08 max      marg=0.9202 simul=0.4209 qoi=0.4209 direct=0.9018
+[mechmnist_psi] a=0.08 integral marg=0.9202 simul=0.4209 qoi=0.9998 direct=0.8979
+[mechmnist_psi] a=0.06 max      marg=0.9405 simul=0.5203 qoi=0.5203 direct=0.9018
+[mechmnist_psi] a=0.06 integral marg=0.9405 simul=0.5203 qoi=0.9999 direct=0.8979
+[mechmnist_psi] a=0.05 max      marg=0.9503 simul=0.5808 qoi=0.5808 direct=0.9018
+[mechmnist_psi] a=0.05 integral marg=0.9503 simul=0.5808 qoi=1.0000 direct=0.8979
+[mechmnist_psi] a=0.01 max      marg=0.9903 simul=0.8958 qoi=0.8958 direct=0.9018
+[mechmnist_psi] a=0.01 integral marg=0.9903 simul=0.8958 qoi=1.0000 direct=0.8979
+[mechmnist_psi] a=0.001 max      marg=0.9991 simul=0.9887 qoi=0.9887 direct=0.9018
+[mechmnist_psi] a=0.001 integral marg=0.9991 simul=0.9887 qoi=1.0000 direct=0.8979
+[mechmnist_psi] a=0.0005 max      marg=0.9996 simul=0.9948 qoi=0.9948 direct=0.9018
+[mechmnist_psi] a=0.0005 integral marg=0.9996 simul=0.9948 qoi=1.0000 direct=0.8979
+[mechmnist_psi] a=0.0001 max      marg=0.9999 simul=0.9993 qoi=0.9993 direct=0.9018
+[mechmnist_psi] a=0.0001 integral marg=0.9999 simul=0.9993 qoi=1.0000 direct=0.8979
+[done] D:\Paper\FEM\04_prototype\code\..\results\w6_smoke.csv
+       D:\Paper\FEM\04_prototype\code\..\results\w6_smoke_meta.json

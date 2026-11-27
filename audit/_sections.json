@@ -1,0 +1,935 @@
+{
+ "118526_pfm_benchmark": {
+  "total_lines": 2953,
+  "body_end_line": 1647,
+  "body_words": 11559,
+  "sections": [
+   {
+    "num": "1",
+    "title": "Introduction",
+    "start": 37,
+    "end": 109,
+    "words": 1061,
+    "depth": 1
+   },
+   {
+    "num": "2",
+    "title": "Benchmark Dataset for Solid Mechanics: Phase Field Modeling of Brittle Fracture",
+    "start": 110,
+    "end": 143,
+    "words": 283,
+    "depth": 1
+   },
+   {
+    "num": "2",
+    "title": "Methods",
+    "start": 144,
+    "end": 151,
+    "words": 91,
+    "depth": 1
+   },
+   {
+    "num": "2.1",
+    "title": "Phase Field Model Preliminaries",
+    "start": 152,
+    "end": 158,
+    "words": 50,
+    "depth": 2
+   },
+   {
+    "num": "3",
+    "title": "Benchmark Dataset for Solid Mechanics: Phase Field Modeling of Brittle Fracture",
+    "start": 159,
+    "end": 215,
+    "words": 440,
+    "depth": 1
+   },
+   {
+    "num": "4",
+    "title": "Benchmark Dataset for Solid Mechanics: Phase Field Modeling of Brittle Fracture",
+    "start": 216,
+    "end": 313,
+    "words": 504,
+    "depth": 1
+   },
+   {
+    "num": "2.1.2",
+    "title": "Energy Decomposition Methods",
+    "start": 314,
+    "end": 318,
+    "words": 48,
+    "depth": 3
+   },
+   {
+    "num": "5",
+    "title": "Benchmark Dataset for Solid Mechanics: Phase Field Modeling of Brittle Fracture",
+    "start": 319,
+    "end": 382,
+    "words": 335,
+    "depth": 1
+   },
+   {
+    "num": "6",
+    "title": "Benchmark Dataset for Solid Mechanics: Phase Field Modeling of Brittle Fracture",
+    "start": 383,
+    "end": 401,
+    "words": 51,
+    "depth": 1
+   },
+   {
+    "num": "2.1.3",
+    "title": "Benchmark Validation Problems",
+    "start": 402,
+    "end": 456,
+    "words": 640,
+    "depth": 3
+   },
+   {
+    "num": "7",
+    "title": "Benchmark Dataset for Solid Mechanics: Phase Field Modeling of Brittle Fracture",
+    "start": 457,
+    "end": 470,
+    "words": 20,
+    "depth": 1
+   },
+   {
+    "num": "17.5",
+    "title": "Force [kN]",
+    "start": 471,
+    "end": 492,
+    "words": 15,
+    "depth": 2
+   },
+   {
+    "num": "0.5",
+    "title": "Displacement [mm]",
+    "start": 493,
+    "end": 502,
+    "words": 2,
+    "depth": 2
+   },
+   {
+    "num": "0.4",
+    "title": "Spectral",
+    "start": 503,
+    "end": 529,
+    "words": 27,
+    "depth": 2
+   },
+   {
+    "num": "0.6",
+    "title": "Displacement [mm]",
+    "start": 530,
+    "end": 542,
+    "words": 171,
+    "depth": 2
+   },
+   {
+    "num": "8",
+    "title": "Benchmark Dataset for Solid Mechanics: Phase Field Modeling of Brittle Fracture",
+    "start": 543,
+    "end": 570,
+    "words": 144,
+    "depth": 1
+   },
+   {
+    "num": "9",
+    "title": "Benchmark Dataset for Solid Mechanics: Phase Field Modeling of Brittle Fracture",
+    "start": 571,
+    "end": 596,
+    "words": 395,
+    "depth": 1
+   },
+   {
+    "num": "2.2",
+    "title": "Dataset specifications",
+    "start": 597,
+    "end": 605,
+    "words": 109,
+    "depth": 2
+   },
+   {
+    "num": "10",
+    "title": "Benchmark Dataset for Solid Mechanics: Phase Field Modeling of Brittle Fracture",
+    "start": 606,
+    "end": 632,
+    "words": 317,
+    "depth": 1
+   },
+   {
+    "num": "0.3",
+    "title": "Gc (Fracture energy)",
+    "start": 633,
+    "end": 658,
+    "words": 65,
+    "depth": 2
+   },
+   {
+    "num": "2.88",
+    "title": "16-core CPU",
+    "start": 659,
+    "end": 666,
+    "words": 5,
+    "depth": 2
+   },
+   {
+    "num": "2.76",
+    "title": "16-core CPU",
+    "start": 667,
+    "end": 674,
+    "words": 4,
+    "depth": 2
+   },
+   {
+    "num": "2.74",
+    "title": "16-core CPU",
+    "start": 675,
+    "end": 683,
+    "words": 5,
+    "depth": 2
+   },
+   {
+    "num": "5.42",
+    "title": "16-core CPU",
+    "start": 684,
+    "end": 691,
+    "words": 5,
+    "depth": 2
+   },
+   {
+    "num": "5.26",
+    "title": "16-core CPU",
+    "start": 692,
+    "end": 699,
+    "words": 4,
+    "depth": 2
+   },
+   {
+    "num": "5.28",
+    "title": "16-core CPU",
+    "start": 700,
+    "end": 708,
+    "words": 89,
+    "depth": 2
+   },
+   {
+    "num": "2.3",
+    "title": "Baseline Models",
+    "start": 709,
+    "end": 720,
+    "words": 167,
+    "depth": 2
+   },
+   {
+    "num": "11",
+    "title": "Benchmark Dataset for Solid Mechanics: Phase Field Modeling of Brittle Fracture",
+    "start": 721,
+    "end": 727,
+    "words": 50,
+    "depth": 1
+   },
+   {
+    "num": "2.3.1",
+    "title": "Physics Informed Neural Networks",
+    "start": 728,
+    "end": 768,
+    "words": 698,
+    "depth": 3
+   },
+   {
+    "num": "2.3.2",
+    "title": "Fourier Neural Operator (FNO)",
+    "start": 769,
+    "end": 780,
+    "words": 166,
+    "depth": 3
+   },
+   {
+    "num": "12",
+    "title": "Benchmark Dataset for Solid Mechanics: Phase Field Modeling of Brittle Fracture",
+    "start": 781,
+    "end": 787,
+    "words": 62,
+    "depth": 1
+   },
+   {
+    "num": "2.3.3",
+    "title": "UNet",
+    "start": 788,
+    "end": 801,
+    "words": 213,
+    "depth": 3
+   },
+   {
+    "num": "2.4",
+    "title": "Ensembling methods",
+    "start": 802,
+    "end": 838,
+    "words": 639,
+    "depth": 2
+   },
+   {
+    "num": "13",
+    "title": "Benchmark Dataset for Solid Mechanics: Phase Field Modeling of Brittle Fracture",
+    "start": 839,
+    "end": 889,
+    "words": 141,
+    "depth": 1
+   },
+   {
+    "num": "3",
+    "title": "Results and Discussion",
+    "start": 890,
+    "end": 896,
+    "words": 82,
+    "depth": 1
+   },
+   {
+    "num": "3.1",
+    "title": "Physics Informed Neural Network Baseline",
+    "start": 897,
+    "end": 910,
+    "words": 199,
+    "depth": 2
+   },
+   {
+    "num": "14",
+    "title": "Benchmark Dataset for Solid Mechanics: Phase Field Modeling of Brittle Fracture",
+    "start": 911,
+    "end": 943,
+    "words": 13,
+    "depth": 1
+   },
+   {
+    "num": "1.0",
+    "title": "Initial Condition",
+    "start": 944,
+    "end": 1017,
+    "words": 90,
+    "depth": 2
+   },
+   {
+    "num": "15",
+    "title": "Benchmark Dataset for Solid Mechanics: Phase Field Modeling of Brittle Fracture",
+    "start": 1018,
+    "end": 1100,
+    "words": 503,
+    "depth": 1
+   },
+   {
+    "num": "3.2",
+    "title": "Fourier Neural Operator Baseline",
+    "start": 1101,
+    "end": 1110,
+    "words": 138,
+    "depth": 2
+   },
+   {
+    "num": "16",
+    "title": "Benchmark Dataset for Solid Mechanics: Phase Field Modeling of Brittle Fracture",
+    "start": 1111,
+    "end": 1115,
+    "words": 14,
+    "depth": 1
+   },
+   {
+    "num": "0.0",
+    "title": "Best",
+    "start": 1116,
+    "end": 1134,
+    "words": 9,
+    "depth": 2
+   },
+   {
+    "num": "12",
+    "title": "Dice Mean Seed 1-5",
+    "start": 1135,
+    "end": 1175,
+    "words": 21,
+    "depth": 1
+   },
+   {
+    "num": "1.0",
+    "title": "Stacking",
+    "start": 1176,
+    "end": 1218,
+    "words": 90,
+    "depth": 2
+   },
+   {
+    "num": "17",
+    "title": "Benchmark Dataset for Solid Mechanics: Phase Field Modeling of Brittle Fracture",
+    "start": 1219,
+    "end": 1229,
+    "words": 13,
+    "depth": 1
+   },
+   {
+    "num": "0.90",
+    "title": "Dice Score",
+    "start": 1230,
+    "end": 1238,
+    "words": 0,
+    "depth": 2
+   },
+   {
+    "num": "14",
+    "title": "Frequency",
+    "start": 1239,
+    "end": 1282,
+    "words": 27,
+    "depth": 1
+   },
+   {
+    "num": "1.0",
+    "title": "Stacking",
+    "start": 1283,
+    "end": 1313,
+    "words": 0,
+    "depth": 2
+   },
+   {
+    "num": "1.0",
+    "title": "Soft Voting",
+    "start": 1314,
+    "end": 1330,
+    "words": 93,
+    "depth": 2
+   },
+   {
+    "num": "18",
+    "title": "Benchmark Dataset for Solid Mechanics: Phase Field Modeling of Brittle Fracture",
+    "start": 1331,
+    "end": 1377,
+    "words": 493,
+    "depth": 1
+   },
+   {
+    "num": "3.3",
+    "title": "UNet Baseline",
+    "start": 1378,
+    "end": 1388,
+    "words": 127,
+    "depth": 2
+   },
+   {
+    "num": "3.4",
+    "title": "Ensemble approaches",
+    "start": 1389,
+    "end": 1399,
+    "words": 167,
+    "depth": 2
+   },
+   {
+    "num": "19",
+    "title": "Benchmark Dataset for Solid Mechanics: Phase Field Modeling of Brittle Fracture",
+    "start": 1400,
+    "end": 1408,
+    "words": 13,
+    "depth": 1
+   },
+   {
+    "num": "0.75",
+    "title": "Dice Score",
+    "start": 1409,
+    "end": 1441,
+    "words": 20,
+    "depth": 2
+   },
+   {
+    "num": "0.6",
+    "title": "Prediction Threshold",
+    "start": 1442,
+    "end": 1454,
+    "words": 12,
+    "depth": 2
+   },
+   {
+    "num": "0.75",
+    "title": "Dice Score",
+    "start": 1455,
+    "end": 1512,
+    "words": 278,
+    "depth": 2
+   },
+   {
+    "num": "20",
+    "title": "Benchmark Dataset for Solid Mechanics: Phase Field Modeling of Brittle Fracture",
+    "start": 1513,
+    "end": 1524,
+    "words": 137,
+    "depth": 1
+   },
+   {
+    "num": "3.5",
+    "title": "Overall Baseline Model Performance \u2013 Methods Comparison",
+    "start": 1525,
+    "end": 1553,
+    "words": 436,
+    "depth": 2
+   },
+   {
+    "num": "3.6",
+    "title": "A Note on Performance Metrics",
+    "start": 1554,
+    "end": 1570,
+    "words": 253,
+    "depth": 2
+   },
+   {
+    "num": "21",
+    "title": "Benchmark Dataset for Solid Mechanics: Phase Field Modeling of Brittle Fracture",
+    "start": 1571,
+    "end": 1601,
+    "words": 376,
+    "depth": 1
+   },
+   {
+    "num": "4",
+    "title": "Conclusion",
+    "start": 1602,
+    "end": 1628,
+    "words": 393,
+    "depth": 1
+   },
+   {
+    "num": "5",
+    "title": "Additional Information",
+    "start": 1629,
+    "end": 1641,
+    "words": 112,
+    "depth": 1
+   },
+   {
+    "num": "6",
+    "title": "Declaration of competing interest",
+    "start": 1642,
+    "end": 1646,
+    "words": 26,
+    "depth": 1
+   }
+  ]
+ },
+ "118159_femu_vfm": {
+  "total_lines": 3304,
+  "body_end_line": 2558,
+  "body_words": 10521,
+  "sections": [
+   {
+    "num": "1",
+    "title": "Introduction",
+    "start": 38,
+    "end": 83,
+    "words": 519,
+    "depth": 1
+   },
+   {
+    "num": "2",
+    "title": "\u201chidden\u201d internal state variables and constitutive parameters are unknown [27, 28]. How-",
+    "start": 84,
+    "end": 155,
+    "words": 860,
+    "depth": 1
+   },
+   {
+    "num": "2",
+    "title": "Variational problem",
+    "start": 156,
+    "end": 168,
+    "words": 102,
+    "depth": 1
+   },
+   {
+    "num": "5",
+    "title": "VFM approaches to solving the optimization-based calibration problem. In FEMU, the dis-",
+    "start": 169,
+    "end": 413,
+    "words": 1507,
+    "depth": 1
+   },
+   {
+    "num": "3",
+    "title": "Inverse formulations",
+    "start": 414,
+    "end": 419,
+    "words": 46,
+    "depth": 1
+   },
+   {
+    "num": "3.1",
+    "title": "FEMU objective function",
+    "start": 420,
+    "end": 510,
+    "words": 370,
+    "depth": 2
+   },
+   {
+    "num": "3.2",
+    "title": "VFM objective function and its gradients",
+    "start": 511,
+    "end": 557,
+    "words": 184,
+    "depth": 2
+   },
+   {
+    "num": "3.2.1",
+    "title": "Forward sensitivity-VFM",
+    "start": 558,
+    "end": 686,
+    "words": 436,
+    "depth": 3
+   },
+   {
+    "num": "3.2.2",
+    "title": "Adjoint sensitivity-VFM",
+    "start": 687,
+    "end": 932,
+    "words": 531,
+    "depth": 3
+   },
+   {
+    "num": "4",
+    "title": "Numerical comparisons between FEMU and VFM",
+    "start": 933,
+    "end": 946,
+    "words": 150,
+    "depth": 1
+   },
+   {
+    "num": "4.1",
+    "title": "Assumptions and gradient verification",
+    "start": 947,
+    "end": 952,
+    "words": 52,
+    "depth": 2
+   },
+   {
+    "num": "13",
+    "title": "Figure 3: Schematic representation of the asymmetrically notched plate, including its ge-",
+    "start": 953,
+    "end": 964,
+    "words": 46,
+    "depth": 1
+   },
+   {
+    "num": "1",
+    "title": "Finite Difference Step Size ( FD)",
+    "start": 965,
+    "end": 1075,
+    "words": 764,
+    "depth": 1
+   },
+   {
+    "num": "4.2",
+    "title": "E1: Inverse solution accuracy and computation time",
+    "start": 1076,
+    "end": 1102,
+    "words": 287,
+    "depth": 2
+   },
+   {
+    "num": "16",
+    "title": "FEMU-FD",
+    "start": 1103,
+    "end": 1115,
+    "words": 5,
+    "depth": 1
+   },
+   {
+    "num": "60",
+    "title": "Computation Time (in min)",
+    "start": 1116,
+    "end": 1126,
+    "words": 0,
+    "depth": 1
+   },
+   {
+    "num": "3.00",
+    "title": "Plasticity Parameters Only",
+    "start": 1127,
+    "end": 1146,
+    "words": 62,
+    "depth": 2
+   },
+   {
+    "num": "10",
+    "title": "Plasticity parameters only",
+    "start": 1147,
+    "end": 1153,
+    "words": 1,
+    "depth": 1
+   },
+   {
+    "num": "6",
+    "title": "FEMU-FD",
+    "start": 1154,
+    "end": 1159,
+    "words": 0,
+    "depth": 1
+   },
+   {
+    "num": "10",
+    "title": "FEMU-",
+    "start": 1160,
+    "end": 1166,
+    "words": 1,
+    "depth": 1
+   },
+   {
+    "num": "10",
+    "title": "VFM-FD",
+    "start": 1167,
+    "end": 1191,
+    "words": 6,
+    "depth": 1
+   },
+   {
+    "num": "6",
+    "title": "FEMU-FD",
+    "start": 1192,
+    "end": 1197,
+    "words": 0,
+    "depth": 1
+   },
+   {
+    "num": "10",
+    "title": "FEMU-",
+    "start": 1198,
+    "end": 1204,
+    "words": 1,
+    "depth": 1
+   },
+   {
+    "num": "10",
+    "title": "VFM-FD",
+    "start": 1205,
+    "end": 1285,
+    "words": 399,
+    "depth": 1
+   },
+   {
+    "num": "4.3",
+    "title": "E2: Sensitivity of initial inputs in calibrating material pa-",
+    "start": 1286,
+    "end": 1311,
+    "words": 156,
+    "depth": 2
+   },
+   {
+    "num": "10",
+    "title": "Random initial guess",
+    "start": 1312,
+    "end": 1362,
+    "words": 0,
+    "depth": 1
+   },
+   {
+    "num": "8.85",
+    "title": "Calibrated Parameters",
+    "start": 1363,
+    "end": 1404,
+    "words": 80,
+    "depth": 2
+   },
+   {
+    "num": "4.4",
+    "title": "E3: Inverse solution accuracy with noisy data",
+    "start": 1405,
+    "end": 1437,
+    "words": 114,
+    "depth": 2
+   },
+   {
+    "num": "8",
+    "title": "Number of Load Steps",
+    "start": 1438,
+    "end": 1454,
+    "words": 12,
+    "depth": 1
+   },
+   {
+    "num": "8.5",
+    "title": "Number of Load Steps",
+    "start": 1455,
+    "end": 1529,
+    "words": 339,
+    "depth": 2
+   },
+   {
+    "num": "1",
+    "title": "Normalized Parameter Error",
+    "start": 1530,
+    "end": 1548,
+    "words": 15,
+    "depth": 1
+   },
+   {
+    "num": "1",
+    "title": "Normalized Parameter Error",
+    "start": 1549,
+    "end": 1644,
+    "words": 150,
+    "depth": 1
+   },
+   {
+    "num": "1",
+    "title": "Normalized Parameter Error",
+    "start": 1645,
+    "end": 1807,
+    "words": 203,
+    "depth": 1
+   },
+   {
+    "num": "7",
+    "title": "Load Error",
+    "start": 1808,
+    "end": 1830,
+    "words": 15,
+    "depth": 1
+   },
+   {
+    "num": "8",
+    "title": "Displacement Error",
+    "start": 1831,
+    "end": 1851,
+    "words": 15,
+    "depth": 1
+   },
+   {
+    "num": "8",
+    "title": "Displacement Error",
+    "start": 1852,
+    "end": 1868,
+    "words": 15,
+    "depth": 1
+   },
+   {
+    "num": "8",
+    "title": "Displacement Error",
+    "start": 1869,
+    "end": 2039,
+    "words": 537,
+    "depth": 1
+   },
+   {
+    "num": "4.5",
+    "title": "E4: Model form error due to hardening misspecification",
+    "start": 2040,
+    "end": 2135,
+    "words": 414,
+    "depth": 2
+   },
+   {
+    "num": "4.6",
+    "title": "E5: Model form error due to mesh density mismatch",
+    "start": 2136,
+    "end": 2164,
+    "words": 306,
+    "depth": 2
+   },
+   {
+    "num": "4.7",
+    "title": "E6: Model form error due to plane stress assumption",
+    "start": 2165,
+    "end": 2293,
+    "words": 360,
+    "depth": 2
+   },
+   {
+    "num": "10",
+    "title": "(Truth)",
+    "start": 2294,
+    "end": 2358,
+    "words": 339,
+    "depth": 1
+   },
+   {
+    "num": "10",
+    "title": "Displacement",
+    "start": 2359,
+    "end": 2510,
+    "words": 204,
+    "depth": 1
+   },
+   {
+    "num": "5",
+    "title": "Discussion",
+    "start": 2511,
+    "end": 2539,
+    "words": 333,
+    "depth": 1
+   },
+   {
+    "num": "6",
+    "title": "Conclusion",
+    "start": 2540,
+    "end": 2557,
+    "words": 158,
+    "depth": 1
+   }
+  ]
+ },
+ "118449_nine_circles": {
+  "total_lines": 2221,
+  "body_end_line": 1572,
+  "body_words": 11267,
+  "sections": [
+   {
+    "num": "0.22",
+    "title": "Strength constants",
+    "start": 170,
+    "end": 189,
+    "words": 38,
+    "depth": 2
+   },
+   {
+    "num": "85.77",
+    "title": "Strength constants",
+    "start": 190,
+    "end": 198,
+    "words": 8,
+    "depth": 2
+   },
+   {
+    "num": "0.19",
+    "title": "Critical energy release rate",
+    "start": 199,
+    "end": 439,
+    "words": 1794,
+    "depth": 2
+   },
+   {
+    "num": "0.4",
+    "title": "Sharp",
+    "start": 440,
+    "end": 602,
+    "words": 721,
+    "depth": 2
+   },
+   {
+    "num": "0.25",
+    "title": "Sharp",
+    "start": 603,
+    "end": 1200,
+    "words": 4623,
+    "depth": 2
+   },
+   {
+    "num": "18",
+    "title": "Phase-field",
+    "start": 1201,
+    "end": 1519,
+    "words": 2167,
+    "depth": 1
+   },
+   {
+    "num": "23",
+    "title": "6. Final comments",
+    "start": 1520,
+    "end": 1571,
+    "words": 558,
+    "depth": 1
+   }
+  ]
+ }
+}

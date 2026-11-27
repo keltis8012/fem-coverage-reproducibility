@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.tmp
+*.log.tmp
+
+# Do not publish the manuscript text or compiled manuscript PDF.
+manuscript/
+
+# Historical snapshots may contain full manuscript/result text.
+audit/_frozen_paper_v2.md
+audit/_superseded_results_version.md
+audit/snapshot_*.md
+audit/consistency_report_v1_snapshot*.md
