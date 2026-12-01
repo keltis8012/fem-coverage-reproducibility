@@ -1,0 +1,36 @@
+torch 2.8.0+cu128 cuda True NVIDIA GeForce RTX 5090 D
+[norm] g_std=0.2495 ym=1.4009 ys=0.6807
+/root/autodl-tmp/fem/E4/code/train_surrogate.py:234: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  tot += float(loss) * len(b)
+  seed0 ep  0 train=0.1265 val=0.0380 lr=9.98e-04 3.1s
+  seed0 ep 10 train=0.0074 val=0.0073 lr=8.26e-04 2.3s
+  seed0 ep 20 train=0.0049 val=0.0043 lr=4.66e-04 2.0s
+  seed0 ep 30 train=0.0039 val=0.0031 lr=1.29e-04 2.2s
+  seed0 ep 39 train=0.0037 val=0.0032 lr=1.00e-05 2.3s
+[seed 0] ep=40 best_ep=37 val=0.00255 field_R2=0.9975 ymax_RMSE=5.22 MPa t=94s
+  seed1 ep  0 train=0.1217 val=0.0359 lr=9.98e-04 1.9s
+  seed1 ep 10 train=0.0078 val=0.0061 lr=8.26e-04 1.8s
+  seed1 ep 20 train=0.0051 val=0.0049 lr=4.66e-04 1.7s
+  seed1 ep 30 train=0.0038 val=0.0030 lr=1.29e-04 1.8s
+  seed1 ep 39 train=0.0036 val=0.0027 lr=1.00e-05 1.9s
+[seed 1] ep=40 best_ep=38 val=0.00268 field_R2=0.9974 ymax_RMSE=5.09 MPa t=76s
+  seed2 ep  0 train=0.1227 val=0.0362 lr=9.98e-04 1.7s
+  seed2 ep 10 train=0.0069 val=0.0086 lr=8.26e-04 1.9s
+  seed2 ep 20 train=0.0044 val=0.0044 lr=4.66e-04 1.8s
+  seed2 ep 30 train=0.0045 val=0.0029 lr=1.29e-04 1.8s
+  seed2 ep 39 train=0.0033 val=0.0026 lr=1.00e-05 1.8s
+[seed 2] ep=40 best_ep=39 val=0.00259 field_R2=0.9974 ymax_RMSE=5.09 MPa t=76s
+  seed3 ep  0 train=0.1060 val=0.0383 lr=9.98e-04 1.8s
+  seed3 ep 10 train=0.0076 val=0.0070 lr=8.26e-04 1.8s
+  seed3 ep 20 train=0.0047 val=0.0038 lr=4.66e-04 1.8s
+  seed3 ep 30 train=0.0034 val=0.0029 lr=1.29e-04 1.9s
+  seed3 ep 39 train=0.0036 val=0.0025 lr=1.00e-05 1.8s
+[seed 3] ep=40 best_ep=38 val=0.00254 field_R2=0.9975 ymax_RMSE=5.16 MPa t=77s
+  seed4 ep  0 train=0.1565 val=0.0461 lr=9.98e-04 1.7s
+  seed4 ep 10 train=0.0075 val=0.0080 lr=8.26e-04 1.8s
+  seed4 ep 20 train=0.0052 val=0.0053 lr=4.66e-04 1.7s
+  seed4 ep 30 train=0.0039 val=0.0028 lr=1.29e-04 1.8s
+  seed4 ep 39 train=0.0037 val=0.0025 lr=1.00e-05 1.7s
+[seed 4] ep=40 best_ep=39 val=0.00249 field_R2=0.9976 ymax_RMSE=5.06 MPa t=71s
+[done] all seeds

@@ -1,0 +1,101 @@
+[data] n_cal=1000 n_test=1000 m=4096 tau=236.67 MPa unsafe_frac_test=0.4470
+[seed 0] fieldR2=0.9975 ymaxR2=0.9759 ymaxRMSE=5.22MPa prop=0.5430 direct=0.8990 gap=+35.60pp wr=0.439 astar=1.8417e-03 kappa=57.16 FARp=0.0120 FARd=0.0010 flips=0.0540 c*=1.67
+[seed 1] fieldR2=0.9974 ymaxR2=0.9771 ymaxRMSE=5.09MPa prop=0.5750 direct=0.9080 gap=+33.30pp wr=0.455 astar=2.6556e-03 kappa=39.62 FARp=0.0060 FARd=0.0010 flips=0.0500 c*=2.07
+[seed 2] fieldR2=0.9974 ymaxR2=0.9772 ymaxRMSE=5.09MPa prop=0.5590 direct=0.8970 gap=+33.80pp wr=0.459 astar=2.2215e-03 kappa=47.37 FARp=0.0090 FARd=0.0000 flips=0.0480 c*=1.81
+[seed 3] fieldR2=0.9975 ymaxR2=0.9765 ymaxRMSE=5.16MPa prop=0.5300 direct=0.9020 gap=+37.20pp wr=0.440 astar=1.9959e-03 kappa=52.74 FARp=0.0110 FARd=0.0010 flips=0.0530 c*=1.97
+[seed 4] fieldR2=0.9976 ymaxR2=0.9774 ymaxRMSE=5.06MPa prop=0.5650 direct=0.9080 gap=+34.30pp wr=0.436 astar=2.2549e-03 kappa=46.67 FARp=0.0080 FARd=0.0010 flips=0.0570 c*=2.17
+[csv] e4_transmission.csv
+[csv] e4_coverage_curve.csv
+[csv] e4_decision.csv
+[csv] e4_decision_threshold.csv
+
+=== SUMMARY (mean +- sd over seeds) ===
+  m                          4096 +- 0
+  n_cal                      1000 +- 0
+  n_test                     1000 +- 0
+  field_marginal_cov_005     0.94958 +- 0.000589
+  cov_propagated_005         0.5544 +- 0.016
+  cov_direct_005             0.9028 +- 0.00453
+  gap_pp                     34.84 +- 1.41
+  width_ratio_005            0.4459 +- 0.00914
+  q_field_005                3.7202 +- 0.0447
+  q_direct                   8.345 +- 0.113
+  simultaneous_cov_005       0 +- 0
+  alpha_star                 0.0021939 +- 0.000276
+  kappa                      48.712 +- 5.93
+  kappa_ideal_m4096          2048 +- 0
+  alpha_ideal_m4096          5.1445e-05 +- 0
+  kappa_ratio                0.023786 +- 0.0029
+  field_r2                   0.99748 +- 6.83e-05
+  rmse_mpa                   1.8704 +- 0.0253
+  rel_rmse                   0.02436 +- 0.000329
+  ymax_rmse_mpa              5.1229 +- 0.0595
+  ymax_rel_rmse              0.021956 +- 0.000255
+  ymax_r2                    0.97681 +- 0.00054
+  maximiser_hit              0.4904 +- 0.00836
+  inner_ring_hit             1 +- 0
+  mean_angular_err_deg       13.692 +- 0.903
+  n_epochs                   40 +- 0
+  best_epoch                 38.2 +- 0.748
+  tau_mpa                    236.67 +- 0
+  unsafe_frac                0.447 +- 5.55e-17
+  far_prop                   0.0092 +- 0.00214
+  far_direct                 0.0008 +- 0.0004
+  far_point                  0.0248 +- 0.00279
+  frr_prop                   0.0416 +- 0.0015
+  frr_direct                 0.0856 +- 0.00344
+  flip_rate                  0.0524 +- 0.00314
+  pass_rate_prop             0.5206 +- 0.00314
+  pass_rate_direct           0.4682 +- 0.00319
+  far_prop_at_cstar          0.0016 +- 0.0008
+  c_star                     1.94 +- 0.18
+  far_direct_cal             0.0028 +- 0.000748
+  q_field_005                3.7202 +- 0.0447
+  q_direct                   8.345 +- 0.113
+  width_ratio                0.4459 +- 0.00914
+  bootstrap: {
+ "gap_pp": {
+  "mean": 34.84478000000001,
+  "lo": 31.100000000000005,
+  "hi": 39.1,
+  "sd": 2.067128624832038,
+  "n_valid": 5000
+ },
+ "alpha_star": {
+  "mean": 0.0022184634131417356,
+  "lo": 0.0014093259812290816,
+  "hi": 0.003171066950326204,
+  "sd": 0.00043684234337972266,
+  "n_valid": 4995
+ },
+ "kappa": {
+  "mean": 49.35632495818067,
+  "lo": 33.17296217102593,
+  "hi": 74.70681442963853,
+  "sd": 10.104569446997695,
+  "n_valid": 4995
+ },
+ "width_ratio": {
+  "mean": 0.4459046032500386,
+  "lo": 0.4359686255432079,
+  "hi": 0.4585965215074843,
+  "sd": 0.00913595235987878,
+  "n_valid": 5000
+ },
+ "cov_propagated_005": {
+  "mean": 0.5542577999999999,
+  "lo": 0.5099750000000001,
+  "hi": 0.596,
+  "sd": 0.02274680063569378,
+  "n_valid": 5000
+ }
+}
+
+=== threshold sensitivity ===
+  {"threshold_quantile": 0.35, "tau_mpa": 218.323, "unsafe_frac": 0.641, "far_prop": 0.0054, "far_direct": 0.0006, "frr_prop": 0.0422, "frr_direct": 0.0842, "flip_rate": 0.0468, "c_star": 1.776}
+  {"threshold_quantile": 0.4, "tau_mpa": 223.0281, "unsafe_frac": 0.583, "far_prop": 0.0052, "far_direct": 0.0002, "frr_prop": 0.0388, "frr_direct": 0.0944, "flip_rate": 0.0606, "c_star": 1.836}
+  {"threshold_quantile": 0.45, "tau_mpa": 227.896, "unsafe_frac": 0.544, "far_prop": 0.0044, "far_direct": 0.0002, "frr_prop": 0.0316, "frr_direct": 0.0698, "flip_rate": 0.0424, "c_star": 2.1}
+  {"threshold_quantile": 0.5, "tau_mpa": 232.8166, "unsafe_frac": 0.497, "far_prop": 0.0098, "far_direct": 0.0004, "frr_prop": 0.0392, "frr_direct": 0.0726, "flip_rate": 0.0428, "c_star": 1.93}
+  {"threshold_quantile": 0.55, "tau_mpa": 237.3482, "unsafe_frac": 0.44, "far_prop": 0.0078, "far_direct": 0.001, "frr_prop": 0.0396, "frr_direct": 0.088, "flip_rate": 0.0552, "c_star": 1.83}
+  {"threshold_quantile": 0.6, "tau_mpa": 242.128, "unsafe_frac": 0.389, "far_prop": 0.0086, "far_direct": 0.0014, "frr_prop": 0.042, "frr_direct": 0.0838, "flip_rate": 0.049, "c_star": 1.998}
+  {"threshold_quantile": 0.65, "tau_mpa": 247.3566, "unsafe_frac": 0.347, "far_prop": 0.0132, "far_direct": 0.0008, "frr_prop": 0.0308, "frr_direct": 0.0706, "flip_rate": 0.0522, "c_star": 1.982}

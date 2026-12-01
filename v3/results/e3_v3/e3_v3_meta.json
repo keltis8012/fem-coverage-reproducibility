@@ -1,0 +1,50 @@
+{
+ "protocol": "v3",
+ "preds_mode": "e1b",
+ "alphas": [
+  0.1,
+  0.08,
+  0.06,
+  0.05,
+  0.01
+ ],
+ "resolutions": [
+  [
+   32,
+   1024
+  ],
+  [
+   16,
+   256
+  ],
+  [
+   8,
+   64
+  ]
+ ],
+ "subsample_sizes": [
+  125,
+  250,
+  500,
+  1000
+ ],
+ "subsample_draws": 4,
+ "alpha_q": 0.1,
+ "n_models": 5,
+ "meta": {
+  "mode": "e1b",
+  "n_cal": 2000,
+  "n_test": 2000,
+  "split": "json split.cal_idx/test_idx",
+  "warnings": [],
+  "preds_mode": "e1b",
+  "n_models": 5
+ },
+ "run_ids": [
+  "E1b_darcy_max_seed0",
+  "E1b_darcy_max_seed1",
+  "E1b_darcy_max_seed2",
+  "E1b_darcy_max_seed3",
+  "E1b_darcy_max_seed4"
+ ]
+}

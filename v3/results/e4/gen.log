@@ -1,0 +1,40 @@
+[KL] n_modes=3000 captured=0.996359 renorm=True lam1/lam_sum=2.888e-01
+[mesh] nodes=4224 elems=4096 dofs=8448 min_detJ=4.9692e-02
+[gen] n=6000 chunks=300 workers=16 setup=16.5s
+  20/6000  5.5s  eta=1655s
+  220/6000  5.6s  eta=146s
+  420/6000  10.9s  eta=145s
+  620/6000  11.8s  eta=102s
+  820/6000  16.2s  eta=103s
+  1020/6000  21.5s  eta=105s
+  1220/6000  22.4s  eta=88s
+  1420/6000  26.8s  eta=86s
+  1620/6000  31.9s  eta=86s
+  1820/6000  32.2s  eta=74s
+  2020/6000  37.4s  eta=74s
+  2220/6000  38.4s  eta=65s
+  2420/6000  42.9s  eta=64s
+  2620/6000  47.9s  eta=62s
+  2820/6000  49.2s  eta=55s
+  3020/6000  53.5s  eta=53s
+  3220/6000  58.3s  eta=50s
+  3420/6000  59.3s  eta=45s
+  3620/6000  64.5s  eta=42s
+  3820/6000  65.7s  eta=38s
+  4020/6000  70.2s  eta=35s
+  4220/6000  75.2s  eta=32s
+  4420/6000  76.7s  eta=27s
+  4620/6000  81.3s  eta=24s
+  4820/6000  85.3s  eta=21s
+  5020/6000  86.7s  eta=17s
+  5220/6000  91.9s  eta=14s
+  5420/6000  93.1s  eta=10s
+  5620/6000  97.5s  eta=7s
+  5820/6000  102.2s  eta=3s
+[gen] FE done in 102.9s (total 119.4s)
+[save] /root/autodl-tmp/fem/E4/data/fe_dataset.npz  192.7 MB
+[save] /root/autodl-tmp/fem/E4/data/fe_sample_200.npz  5.92 MB
+  fit : QoI mean=234.70 sd=34.27 [139.8, 342.6] MPa
+  cal : QoI mean=234.66 sd=34.47 [152.0, 383.9] MPa
+  test: QoI mean=233.33 sd=33.64 [146.9, 335.2] MPa
+  fraction unsafe (ymax > 236.67 MPa) over all n: 0.453
