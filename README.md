@@ -6,7 +6,7 @@ coverage of a scalar functional.
 **Pooled constant-width field coverage does not transmit to peak quantities of
 finite-element surrogates.**
 
-The released package is under [`v3/`](v3/README.md) and is tagged `v3.0.1`.
+The released package is under [`v3/`](v3/README.md) and is tagged `v3.0.2`.
 
 | path | content |
 |---|---|
@@ -26,3 +26,11 @@ mismatch.
 The manuscript text and the supplement are available from the corresponding author. The
 source Mechanical MNIST dataset is not redistributed here; it must be obtained from its
 original public archive.
+
+## License
+
+The code in `v3/code/` is released under the MIT license (see [`LICENSE`](LICENSE)). The
+archived result tables, the figure files and the 200-sample finite-element subset in
+`v3/results/`, `v3/figs/` and `v3/data/` are released under CC BY 4.0 (see
+[`LICENSE-CC-BY-4.0.txt`](LICENSE-CC-BY-4.0.txt)). Neither covers the third-party datasets
+cited in the paper, which remain under their own terms.
