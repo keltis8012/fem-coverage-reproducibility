@@ -1,4 +1,0 @@
-SEED 1 rc=0 elapsed_s=82
-SEED 2 rc=0 elapsed_s=78
-SEED 3 rc=0 elapsed_s=80
-SEED 4 rc=0 elapsed_s=80

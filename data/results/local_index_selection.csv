@@ -1,6 +1,0 @@
-case,local_all,local_strat,median_stratum_n,frac_test_stratum_ge50
-psi,0.9539,0.9539,20000.0,1.0
-confined,0.95222,0.95222,20000.0,1.0
-equibiaxial,0.95496,0.95496,20000.0,1.0
-shear,0.95526,0.95526,20000.0,1.0
-darcy,0.9531000000000001,0.9531000000000001,3.8,0.0

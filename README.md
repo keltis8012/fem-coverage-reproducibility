@@ -1,29 +1,28 @@
-# CMAME manuscript: reproducible release package
+# fem-coverage-reproducibility
 
-This directory contains the manuscript, figures, tables, analysis code, archived results, and audits for the paper
+Reproducibility archive for the manuscript on field-level conformal calibration and the
+coverage of a scalar functional.
 
-**Pooled constant-width field coverage does not transmit to peak quantities of finite-element surrogates**.
+**Pooled constant-width field coverage does not transmit to peak quantities of
+finite-element surrogates.**
 
-## Contents
+The released package is under [`v3/`](v3/README.md) and is tagged `v3.0.1`.
 
-- `manuscript/` — final manuscript sources and compiled PDFs, plus the source parts used by `merge.py`. **Excluded from the public Git repository.**
-- `figures/` — the ten final main-text figures (PDF and PNG) and their source scripts.
-- `tables/` — the supplementary tables; main-text tables are embedded in `manuscript/paper_v2.md`.
-- `data/results/` — archived CSV/JSON/NPZ/log files used to produce every reported number.
-- `code/prototype/` — experiment scripts that generated the archived results.
-- `code/manuscript/` — figure generation, manuscript assembly, and numeric verification scripts.
-- `audit/` — consistency, readability, figure/table, and numeric audits.
-- `provenance/` — background notes used during study design.
-- `MANIFEST.csv` — SHA-256 checksums for all packaged files.
+| path | content |
+|---|---|
+| `v3/results/` | archived result tables (coverage curves, per-run metrics, crossing and bootstrap tables, decision tables) |
+| `v3/figs/` | the 14 figures, as PDF and as PNG |
+| `v3/tables/` | the table floats |
+| `v3/code/` | analysis, table and figure generators, and the consistency checker `v3/code/verify.py` |
+| `v3/numbers.tex` | every number quoted in the text, as macros |
+| `v3/data/` | a 200-sample subset of the plate-with-hole finite-element dataset |
+| `v3/MANIFEST_v3.csv` | SHA-256 checksums for the packaged files |
 
-**Public-repository scope.** The manuscript text, compiled manuscript PDF, LaTeX source, cover letter, and author-information files under `manuscript/` are deliberately excluded from the Git repository. The repository publishes the data, code, figures, tables, and verification record that support the paper, but not the paper text itself.
+Reproduction steps are in [`v3/README.md`](v3/README.md). Every table and figure that the
+manuscript contains is regenerated from `v3/results/`, and `v3/code/verify.py` checks the
+reported summary values against the archived tables and exits with a non-zero status on
+mismatch.
 
-The source Mechanical MNIST dataset is **not** redistributed here. It must be obtained from its original public archive; all derived tables and per-seed prediction archives needed to reproduce the reported numbers are included.
-
-## Large files
-
-No single file exceeds GitHub's 100 MB hard limit, so Git LFS is not required. Binary artifacts are marked as binary in `.gitattributes`.
-
-## Verification
-
-See `REPRODUCE.md` and `CHECKS.md`.
+The manuscript text and the supplement are available from the corresponding author. The
+source Mechanical MNIST dataset is not redistributed here; it must be obtained from its
+original public archive.
