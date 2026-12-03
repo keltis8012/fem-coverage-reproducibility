@@ -1,0 +1,6 @@
+[E1_A2_CNN_dispY_seed4] ep   1 train 0.130415 val 0.079046 lr 1.00e-03
+[E1_A2_CNN_dispY_seed4] ep   2 train 0.073408 val 0.069979 lr 1.00e-03
+[E1_A2_CNN_dispY_seed4] ep   3 train 0.068107 val 0.066454 lr 1.00e-03
+[E1_A2_CNN_dispY_seed4] ep  10 train 0.058982 val 0.059632 lr 9.98e-04
+[E1_A2_CNN_dispY_seed4] ep  20 train 0.055720 val 0.056636 lr 9.90e-04
+[E1_A2_CNN_dispY_seed4] ep  30 train 0.054266 val 0.055298 lr 9.77e-04

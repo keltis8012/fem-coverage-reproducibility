@@ -8,6 +8,14 @@ Usage:  python make_figs.py [--only fig03 fig05]
 import argparse, csv, glob, math, os
 from collections import defaultdict
 
+def _first(*ps):
+    for _p in ps:
+        if os.path.exists(_p):
+            return _p
+    return ps[0]
+
+
+
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
@@ -18,21 +26,28 @@ OUT = os.path.join(HERE, "out")
 V3 = os.path.dirname(HERE)
 FIGS = os.path.join(V3, "figs")
 E1 = os.path.join(V3, "..", "..", "04_prototype", "v3_experiments", "E1_arch", "results")
+E1 = _first(os.path.join(V3, "results", "e1"), E1)
 E2 = os.path.join(V3, "..", "..", "04_prototype", "v3_experiments", "E2_resolution", "results")
 E1B = os.path.join(V3, "..", "..", "04_prototype", "v3_experiments", "E1b_ext", "results")
 E3 = os.path.join(V3, "..", "..", "04_prototype", "v3_experiments", "E3_localindex", "results_v3")
 E4 = os.path.join(V3, "..", "..", "04_prototype", "v3_experiments", "E4_fe_case", "results")
 E6 = os.path.join(V3, "..", "..", "04_prototype", "v3_experiments", "E6_stats", "results_v3")
+OUT = _first(os.path.join(V3, "results", "lead"), OUT)
+E2 = _first(os.path.join(V3, "results", "e2"), E2)
+E1B = _first(os.path.join(V3, "results", "e1b"), E1B)
+E3 = _first(os.path.join(V3, "results", "e3_v3"), E3)
+E4 = _first(os.path.join(V3, "results", "e4"), E4)
+E6 = _first(os.path.join(V3, "results", "e6_v3"), E6)
 
 C = dict(blue="#1f4e79", red="#b2182b", green="#2166ac", orange="#d6604d",
          purple="#5aae61", grey="#666666", gold="#e08214", teal="#35978f")
 plt.rcParams.update({
-    "font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8,
-    "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 7,
+    "font.size": 8.5, "axes.titlesize": 8.5, "axes.labelsize": 8.5,
+    "xtick.labelsize": 7.5, "ytick.labelsize": 7.5, "legend.fontsize": 7.5,
     "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6,
     "xtick.major.size": 2.5, "ytick.major.size": 2.5,
     "lines.linewidth": 1.1, "lines.markersize": 3.2,
-    "figure.dpi": 300, "savefig.bbox": "tight", "savefig.pad_inches": 0.02,
+    "figure.dpi": 300, "savefig.bbox": "tight", "savefig.dpi": 300, "savefig.pad_inches": 0.02,
     "axes.spines.top": False, "axes.spines.right": False,
     "legend.frameon": False,
 })
@@ -110,7 +125,7 @@ def fig02_calibration(rows):
         ax.plot(xs, ys, "o-", color=c, label=lab, ms=3.2)
     aa = np.array([1e-4, 0.09])
     ax.plot(aa, 1 - aa, "--", color="#999999", lw=0.8, label="nominal")
-    ax.set_xscale("log"); ax.invert_xaxis(); ax.set_xlim(0.09, 8e-5)
+    ax.set_xscale("log"); ax.invert_xaxis(); ax.set_xlim(0.6, 8e-5)
     ax.set_xlabel("field level $\\alpha$ (tighter to the right)"); ax.set_ylabel("empirical coverage")
     ax.legend(loc="lower left"); panel(ax, "(a)")
     ax = axes[1]
@@ -124,14 +139,14 @@ def fig02_calibration(rows):
         ax.plot(xs, ys, "o-", color=c, label=lab, ms=3.2)
     ax.axhline(0, color="#999999", lw=0.8)
     ax.axhspan(-0.6, 0.6, color="#dddddd", alpha=0.5, lw=0)
-    ax.set_xscale("log"); ax.invert_xaxis(); ax.set_xlim(0.09, 8e-5)
+    ax.set_xscale("log"); ax.invert_xaxis(); ax.set_xlim(0.6, 8e-5)
     ax.set_xlabel("field level $\\alpha$ (tighter to the right)"); ax.set_ylabel("deviation (pp)")
     ax.legend(loc="lower left"); panel(ax, "(b)")
     fig.tight_layout(); save(fig, "fig02_calibration")
 
 
 def fig03_curves(rows):
-    fig, axes = plt.subplots(1, 2, figsize=(6.6, 2.6))
+    fig, axes = plt.subplots(1, 2, figsize=(6.6, 2.8))
     ax = axes[0]
     for tgt, c, lab in (("psi", C["blue"], "max over loading steps (psi)"),
                         ("dispY", C["red"], "max over sites (dispY)")):
@@ -148,7 +163,7 @@ def fig03_curves(rows):
     ax.set_xscale("log"); ax.invert_xaxis(); ax.set_xlim(0.6, 1.2e-4)
     ax.set_xlabel("field level $\\alpha$ (tighter to the right)")
     ax.set_ylabel("coverage of the maximum")
-    ax.legend(loc="upper left"); panel(ax, "(a)")
+    panel(ax, "(a)")
     ax = axes[1]
     sel = [r for r in rows if r["target"] == "psi" and r["functional"] == "max"]
     for seed in sorted(set(r["seed"] for r in sel)):
@@ -164,7 +179,9 @@ def fig03_curves(rows):
     ax.set_xscale("log"); ax.invert_xaxis(); ax.set_xlim(3e-2, 7e-3)
     ax.set_xlabel("$\\alpha$ (zoom on the crossing)"); ax.set_ylabel("coverage of the maximum")
     panel(ax, "(b)")
-    fig.tight_layout(); save(fig, "fig03_coverage_crossing")
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncol=2, fontsize=6, frameon=False, bbox_to_anchor=(0.5, 0.01))
+    fig.tight_layout(rect=(0, 0.10, 1, 1)); save(fig, "fig03_coverage_crossing")
 
 
 def fig05_width(rows):
@@ -181,7 +198,7 @@ def fig05_width(rows):
             xs.append(a); ms.append(m); ss.append(s)
         ax.errorbar(xs, ms, yerr=ss, fmt="o-", color=c, label=lab, capsize=1.5, elinewidth=0.7)
     ax.axhline(1.0, ls="--", color="#444444", lw=0.8)
-    ax.set_xscale("log"); ax.invert_xaxis(); ax.set_xlim(0.09, 8e-5); ax.set_xlabel("field level $\\alpha$ (tighter to the right)"); ax.set_ylabel("width ratio (propagated / direct)")
+    ax.set_xscale("log"); ax.invert_xaxis(); ax.set_xlim(0.6, 8e-5); ax.set_xlabel("field level $\\alpha$ (tighter to the right)"); ax.set_ylabel("width ratio (propagated / direct)")
     ax.legend(loc="upper right", ncol=2); panel(ax, "(a)")
     ax = axes[1]
     for tgt, c, lab in (("psi", C["blue"], "max psi"), ("dispY", C["red"], "max dispY")):
@@ -208,7 +225,7 @@ def fig06_twodef(rows):
         ax.plot(xs, ms, "o-", color=c, label=lab)
         ax.fill_between(xs, np.array(ms) - ss, np.array(ms) + ss, color=c, alpha=0.18, lw=0)
     ax.axhline(0.90, ls="--", color="#444444", lw=0.8)
-    ax.set_xscale("log"); ax.invert_xaxis(); ax.set_xlim(0.09, 8e-5); ax.set_xlabel("field level $\\alpha$ (tighter to the right)"); ax.set_ylabel("coverage")
+    ax.set_xscale("log"); ax.invert_xaxis(); ax.set_xlim(0.6, 8e-5); ax.set_xlabel("field level $\\alpha$ (tighter to the right)"); ax.set_ylabel("coverage")
     ax.legend(loc="center right"); fig.tight_layout(); save(fig, "fig06_two_definitions")
 
 
@@ -224,7 +241,7 @@ def fig07_kappa(rows):
     ax.errorbar(xs, ms, yerr=ss, fmt="o-", color=C["blue"], capsize=1.5)
     kref = 6.4736
     ax.axhline(kref, ls="--", color=C["red"], lw=0.9, label="$\\kappa_{\\rm ideal}=6.47$")
-    ax.set_xscale("log"); ax.invert_xaxis(); ax.set_xlim(0.09, 8e-5); ax.set_xlabel("field level $\\alpha$ (tighter to the right)"); ax.set_ylabel("$m_{\\rm eff}(\\alpha)$")
+    ax.set_xscale("log"); ax.invert_xaxis(); ax.set_xlim(0.6, 8e-5); ax.set_xlabel("field level $\\alpha$ (tighter to the right)"); ax.set_ylabel("$m_{\\rm eff}(\\alpha)$")
     ax.legend(loc="lower right"); panel(ax, "(a)")
     ax = axes[1]
     sel = [r for r in rows if r["target"] == "dispY" and r["functional"] == "max"]
@@ -235,7 +252,7 @@ def fig07_kappa(rows):
         m, s = mean_sd(v); xs.append(a); ms.append(m); ss.append(s)
     if xs:
         ax.errorbar(xs, ms, yerr=ss, fmt="o-", color=C["red"], capsize=1.5)
-        ax.set_xscale("log"); ax.invert_xaxis(); ax.set_xlim(0.09, 8e-5); ax.set_xlabel("field level $\\alpha$ (tighter to the right)"); ax.set_ylabel("$m_{\\rm eff}(\\alpha)$")
+        ax.set_xscale("log"); ax.invert_xaxis(); ax.set_xlim(0.6, 8e-5); ax.set_xlabel("field level $\\alpha$ (tighter to the right)"); ax.set_ylabel("$m_{\\rm eff}(\\alpha)$")
     else:
         ax.text(0.5, 0.5, "no level below the saturation cut", ha="center", va="center", transform=ax.transAxes)
     panel(ax, "(b)")
@@ -256,7 +273,7 @@ def fig08_arch(rows):
                 xs.append(al); ms.append(np.mean(v))
             ax.plot(xs, ms, "o-", color=cmap[i % len(cmap)], label=a_.replace("A", "").replace("_", " "), ms=2.4)
         ax.axhline(0.90, ls="--", color="#444444", lw=0.8)
-        ax.set_xscale("log"); ax.invert_xaxis(); ax.set_xlim(0.09, 8e-5)
+        ax.set_xscale("log"); ax.invert_xaxis(); ax.set_xlim(0.6, 8e-5)
         ax.set_xlabel("field level $\\alpha$ (tighter to the right)")
         ax.set_ylabel("coverage of the maximum")
         ax.set_ylim(0.86, 1.005) if tgt == "dispY" else ax.set_ylim(0.0, 1.02)
@@ -286,23 +303,24 @@ def fig08_arch(rows):
 
 
 def fig14_uncertainty():
-    rows = read_csv(os.path.join(E6, "e6_gap_ci.csv"))
-    if not rows:
-        rows = read_csv(os.path.join(OUT, "gap_ci.csv"))
+    rows = read_csv(_first(os.path.join(E6, "e6_v3_gap_ci.csv"),
+                           os.path.join(OUT, "gap_ci.csv")))
     if not rows:
         print("no gap CI csv; skipping fig14"); return
     cases = []
     for r in rows:
-        c = r.get("case") or r.get("run") or ""
+        c = r.get("case") or r.get("run") or (r.get("arch", "") + " " + r.get("target", "")).strip()
         if c and c not in cases:
             cases.append(c)
     fig, ax = plt.subplots(figsize=(3.6, 2.5))
     for i, c in enumerate(cases):
-        sel = [r for r in rows if (r.get("case") or r.get("run")) == c]
+        sel = [r for r in rows if (r.get("case") or r.get("run") or (r.get("arch", "") + " " + r.get("target", "")).strip()) == c]
         r = sel[0]
         pt = fl(r.get("gap", r.get("gap_pp", "nan")))
-        lo, hi = fl(r.get("test_lo", r.get("ci_lo", "nan"))), fl(r.get("test_hi", r.get("ci_hi", "nan")))
-        lo2, hi2 = fl(r.get("total_lo", "nan")), fl(r.get("total_hi", "nan"))
+        lo = fl(r.get("test_lo", r.get("gap_ci_lo", r.get("ci_lo", "nan"))))
+        hi = fl(r.get("test_hi", r.get("gap_ci_hi", r.get("ci_hi", "nan"))))
+        lo2 = fl(r.get("total_lo", r.get("gap_total_ci_lo", "nan")))
+        hi2 = fl(r.get("total_hi", r.get("gap_total_ci_hi", "nan")))
         ax.plot([lo2, hi2], [i, i], "-", color="#333333", lw=1.0)
         ax.plot([lo, hi], [i, i], "-", color=C["red"], lw=2.2)
         ax.plot(pt, i, "o", color="#333333", ms=3)

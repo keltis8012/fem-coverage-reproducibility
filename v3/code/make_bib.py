@@ -1,5 +1,5 @@
 
-"""Build the v3 bibliography from the verified reference library.
+r"""Build the v3 bibliography from the verified reference library.
 
 - scans manuscript.tex for \cite{...} keys
 - selects those entries from audit_v3/benchmark/bibitems2.json
@@ -8,8 +8,10 @@
 """
 import io, json, os, re, sys
 
-V3 = r'D:\Paper\FEM\05_manuscript\v3'
-BIB = r'D:\Paper\FEM\05_manuscript\audit_v3\benchmark\bibitems2.json'
+V3 = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BIB = os.path.join(V3, 'audit', 'benchmark', 'bibitems2.json')
+if not os.path.exists(BIB):
+    BIB = os.path.join(os.path.dirname(V3), 'audit_v3', 'benchmark', 'bibitems2.json')
 
 
 def urlify(line):

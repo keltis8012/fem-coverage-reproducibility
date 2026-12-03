@@ -1,481 +1,71 @@
-# FEM v3 全文一致性校对报告 · 第 1 轮（数字冻结前）
+# FEM v3 全文一致性校对报告 · 第 5 轮（最终确认）
 
-任务：task-7（全文一致性校对）｜角色：consistency-proofreader｜更新时间：2026-12-01 19:10（Asia/Shanghai）
-本轮性质：**数字尚未冻结的中间轮**。本报告建立清单并校对不随数字变化的部分（结构/符号/交叉引用/LaTeX 卫生/文献），数字项只做“现状定位 + 待冻结后复核”，不作为最终结论。
-复核注记：本报告写定后再次核对 live 文件，manuscript.tex hash 仍为 5811355a…（2026-12-01 19:20 前后），机械检查 P0=48/P1=4/P2=52 与报告一致。
+任务：task-7｜角色：consistency-proofreader｜更新时间：2026-12-01 23:05（Asia/Shanghai）
+最终发布基准：tag v3.0 → commit ab8bc7d8（lead 提供；07_GitHub/v3 包内已核对）；manuscript.tex sha256 d447b5b1e5f0b8c0…（123,496 B）；numbers.tex 3e2c3caf…；supplement.tex 4a5cdea7…；manuscript.pdf 65 页；supplement.pdf 9 页；verify.py 22/22。
+快照：audit_v3/consistency/snapshots/2026-12-01T14-53-40/。历史报告：consistency_report_round1/2/3/4.md。
 
-## 0. 本轮覆盖范围
+## 0. 结论：终版通过（一致性层面）
 
-**已覆盖（本轮完成）**
-1. 交叉引用：label/ref/eqref 全解析、重复 label、图表按首次引用顺序编号、图表是否被正文引用、指向类型是否匹配（Section/Fig./Table/Eq./Prop.）。
-2. 文献表：cite 与 bibitem 双向覆盖、重复项、顺序与 elsarticle-num 编号一致性、bib 内未转义特殊字符、\input{manuscript_bib} 次数。
-3. 符号/记法：α、α_Q、κ、m、j*、Δ、q、e、σ、q_{S(j)}、m_eff、κ_ideal 在正文/公式/表/图注间的一致性；psi/dispY 罗马字；英式拼写；子图引用格式。
-4. 结构：小标题风格、图表编号与引用顺序、Supplementary 引用、附录引用、表/图数量对期刊规格。
-5. LaTeX 卫生：两遍 pdflatex 编译（0 error/0 warning）、undefined/multiply-defined、overfull>5pt、markdown 残留、占位符、空表、X 宏、图文件是否存在、旧图/占位图。
-6. 语言规范：破折号（—/–）、禁用词（novel / first time / importantly / best of our knowledge 等）、冒号解释句、拼写混用。
-7. 数字内部一致性（只查“同一量在不同位置是否一致”）：正文 ↔ 表格 ↔ numbers.tex 宏 ↔ 摘要/结论；CI 与点估计；单位（pp/%/分数）混用；字面量重复宏值。
+第 4 轮剩余 1 项 P0 与 3 项 P1 已逐项修复并复核通过；两份 PDF 与发布包均达到：0 error、0 warning、0 undefined、0 占位符、0 overfull>5pt、0 孤立标题；图 1–14 / 表 1–12 编号连续且全部被引用；补充材料 S1–S11 表号与主文 “Tables S1--S11” 一致；115 引文完全一致；发布包与源树同构且 verify.py 22/22 通过。仅余 2 条 P2 措辞（诊断段 “五架构两轴” 与表格 4 架构的实际覆盖）和 3 项期刊规格偏好（正文词数/Intro 长度/主表数）属 lead 已接受的决策项，不影响终版通过。
 
-**本轮不覆盖（待冻结）**
-- E1–E6 新结果的真伪与“数字→脚本→结果文件→表/图”可追溯性（numbers-verifier / exp 角色职责）。
-- 最终图内曲线与表值的逐点对照（需最终绘图脚本；本轮只查图文件版本与引用）。
-- 参考文献 DOI 的真实性（benchmark-verifier 职责；本轮只查机械项，结果见 §3.3）。
+## 1. 第 4 轮遗留问题修复复核（全部 PASS）
 
-## 1. 校对基线（可复现）
-
-| 项目 | 值 |
-|---|---|
-| 快照目录 | 05_manuscript/audit_v3/consistency/snapshots/2026-12-01T11-00-39/ |
-| manuscript.tex | sha256 5811355ae71fcf759d0b049e9a4a2ceb1c33cec7172ba7d3d6781ed8e1f96906，722 行，109,419 B，mtime 2026-12-01 19:00:30 +08 |
-| numbers.tex | sha256 cef63025b8a121c7685bf93028ce3676086e6ad6e1df2f7a9190d2a02d0ac988 |
-| manuscript_bib.tex | sha256 029aee0dcbd9b7e907c51855f2213174e2d8750d35ef0f9c0e6b25756ef11ff7（115 条 bibitem） |
-| 编译 | 05_manuscript/audit_v3/consistency/build/ 内 pdflatex 两遍：**59 页，0 error，0 warning，0 undefined，0 multiply defined** |
-| 机械检查器 | 05_manuscript/audit_v3/consistency/consistency_check.py（可复跑；P0 时非零退出，结果写 consistency/last_check.json） |
-| 本轮机械计数 | P0=48（37 占位符 + 8 空表 + 3 个 X 宏），P1=4，P2=52（另有 12 项人工 P1/P2，见正文） |
-
-### 1.1 本轮已确认由 lead 修复的两项（仅存档，不再要求处理）
-
-| 旧问题 | 证据 | 现状 |
+| # | 问题 | 复核结果 |
 |---|---|---|
-| \input{manuscript_bib} 出现两次 → 116 条 “Citation multiply defined” | 快照 snapshots/2026-12-01T10-57-41/ 编译日志 16 个 hard error + 116 个 natbib 警告 | 现版本只有 1 次（manuscript.tex:718），编译 0 warning，复核 PASS |
-| bib 中 DOI 下划线未转义（papadopoulos2002inductive、ronneberger2015unet）→ “Missing $ inserted” 等 16 error | 同上日志：3-540-36755-1_29、978-3-319-24574-4_28 | 现 bib 全部 DOI 已包 \url{...}，编译 0 error，复核 PASS |
+| P0-1 | 补充表号 S1–S11 与节号/主文不一致 | **已修并采用“表号独立连续”方案**：最终 supplement.pdf 实测表号 Table S1…S11 连续（pdftotext 逐页），主文 :664 已改为 “Tables S1--S11”，数量 11 与 supplement 实际表数一致。✓ |
+| P1-1 | :403 meff “For the reference seed” 与五 seed 均值口径不符 | 已改为 “Averaged over the five seeds”（:403）；numbers.tex meffmin/max=5.5/8.8 由 fill_numbers.py 从 curves_long.csv 计算。✓ |
+| P1-2 | Table 10 与 :580 覆盖范围不一致 | :580 已重写为 “across the five architectures and both axes of the reference dataset (24 loading-axis runs have a crossing); the external cases are not part of this diagnostic”；Table 10 九行与 diag.csv 的 run 结构一致（loading 5 架构 24 runs；spatial 4 架构 17 runs），:591 “twenty-four loading-axis runs” 自洽。✓（“五架构两轴”措辞见 P2-1） |
+| P1-3 | 正文词数/Intro/表数规格 | 仍为 15,295 词 / 1,808 词 / 12 张主表——属 lead 已接受的期刊规格决策项（图 14 在 14–20 内），不影响一致性结论（P1-3）。 |
+| P2 | :91 “four axes” 未定义 | 已在 :91 定义为 “four axes (loading steps, spatial sites, boundary conditions and a Darcy pressure field)”。✓ |
+| P2 | :192 “untitled” | 已改为 “symmetrically distributed with no predicted margin”。✓ |
+| P2 | 4 个孤儿表 | tables/ 下只剩 12 主表 + 11 补充表 = 23 个文件，孤儿表已删除。✓ |
+| P2 | S1 caption “per-seed” | 已改为 “mean over the five seeds”。✓ |
 
-## 2. P0（阻断项，必须在任何投稿/送审版本中清零）
+## 2. 最终 PDF / LaTeX 核验（PASS）
 
-> P0 口径：导致 PDF 无法干净编译、正文出现可见占位符/空表、报告数字自相矛盾或图表与数字版本不同步的项。
-
-### P0-01 正文 37 个方括号占位符（机械项，逐条见 §5.1）
-
-证据：consistency_check.py → last_check.json 的 37 条 P0-placeholder。分布：
-
-| 位置 | 占位符 |
-|---|---|
-| manuscript.tex:394 | [BOOTCI] |
-| manuscript.tex:396 | [KAPPCI] |
-| manuscript.tex:398 | [MEFFMIN] [MEFFMAX] [RANGERATIO] [KAPPA0] |
-| manuscript.tex:504 | [MECHCOV] |
-| manuscript.tex:515 | [UBSLACKMIN] [UBSLACKMAX] |
-| manuscript.tex:533 | [DARCyFOLD] |
-| manuscript.tex:535 | [CONFPROP] [EQUIPROP] [SHEARPROP] |
-| manuscript.tex:542 | [ECOV] |
-| manuscript.tex:544 | [NSAMP] [NFIT] [NCAL] [NTEST] [FERMSE] |
-| manuscript.tex:553 | [DECISIONTEXT] [PLATEPROP] [PLATEDIRECT] [PLATEGAP] [FAFIELD] [FADIRECT] [WIDTHFACTOR] |
-| manuscript.tex:644 | [TWOIMPL] [MAIN] [SD2] [SD1] [DIFFSEEDS] [DEFLO] [DEFHI] |
-| manuscript.tex:652 | [TIME] [TIME2] [TIMEFE] |
-| manuscript.tex:700 | [COMMIT]（在 \texttt{} 内） |
-
-建议：按 §5.1 的 old→new 批量替换为 numbers.tex 宏（部分宏尚需新增，见 §5.2）；[COMMIT] 待仓库推送后填真实 hash。
-
-### P0-02 8 个被 \input 的表体为空（投稿 PDF 会显示空表）
-
-| 文件 | 现状 |
-|---|---|
-| tables/tab_arch.tex | \midrule 与 \bottomrule 之间 0 行 |
-| tables/tab_decision.tex | 同上 |
-| tables/tab_diag.tex | 同上 |
-| tables/tab_external.tex | 同上 |
-| tables/tab_local.tex | 同上 |
-| tables/tab_mech.tex | 同上 |
-| tables/tab_resolution.tex | 同上 |
-| tables/tab_uncertainty.tex | 仅 “% rows generated by code/make_tables.py” 注释 |
-
-建议：冻结时由 make_tables 脚本生成行；另外 tables/tab_twoimpl.tex、tables/tab_uncertainty_rows.tex 是只有注释的孤儿文件（未被 \input，见 P2-05），要么接入、要么删除。
-
-### P0-03 numbers.tex 中 3 个 X 占位宏，且与附录占位符两套写法并存
-
-- numbers.tex:67-69：\newcommand{\runtime}{X}、\runtimefam{X}、\runtimefe{X}（定义但正文未用，检查器 P0-macro-X）。
-- 正文 Appendix A.4（manuscript.tex:652）用的是 [TIME]/[TIME2]/[TIMEFE]，两套口径并存。
-- 建议：[TIME]→\runtime、[TIME2]→\runtimefam、[TIMEFE]→\runtimefe，并在 numbers.tex 填真实值（去掉 X）。
-
-### P0-04 三个 bootstrap 区间不含对应点估计（审稿人必抓）
-
-现状（manuscript.tex:591、593 与 numbers.tex）：
-
-| 量 | 点估计（正文） | 报出的区间 | 问题 |
-|---|---|---|---|
-| ψ gap | \refgap = 34.9（五种子均值） | \gapci = [31.8, 33.0] | 34.9 不在区间内 |
-| κ | \kappaval = 11.3（五种子均值） | \kappaci = [10.2, 11.2] | 11.3 不在区间内 |
-| α* | \astar = 9.3e-3（五种子均值） | \astarci = [9.4e-3, 1.03e-2] | 9.3e-3 不在区间内 |
-
-证据：numbers-verification.md §2.9 复核的 v2 配对 bootstrap 为 ψ gap 95% CI [31.822, 32.966]、ψ 交点 CI [0.00931, 0.01022]；numbers-verification.md §2.1/§2.3 给出逐 seed gap 32.10/33.76/36.44/34.84/37.15、逐 seed κ 10.95/11.57/11.31/10.46/12.24。即这些区间是 seed-0/参考 seed 的区间（seed-0 gap=32.10、κ=10.95 在区间内），而正文把它们与五种子均值并置。
-
-建议（二选一，推荐前者）：
-1. 区间段落改写为“参考 seed 点估计 + 其区间，再给五种子均值 + 总区间”，例如：
-   For the reference seed the psi gap is 32.1 points with a test-point interval of \gapci; over the five seeds it is \refgap $\pm$ \refgapsd with a total interval of \gaptotalci.
-   κ、α* 同样处理（seed-0 κ=10.95、α*=9.58e-3，数值请 numbers-verifier 确认后再写）。
-2. 或者把 \gapci/\kappaci/\astarci 重算为五模型合并的区间（应包含对应均值）。
-> 注意：numbers.tex 的 \astarci 下界 9.4e-3 与 v2 归档 [9.31e-3, 1.022e-2] 也不完全一致，需 numbers-verifier 确认口径。
-
-### P0-05 附录 B.4(v)（manuscript.tex:687）数值错误，且与命题 (v)/theory_section.tex 矛盾
-
-现状：at α=0.5 the numerator is ln((0.75)^13-(0.25)^13)=ln(0.01455)=-4.23 and the denominator is ln0.5=-0.693, giving 6.10
-
-复算：(0.75)^13-(0.25)^13 = 0.023757，ln(0.023757) = -3.740，m_eff = (-3.740)/(-0.693) = 5.40。
-- 正文命题 (v)（manuscript.tex:252）自己写的是 “runs from **5.40** at α=0.5”，theory_section.tex:343 也是 5.40；theory-verification.md 的独立数值为 5.3955。
-- 因此附录给出 6.10 与命题/独立复核直接矛盾，属 P0 级数字错误。
-
-old→new（manuscript.tex:687）：
-old: \ln((0.75)^{13}-(0.25)^{13})=\ln(0.01455)=-4.23
-new: \ln((0.75)^{13}-(0.25)^{13})=\ln(0.02376)=-3.740
-old: giving 6.10
-new: giving 5.40
-
-### P0-06 图文件与数字不同步：7 张被引用图是 9 KB 级占位图，6 张是 v2 旧图
-
-证据（v3/figs/ 文件大小/时间；被 \includegraphics 的 13 张图）：
-
-| 被引用图 | 大小/时间 | 判定 |
+| 检查 | 结果 | 证据 |
 |---|---|---|
-| figs/fig02_calibration.pdf | 40 KB / 11-27 | v2 旧图（数值可能仍一致，但需重绘并核对 E1 新协议） |
-| figs/fig03_coverage_crossing.pdf | 46 KB / 11-27 | v2 旧图 |
-| figs/fig07_kappa.pdf | 44 KB / 11-27 | v2 旧图 |
-| figs/fig05_width_frontier.pdf | 51 KB / 11-27 | v2 旧图 |
-| figs/fig06_two_definitions.pdf | 33 KB / 11-27 | v2 旧图 |
-| figs/fig04_mechanism.pdf | 57 KB / 11-27 | v2 旧图 |
-| figs/fig08_architecture.pdf | 9.4 KB / 12-01 18:44 | 占位图（E1 新图未生成） |
-| figs/fig09_resolution.pdf | 9.5 KB | 占位图（E2） |
-| figs/fig10_localindex.pdf | 9.3 KB | 占位图（E3） |
-| figs/fig11_external.pdf | 8.5 KB | 占位图 |
-| figs/fig12_decision.pdf | 9.0 KB | 占位图（E4） |
-| figs/fig13_diagnostic.pdf | 9.4 KB | 占位图 |
-| figs/fig14_uncertainty.pdf | 9.2 KB | 占位图（E6） |
+| manuscript.pdf | 65 页；0 error；0 warning；0 undefined；0 multiply-defined | build/manuscript.log（3 遍编译后 warning=0） |
+| supplement.pdf | 9 页；0 error；0 warning；0 undefined；0 Float too large；0 overfull；0 Extra alignment | build/supplement.log |
+| overfull | manuscript 6 处全部 ≤2.61pt（>5pt=0）；supplement 0 处 | 日志解析 |
+| 占位符/X 宏 | 0 | checker P0=0 |
+| 交叉引用 | 0 undefined；图 1–14、表 1–12 编号连续；26 个 float 全部被引用 | aux 解析 |
+| 孤立标题 | manuscript 无、supplement 无（逐页 pdftotext 检测） | verify_final_r5.py |
+| 文献 | 115 bibitem = 115 cite；0 missing / 0 uncited / 0 duplicate；顺序一致 | verify_final_r5.py |
+| 补充材料结构 | 首页仅标题页；节 S1–S7 齐全；表 S1–S11 连续；S3/S4 拆分表无 float 超高 | pdftoppm/pdftotext + supplement.log |
+| 图表规范 | 图 14 张、表 12 张；无空表、无 Extra alignment；图注面板与图一致（第 4 轮复核结论保持，figs 未变） | 第 4 轮 figcheck_r3 + 本轮文件 hash 未变 |
+| 数值 | numbers.tex/正文关键 literals 与 results/、code/out 归档 CSV 一致（第 4 轮全量复算 + 本轮未改动数值文件，numbers.tex hash 未变） | verify_numbers_r3/verify_text_r4/final_check_r4 |
 
-建议：冻结前用最终脚本重绘全部 13 图；在 figs/ 下加 figures_manifest.csv（图号、源脚本、源结果文件、sha256），并把未被引用的 11 张旧图/占位图清出（或移入 figs/_deprecated/），避免投稿包混入。
+## 3. 发布包核验（PASS）
 
-### P0-07 主结果数字与 §3.2/§4.6 的训练协议声明可能不同源（冻结时必须确认）
+- 包位置：07_GitHub/v3/（与源树同构：manuscript.tex / manuscript_bib.tex / numbers.tex / supplement.tex / tables/（23 表）/ figs/（27 文件，含 14 使用图）/ code/（12 脚本）/ results/（lead,e1,e1b,e2,e3_v3,e4,e6_v3）/ data/fe_sample_200.npz / audit/ / reproduce_all.sh / README.md / MANIFEST_v3.csv）。
+- 包内 manuscript.tex、numbers.tex、supplement.tex、manuscript.pdf、supplement.pdf 的 sha256 与源树（05_manuscript/v3）**逐字节一致**；MANIFEST_v3.csv 记录各文件 sha256 与字节数。
+- 包内 verify.py：运行结果 **22 checks, 0 failures, ALL CHECKS PASSED**（与 lead 提供一致）。
+- 推送日志：_push_github.log 显示 git push 成功、main 分支新建、PUSH_EXIT=0；tag v3.0 / commit ab8bc7d8 由 lead 侧记录。
+- reproduce_all.sh 结构完整（fill_numbers → make_tables → make_figs ×3 → make_supp_tables → make_bib → verify → pdflatex ×3），可在包内直接执行。
 
-- numbers.tex 的参考配置数值（\refgap=34.9、\refprop=0.553、\refwidth≈0.59/0.60、\astar=9.3e-3、\kappaval=11.3、\requiredlevel=99.07、\tightenfactor=5.38、\disp*、\twodef*）与 numbers-verification.md §2.1–§2.6 复核的 v2 归档值（34.858、0.55324、0.600、9.3003e-3、11.307、99.07、5.376、0.97176、5.416e-4 等）逐项吻合到舍入位。
-- 但 §3.2（manuscript.tex:311 起）描述参考模型为“Adam + cosine decay + patience 20 + 最多 300 epoch 的充分训练”，§4.6（:446 起）称“training budget was raised until the validation loss stops improving”。若主表数字仍来自 v2 的 10-epoch 模型归档，则协议陈述与数字来源不一致（brief P5 的审稿风险点）。
-- 建议：冻结时二选一并同步：(a) 用 E1 的 A1（充分训练）重跑参考配置并更新全部参考宏/表/图；(b) 若保留 v2 归档数字，则 §3.2/§4.6 必须如实写明参考模型的实际训练预算，并把 “fully trained/converged” 措辞限定到 E1 架构族。
+## 4. 最终 P0 / P1 清单
 
-## 3. P1（影响审稿判断，冻结前修）
+- **P0：0 项。**
+- **P1：1 类（期刊规格决策项，非一致性错误）**：正文 15,295 词（journal_spec 目标 10,000–14,000）；Introduction 1,808 词（brief 750–900）；主表 12 张（journal_spec 4–8）。图 14 张在 14–20 内 ✓。若 lead 已接受 65 页 preprint 形态，可视为“已知偏离、接受”。
+- **P1（一致性）**：0 项。
 
-### 3.1 结构与图表规格
+## 5. 仍可选修的 P2（不阻塞终版）
 
-**P1-01 两张图从未被正文引用**
-- fig:resolution（manuscript.tex:466-474，Fig. 7）：§4.7 正文只引 Table~\ref{tab:resolution}。
-- fig:decision（manuscript.tex:544-552，Fig. 11）：§4.11 正文只引 Table~\ref{tab:decision}。
-- 建议：在 §4.7 首段加入 “Fig.~\ref{fig:resolution} shows…”，在 §4.11 首段加入 “Fig.~\ref{fig:decision} shows…”（或删图）。检查器：P1-float-unref。
+1. **P2-1 :580 措辞**：“across the five architectures and both axes of the reference dataset”——diag.csv 实际为 loading 轴 5 架构（24 runs）、spatial 轴 4 架构（A1–A4，17 runs；无 A5 dispY run），Table 10 也是 9 行（5+4）。建议改为 “across the five architectures on the loading axis and the four architectures with an archived diagnostic on the spatial axis (24 loading-axis runs have a crossing); the external cases are not part of this diagnostic”。
+2. **P2-2 补充材料节标题**：节标题仍为 S1–S7 而表号为 S1–S11（lead 选定表号独立连续方案），读者在 S4 节会看到 Table S5 起。建议顺手在节标题加表范围（如 “S4. External cases (Tables S5–S8)”）或去掉节标题的 S 前缀；纯导航性，不影响一致性结论。
+3. **P2-3 发布包 audit/ 副本**：07_GitHub/v3/audit/consistency_report.md 与 checklist 仍是第 4 轮副本（hash 2322cbfb…，与本轮终版报告不同）。若要把我的终校报告随包发布，请在最终推送前把 audit_v3/consistency_report.md 与 consistency_checklist.csv 重新拷入 07_GitHub/v3/audit/ 并更新 MANIFEST。
+4. **P2-4 fill_numbers.py 硬编码**：kappasd=0.28、twodefratio=45、twodefsimul=1.1e-3、zmin/zmax=84/88、runtimefam/runtimefe、板算例参数仍为常量（verify.py 覆盖了正文引用值，结论不受影响）；建议注释定义或改为 CSV 计算。
+5. **P2-5 其他**：manuscript 33 处 underfull（p 列，渲染正常）；首页 overfull 2.61pt、tab_checklist 0.78×5（均 <5pt）；Data availability 首句 “All data used in this study are public.” 与自建 plate 数据措辞可再润色；7 个未用宏（表内字面量）。
 
-**P1-02 主表 12 个，超过目标 6–8（journal_spec：4–8，中位 4）**
-- 现状：tab:1, tab:ideal, tab:main, tab:arch, tab:resolution, tab:local, tab:mech, tab:external, tab:decision, tab:diag, tab:uncertainty, tab:checklist 共 12 个。
-- 建议：把 4–5 个移入 Supplementary：推荐 tab:resolution→S2、tab:local→S3、tab:mech→S4、tab:diag→S5（tab:1/tab:ideal/tab:main/tab:arch/tab:external/tab:decision/tab:uncertainty/tab:checklist 留正文 = 8 个）。相应更新正文 Table~\ref 为 “Table S…” 形式或保留 \ref 到补充材料文件（需新建补充材料，见 P1-11）。
+## 6. 证据文件
 
-**P1-03 Introduction 1784 词，超出 brief 目标 750–900 词（2 倍）**
-- 现状：manuscript.tex:59–97（§1.1 动机 + §1.2 Related Work + §1.3 贡献）。同口径统计：v3 1784 词；正文总量 13,406 词（在 10k–14k 内，压缩 Intro 后约 12.4k，仍安全）。
-- 建议：按 brief P9 压到 750–900 词；§1.2 已有独立 Related Work 可保留但精简；重点删除 §1.1 第 4 段（:69）与 §1.2 中与 §2/§4 重复的方法罗列。
-
-**P1-04 “four axes” 与 §2.1 的 “two axes” 冲突（同一个词两种计数）**
-- 现状：摘要（manuscript.tex:49）“……five architectures, three field resolutions and four axes”；Intro（:91）“……five fully trained surrogate architectures, three field resolutions, four axes, two functional types……”。而 §2.1（:105）明确：“……along two axes. The first axis is the psi series……The second is the 784 spatial sites……”；§4.10 又称外部算例是 “two further cases”，§4.11 是 “a finite-element……decision case”。四个 axis 在文中从未定义。
-- 建议（词数敏感，见 P1-13）：摘要改 four axes → two external cases（+1 词，摘要 247→248，仍 ≤250）；Intro 改 three field resolutions, four axes, two functional types → three field resolutions, two axes, two external cases and two functional types（+3 词，Intro 反正要压缩）。
-
-**P1-05 “Four datasets” 与 “The fifth case” 计数自相矛盾**
-- 现状：manuscript.tex:294 “Four datasets enter the measurement”；但 :302 段末 “A fourth dataset keeps the digit input……”之后，:304 又 “The fifth case is a finite-element plate……”。实际列举为 5 个算例（MNIST-dispY / MNIST-psi 算 2 个 target，Darcy、3 种加载协议、plate）。
-- 建议：:294 改为 Five cases enter the measurement. Each case uses one fixed split, stated where it differs from the 40/20/10 default, so that no comparison below mixes a change of data with a change of calibration target.（同时覆盖 P1-06 的切分口径）。
-
-**P1-06 切分比例陈述互相矛盾**
-- 现状：:298 主协议 fit 40,000 / cal 20,000 / test 10,000；:302 Darcy 为 6,000/2,000/2,000（60/20/20）；:304 plate 为 3,500/800/700（70/16/14）；但 :522 声称外部算例 “both keep the calibration rule, the split ratios and the architecture class and change only the data and the boundary condition”。
-- 建议：:522 改 both keep the calibration rule and the architecture class and change only the data and the boundary condition; the split ratio of each case is the one stated in Section~\ref{sec:data}.（Darcy 的 60/20/20 与 plate 的 70/16/14 已在 §3.1 写明，需 lead 确认是否还要在 §4.10 复述）。
-
-### 3.2 数字与表格
-
-**P1-07 tables/tab_main.tex:12 单位混用：覆盖率（0–1）后面括号里放的是 gap 的 seed s.d.（百分点）**
-- 现状：max over 13 loading steps…… & \refprop{} (\refgapsd) & \refdirect & $+$\refgap{} & under-covers，其中 \refprop=0.553、\refgapsd=2.0 → 印出 “0.553 (2.0)”，而 v2 表 3 的写法是 “0.5532 (0.0213)”。
-- 同时：第 2–4 行 0.900/0.901/0.903 与 $-$8.7 是裸字面量；4 行的 Direct 与 Gap 都没有给 seed s.d.，与 caption “mean with seed s.d. in parentheses” 不符。
-- 建议：按 numbers-verification.md §2.1 的五种子值补全（新增宏见 §5.2）：第 1 行 0.553 (0.021) & 0.902 (0.003) & +34.9 (2.0)；第 2 行 0.987 (0.003) & 0.900 (0.003) & -8.7 (0.4)；第 3 行 0.9999 (0.0001) & 0.901 (0.003) & -9.9 (0.3)；第 4 行 0.9976 (0.0003) & 0.903 (0.002) & -9.4 (0.2)。或只保留已核对的这一个 s.d. 并把 caption 改为 “seed s.d. given where reported”。
-
-**P1-08 \refwidth=0.59 与复核值 0.600 以及正文 “40% narrower” 不一致**
-- 现状：numbers.tex:11 \newcommand{\refwidth}{0.59}；manuscript.tex:423/602 “40\% narrower”；numbers-verification.md §2.4 复核 α=0.05 宽度比为 0.600±0.018；v2 正文亦写 “width ratio 0.60”，且 1−0.60=0.40 才等于 “40% narrower”。
-- 建议：\newcommand{\refwidth}{0.59} → \newcommand{\refwidth}{0.60}。若 0.59 来自新 E1 重跑，则同步改正文 “40%” → “41%” 并说明口径；二者不能混。
-
-**P1-09 tables/tab_uncertainty.tex caption 与正文实现口径冲突**
-- 现状：caption（第 4 行）称 “The psi row is the second implementation of Appendix~\ref{app:repro}”；但 manuscript.tex:591 写 “For the reference configuration the test-point interval……”，上下文是主实现（Appendix A.2 反而把第二实现作为对照 57.9% vs 55.3%）。表与正文对“这一行是哪个实现”给出相反说法。
-- 建议：caption 删除该句，或改为 The psi row uses the main implementation of Section~\ref{sec:gap}; Appendix~\ref{app:repro} compares the two implementations.（若确为第二实现，则正文 :591 需明示并改用第二实现数值，同时 gap 不应再报 34.9）。
-
-**P1-10 tables/tab_external.tex caption 行结构与 §4.10 正文不一致**
-- 现状：caption “The first three rows use the Darcy pressure field over 1,024 sites……the last three use the loading-step series under three boundary conditions……”（3+3=6 行）；而 §4.10 正文只有 1 个 Darcy 算例 + 3 个加载协议（4 行），且正文说 Darcy 是 “with 1,024 sites……2,000 test”。
-- 建议：冻结填充表体时统一：若表为 4 行（Darcy + confined/equibiaxial/shear），caption 改为 Each row is one external case. The Darcy pressure field is evaluated over 1,024 sites with 2,000 test points per seed; the three loading-step protocols use 10,000 test points per seed.；若确实要 3 个 Darcy 分辨率/变体，则 §4.10 必须补写这 3 行的定义。
-
-**P1-11 正文 4 处引用 supplementary material，但 v3/ 下没有补充材料文件**
-- 位置：manuscript.tex:95（the supplementary material carries the per-cell tables）、:313（the configuration search is reported in the supplementary material）、:346（reported in full in the supplementary material）、:648（the supplementary tables）。
-- 现状：v3/ 目录无 Supplementary*.tex（v2 有 Latex/Supplementary_Tables.tex）。检查器 P1-supp-missing。
-- 建议：新建 v3/supplementary.tex（S1–S6，承接 P1-02 移出的表），并在两个 tex 之间统一 “Supplementary Table S…” 引用格式。
-
-**P1-12 自适应分数（site-standardised）结论缺实验节，措辞违反 brief P12，且交叉引用指向错节**
-- 现状：Intro (:93) “A site-standardised score removes the deficit at the working level”；Limitations (:614) “the site-standardised score of Section~\ref{sec:arch} restores target coverage at the working level”；贡献列表 (:97) “A repair hierarchy, from a site-standardised score at one end……”。但 Results 无对应小节/表/图；sec:arch 是“架构族”节。brief P12 要求写 “restores coverage at or above target” 并给 93.2–95.0% 实测。
-- 建议：(a) 在 §4.x 增加“site-standardised control”小节（可放 Supplementary）报告五 case 的 0.932–0.950 与 gap −2.9~−5.3；或 (b) 删除 Intro/Limitations 中的结论性表述，只保留 §3.4 的方法描述。若保留现状，至少把 Section~\ref{sec:arch} 改为 Section~\ref{sec:rules}、restores target coverage 改为 restores coverage at or above the target。
-
-**P1-13 摘要 247/250 词，只剩 3 词余量**
-- 现状：摘要（manuscript.tex:48-50）247 词（同口径统计）；CMAME 硬限制 250 词。P1-04 的“four axes”修改若增词会直接超限。
-- 建议：任何摘要修改都必须是**词数中性或减少**；例如把 “which fixes the reference against which an exponent read off a coverage curve can be compared” 缩短为 “which fixes the reference for an exponent read off a coverage curve”，并同时做 P1-04 的 “four axes”→“two external cases”（+1 词），净词数仍 ≤250。冻结后需在 build 目录用脚本复算词数。
-
-**P1-14 附录 B.3 证明中的概率表述不成立（结论不受影响，但证明有瑕）**
-- 现状（manuscript.tex:673）：the event {max_j e_j <= q} contains the joint event and exceeds it by the event that the maximum is at most q while some entry is below -q, **whose probability is** (\alpha/2)(1-\alpha/2)^{m-1}>0 for m>=2, so (1-\alpha)^m<p_ideal...
-- 复算：A\J = {max<=q, 至少一个 e_j<-q} 的概率为 P(A)-P(J) = (1−α/2)^m−(1−α)^m；例如 m=13、α=0.05 时为 0.2062，而文中 (α/2)(1−α/2)^{12}=0.0184（差一个量级）。文中式子其实是“某一个指定条目 <−q 且其余在 [−q,q]”的概率，是 A\J 的**下界**而非等号。
-- 建议改为（结论仍成立）：
-  `the difference AJ contains the event that one specified entry is below -q while all others lie in [-q,q], whose probability is (alpha/2)(1-alpha/2)^{m-1}; since p_ideal-(1-alpha)^m = P(A\J)-(alpha/2)^m >= (alpha/2)[(1-alpha/2)^{m-1}-(alpha/2)^{m-1}] > 0 for m>=2`
-  （theory_section.tex:218-221 同句，需同步修订；请 theory-verifier 复核。）
-- 影响：P1（数学严格性），不改变任何数值结论；但 CMAME 审稿人可能核对。
-
-### 3.3 文献机械项（本轮复核结论：PASS，列出证据）
-
-- \cite 唯一键 115 个 = \bibitem 115 个；0 missing、0 uncited、0 duplicate；bibitem 顺序与首次引用顺序一致（elsarticle-num 编号正确）。
-- bib 内未转义 _/&/% 0 处（DOI 全部 \url 化）。
-- \input{manuscript_bib} 1 次；thebibliography 环境 1 个。
-- 附注：v3/audit_bib_keys.txt（“MISSING: pdebench2022; UNCITED: stocker2025gentle, r29, r32”）是旧快照产物，当前已不成立，勿再引用该文件。
-
-### 3.4 语言规范
-
-- 破折号（U+2014/U+2013）、markdown 残留（**、##、行首 -）：0 处，PASS。
-- 禁用词（novel / for the first time / importantly / to the best of our knowledge / worth noting）：0 处。
-- 冒号解释句：全文约 17 处（brief §7.2 要求句内不用冒号引出解释）。示例：:139、:173、:213、:370、:396、:457、:464、:515、:537、:553、:562、:593、:638。建议逐句改为句号/分号或 because/which 从句（P2-08）。
-- 英式拼写混用 1 处：:659 “maximizing” → “maximising”（其余 -ise 统一）。
-
-## 4. P2（建议项，可与冻结同步）
-
-**P2-01 符号/记法**
-| 位置 | 现状 | 建议 |
-|---|---|---|
-| manuscript.tex:322 | $|e_{ij}|/\sigma_j$、$\mu_{ij}\pm q_s\sigma_j$ | 与 :334 的 \hat\sigma_j 统一为 $|e_{ij}|/\hat\sigma_j$、$\hat{y}_{ij}\pm q_s\hat\sigma_j$；\mu_{ij} 在全文未定义（预测一律 \hat{y}） |
-| manuscript.tex:261 | e_{i,j}（带逗号） | 统一为 e_{ij}（全文其余处） |
-| manuscript.tex:185 | “symmetric and untitled” | → “untilted”（无 tilt，错别字，语义关键） |
-| manuscript.tex:398/409/457 | Fig.~\ref{fig:kappa}a 等（无括号） | caption 面板写作 “(a)”，正文统一为 Fig.~\ref{fig:kappa}(a) 或全部用无括号风格 |
-| tables/tab_1.tex:4 | label tab:1 | 建议改 tab:criteria（与 tab:main 风格一致；需同步 6 处 \ref{tab:1}） |
-
-**P2-02 numbers.tex 宏使用面不全（13 个宏未使用）**
-\dispgap、\dispgapsd（正文改用字面量 8.7/0.4）、\kappaarchmin/max、\localcovmin/max、\platetest/\plateprop/\plategap/\platefa（因 :553 仍是占位符）、\runtime*（X）。
-建议：占位符替换后自然启用 plate 宏；其余删除或使用。
-
-**P2-03 字面量重复宏值（宏更新后文字会失同步）**，人工筛选后确认的同量重复：
-- 8.7（\dispgap）：:49、:374、:387、:537、:600 与 tables/tab_main.tex:14；
-- 55.3/90.2（\refprop/\refdirect）：:49、:602；
-- 40\%（=1−\refwidth）：:423、:602；
-- 99.1（≈\requiredlevel）：:602；
-- 1.75（κ/κ_ideal）与 6.47：:256、:396；
-- 5.38（\tightenfactor）：:407；
-- 0.972、5.4\times10^{-4}（\twodefqoi/\twodefsimul）：:618。
-建议：全部可机械替换为宏（若宏格式不含百分号/科学计数法，先按 §5.2 加宏）；无法宏化的（如 0.966/0.984、0.9507/0.0006、7.9/14.4、0.31/4.11、67/19/6.6、0.26）建议补进 numbers.tex，保证“唯一事实源”。
-
-**P2-04 overfull box（编译实测，>5pt 的 3 处）**
-| 位置 | 量 | 修法 |
-|---|---|---|
-| tables/tab_arch.tex 表头（7 列） | 11.0pt | \setlength{\tabcolsep}{3pt} → 2pt，或 \footnotesize 改 \scriptsize |
-| tables/tab_local.tex 表头（6 列） | 98.6pt（严重） | 表头改两行/缩写（strat. cov.、site-wise、const-width、hit rate），或改 p{} 列 |
-| manuscript.tex:696 附录 B.5 长概率不等式 | 19.1pt | 拆成 aligned 两行（在 \ge 处折行） |
-| tables/tab_checklist.tex | 0.78pt×4 | p 列宽和 0.85→0.83\linewidth 或 \tabcolsep 1pt |
-| 第 1 页输出例程 | 2.6pt | 可忽略（\emergencystretch 已设 3em） |
-
-**P2-05 孤儿文件**：tables/tab_twoimpl.tex、tables/tab_uncertainty_rows.tex 未被 \input；figs/ 下 11 张未被引用（fig01_study_design、fig08_external、fig09_adaptive_controls、fig10_uncertainty、fig15_schematic、fig1_calibration、fig2_coverage_vs_alpha、fig3_meff、fig4_width_ratio、fig5_two_definitions、fig6_two_implementations）。建议删除/归档，避免投稿包混入。
-
-**P2-06 结论式小标题覆盖不全**：Results 13 个小节中 7 个是结论式（fieldcal、width、arch、localindex、mech、diag 等），其余（gap、crossing、twodef、resolution、external、uncertainty）是名词短语；brief §4.2 要求“结论式小标题全面化”。建议改写（例：“The transmission gap and its sign” → “The gap changes sign between axes”；“Two external cases” → “The sign replicates outside the digit setting”）。
-
-**P2-07 冒号小标题 2 处**：:475 “Stratified local-index calibration: certified where the strata are populated”、:499 “The mechanism: the bound is tight…”。建议改为无冒号句式（与 brief §7.2 一致）。
-
-**P2-08 语言细节**
-- :610 “The three propositions of Section 2”：§2 实有 4 个 proposition（bound/ideal/kappa/local）+ 1 lemma + 2 corollary → 改 “The propositions of Section~\ref{sec:theory}” 或 “The three propositions of Sections 2.2–2.4”。
-- :591 “seed contribution is about seven times the test-point contribution”：用 \gapci（宽 1.2pp）与 \gaptotalci（宽 6.0pp）只能得到约 5 倍（按宽度）或约 3 倍（按均值 s.e.），无法复现 7 倍；需 E6 给出定义或改数。
-- :591 “two-proportion z” 与 §3.5 :344 “the appropriate test is paired” 口径冲突；且 z=113–132 只有把 5 seed 的 10k 点当 50k 合并才说得通，需注明。
-- :591 Darcy “so only the sign is reported”：−0.3pp 低于分辨率，连符号也不可分辨；建议 “neither the sign nor the magnitude is resolved; the crossing is the quantity used”。
-- :489 “above the certified lower bound”：0.924 与 0.918 相差 0.006 < 二项半宽 0.012，应写 “at or above … within the binomial error”（:491 “sits on it” 的说法更稳妥）。
-- 摘要 247/250 词（余 3 词），任何增词修改都会超限；建议同时删 2–3 词（如把 “which fixes the reference against which an exponent read off a coverage curve can be compared” 缩短）。
-- highlights.txt：5 条均 ≤85 字符（最长 75），PASS；但第 3 条 “not (1-a)^m but (1-a/2)^m” 漏掉 -(a/2)^m（正文公式为 (1−α/2)^m−(α/2)^m），建议改 “...not (1-a)^m but (1-a/2)^m-(a/2)^m.”（84 字符，仍合规）；第 5 条 “within one point” 建议 “within one coverage point”（84 字符）。
-
-**P2-09 Data and code availability（:700）**
-- “All data used in this study are public.” 与同段“plate-with-hole dataset generated for this paper”矛盾。
-- 建议改为 “All datasets used in this study are available, either from the original archives or from the archive released with this paper.”
-- [COMMIT] 待填真实 commit；仓库 URL 可访问性由 benchmark-verifier/lead 确认。
-
-**P2-10 图注与数值**
-- Fig. 3 caption（:403）“the dashed line is \kappa=\kappaval”（五种子均值 11.3），但 (a) 面板是 “reference seed” 的 m_eff，且正文 :398 说 “the crossing value for that same seed, [KAPPA0]”；应标记 seed-0 值而非均值（或 caption 说明两条线）。
-- tab_ideal.tex “392” vs 正文 :217 “392.0”：统一小数位（建议表内 392.0 / 6.47 / 24.5 / 98.0）。
-- tab_external.tex caption “the exponent in the last column is the median over seeds” 与 tab_main/tab_arch 的 “five-seed mean” 口径不同，建议统一为 mean ± sd 或明确 median 的理由。
-
-## 5. 机械替换清单（可直接批量应用）
-
-> 说明：以下 old 字符串均从本轮快照逐字复制（含 LaTeX 转义）；替换前建议先做备份。行号为快照 2026-12-01T11-00-39。
-
-### 5.1 占位符 → 宏（manuscript.tex）
-
-    manuscript.tex:394   [BOOTCI]      -> \astarci
-    manuscript.tex:396   [KAPPCI]      -> \kappaci
-    manuscript.tex:398   [MEFFMIN]     -> \meffmin          (新增宏, 见 5.2)
-    manuscript.tex:398   [MEFFMAX]     -> \meffmax          (新增)
-    manuscript.tex:398   [RANGERATIO]  -> \meffrange        (新增; seed-0 全水平 1.094 -> 1.09)
-    manuscript.tex:398   [KAPPA0]      -> \kappaKzero       (新增; seed-0 kappa 10.95 -> 10.95)
-    manuscript.tex:504   [MECHCOV]     -> \mechcov          (新增; 待 E 数值)
-    manuscript.tex:515   [UBSLACKMIN]  -> \ubslackmin       (新增)
-    manuscript.tex:515   [UBSLACKMAX]  -> \ubslackmax       (新增)
-    manuscript.tex:533   [DARCyFOLD]   -> \darcyfold        (0.0505)
-    manuscript.tex:535   [CONFPROP]    -> \confprop         (0.587)
-    manuscript.tex:535   [EQUIPROP]    -> \equiprop         (0.529)
-    manuscript.tex:535   [SHEARPROP]   -> \shearprop        (0.582)
-    manuscript.tex:542   [ECOV]         -> \platecov
-    manuscript.tex:544   [NSAMP]        -> \platesamples
-    manuscript.tex:544   [NFIT]         -> \platefit
-    manuscript.tex:544   [NCAL]         -> \platecal
-    manuscript.tex:544   [NTEST]        -> \platetest        (已有宏, 700)
-    manuscript.tex:544   [FERMSE]       -> \plateermse
-    manuscript.tex:553   [DECISIONTEXT] -> 手工段落（见 5.3）
-    manuscript.tex:553   [PLATEPROP]    -> \plateprop        (已有宏 0.68)
-    manuscript.tex:553   [PLATEDIRECT]  -> \platedirect
-    manuscript.tex:553   [PLATEGAP]     -> \plategap         (已有宏 22)
-    manuscript.tex:553   [FAFIELD]      -> \platefa          (已有宏 0.0)
-    manuscript.tex:553   [FADIRECT]     -> \platefadirect
-    manuscript.tex:553   [WIDTHFACTOR]  -> \platewidth
-    manuscript.tex:644   [TWOIMPL]      -> \twoimpl
-    manuscript.tex:644   [MAIN]         -> \twomain
-    manuscript.tex:644   [SD2]          -> \twosd
-    manuscript.tex:644   [SD1]          -> \mainssd
-    manuscript.tex:644   [DIFFSEEDS]    -> \twodiff
-    manuscript.tex:644   [DEFLO]        -> \twodeflo
-    manuscript.tex:644   [DEFHI]        -> \twodefhi
-    manuscript.tex:652   [TIME]         -> \runtime
-    manuscript.tex:652   [TIME2]        -> \runtimefam
-    manuscript.tex:652   [TIMEFE]       -> \runtimefe
-    manuscript.tex:700   [COMMIT]       -> <github commit hash>
-
-### 5.2 numbers.tex 建议修订/新增（含 P1-08、P1-07、P0-04）
-
-    % 修订（P1-08）
-    \newcommand{\refwidth}{0.59}  ->  \newcommand{\refwidth}{0.60}
-
-    % 新增：主表 seed s.d.（数值来自 numbers-verification.md §2.1，五种子）
-    \newcommand{\refpropsd}{0.021}
-    \newcommand{\refdirectsd}{0.003}
-    \newcommand{\disppropsd}{0.003}
-    \newcommand{\dispdirec}{0.900}
-    \newcommand{\dispdirecsd}{0.003}
-    \newcommand{\psimeandirect}{0.901}
-    \newcommand{\psimeandirectsd}{0.003}
-    \newcommand{\psimeangapsd}{0.3}
-    \newcommand{\dispmeandirect}{0.903}
-    \newcommand{\dispmeandirectsd}{0.002}
-    \newcommand{\dispmeangapsd}{0.2}
-
-    % 运行时（P0-03）
-    \newcommand{\runtime}{<实测>}
-    \newcommand{\runtimefam}{<实测>}
-    \newcommand{\runtimefe}{<实测>}
-
-    % 交叉/机制/诊断（占位符对应；数值由 exp/numbers-verifier 冻结时填）
-    \newcommand{\meffmin}{10.38}
-    \newcommand{\meffmax}{11.36}
-    \newcommand{\meffrange}{1.09}
-    \newcommand{\kappaKzero}{10.95}
-    \newcommand{\mechcov}{<待定>}
-    \newcommand{\ubslackmin}{<待定>}
-    \newcommand{\ubslackmax}{<待定>}
-    \newcommand{\darcyfold}{0.0505}
-    \newcommand{\confprop}{0.587}
-    \newcommand{\equiprop}{0.530}
-    \newcommand{\shearprop}{0.582}
-    \newcommand{\platecov}{<待定>}
-    \newcommand{\platesamples}{5000}
-    \newcommand{\platefit}{3500}
-    \newcommand{\platecal}{800}
-    \newcommand{\plateermse}{<待定>}
-    \newcommand{\platedirect}{<待定>}
-    \newcommand{\platefadirect}{<待定>}
-    \newcommand{\platewidth}{<待定>}
-    \newcommand{\decisiontext}{<手工句>}
-    \newcommand{\twoimpl}{<待定>}
-    \newcommand{\twomain}{<待定>}
-    \newcommand{\twosd}{<待定>}
-    \newcommand{\mainssd}{<待定>}
-    \newcommand{\twodiff}{<待定>}
-    \newcommand{\twodeflo}{<待定>}
-    \newcommand{\twodefhi}{<待定>}
-
-> \meffmin/\meffmax/\meffrange/\kappaKzero 的 seed-0 数值来自 numbers-verification.md §2.3（m_eff(seed0) 10.378–11.359、range ratio 1.094、κ0=10.9507）；若 v3 E6 重算口径不同（\rangeratio=1.02 为 bootstrap 口径），请 numbers-verifier 确认后再定。
-
-### 5.3 正文逐字替换（old → new）
-
-    manuscript.tex:49   four axes
-                     -> two external cases
-    manuscript.tex:91   three field resolutions, four axes, two functional types
-                     -> three field resolutions, two axes, two external cases and two functional types
-    manuscript.tex:185  symmetric and untitled
-                     -> symmetric and untilted
-    manuscript.tex:261  |e_{i,j}|
-                     -> |e_{ij}|
-    manuscript.tex:294  Four datasets enter the measurement, and each is used with one fixed split so that no comparison below mixes a change of data with a change of calibration target.
-                     -> Five cases enter the measurement. Each case uses one fixed split, stated where it differs from the 40/20/10 default, so that no comparison below mixes a change of data with a change of calibration target.
-    manuscript.tex:322  where $\sigma_j$ is the RMS calibration residual at entry $j$, and uses $\mu_{ij}\pm q_s\sigma_j$ at entry $j$
-                     -> where $\hat\sigma_j$ is the RMS calibration residual at entry $j$, and uses $\hat{y}_{ij}\pm q_s\hat\sigma_j$ at entry $j$
-    manuscript.tex:322  $|e_{ij}|/\sigma_j$
-                     -> $|e_{ij}|/\hat\sigma_j$
-    manuscript.tex:522  both keep the calibration rule, the split ratios and the architecture class and change only the data and the boundary condition.
-                     -> both keep the calibration rule and the architecture class and change only the data and the boundary condition; the split ratio of each case is the one stated in Section~\ref{sec:data}.
-    manuscript.tex:610  The three propositions of Section~\ref{sec:theory}
-                     -> The propositions of Section~\ref{sec:theory}
-    manuscript.tex:614  the site-standardised score of Section~\ref{sec:arch} restores target coverage at the working level
-                     -> the site-standardised score of Section~\ref{sec:rules} restores coverage at or above the target at the working level   % 注意 P1-12：该结论目前无结果节支撑
-    manuscript.tex:659  maximizing over $j$
-                     -> maximising over $j$
-    manuscript.tex:687  \ln((0.75)^{13}-(0.25)^{13})=\ln(0.01455)=-4.23
-                     -> \ln((0.75)^{13}-(0.25)^{13})=\ln(0.02376)=-3.740
-    manuscript.tex:687  giving 6.10
-                     -> giving 5.40
-    manuscript.tex:700  All data used in this study are public.
-                     -> All datasets used in this study are available, either from the original archives or from the archive released with this paper.
-    manuscript.tex:700  (commit \texttt{[COMMIT]})
-                     -> (commit \texttt{<hash>})
-
-### 5.4 表格逐字替换（old → new）
-
-    tables/tab_main.tex:12  \refprop{} (\refgapsd) & \refdirect & $+$\refgap{} & under-covers
-                         -> \refprop{} (\refpropsd) & \refdirect{} (\refdirectsd) & $+$\refgap{} (\refgapsd) & under-covers
-    tables/tab_main.tex:13  \dispprop{} & 0.900 & $-$8.7 & over-covers
-                         -> \dispprop{} (\disppropsd) & \dispdirec{} (\dispdirecsd) & $-$\dispgap{} (\dispgapsd) & over-covers
-    tables/tab_main.tex:14  \psimeanprop & 0.901 & $-$\psimeangap & width only
-                         -> \psimeanprop{} (\psimeanpropsd) & \psimeandirect{} (\psimeandirectsd) & $-$\psimeangap{} (\psimeangapsd) & width only
-    tables/tab_main.tex:15  \dispmeanprop & 0.903 & $-$\dispmeangap & width only
-                         -> \dispmeanprop{} (\dispmeanpropsd) & \dispmeandirect{} (\dispmeandirectsd) & $-$\dispmeangap{} (\dispmeangapsd) & width only
-    tables/tab_uncertainty.tex:4  The psi row is the second implementation of Appendix~\ref{app:repro}.
-                         -> The psi row uses the main implementation of Section~\ref{sec:gap}; Appendix~\ref{app:repro} compares the two implementations.
-    tables/tab_external.tex:3  The first three rows use the Darcy pressure field over 1,024 sites with 2,000 test points per seed; the last three use the loading-step series under three boundary conditions with 10,000 test points per seed.
-                         -> Each row is one external case. The Darcy pressure field is evaluated over 1,024 sites with 2,000 test points per seed; the three loading-step protocols use 10,000 test points per seed.
-
-> tab_main 的 \disppropsd/\psimeanpropsd/\dispmeanpropsd 需按 §5.2 补宏（数值：0.003/0.0001/0.0003）。
-
-### 5.5 highlights.txt
-
-    line 3:  The ideal reference for m independent entries is not (1-a)^m but (1-a/2)^m.
-          -> The ideal reference for m independent entries is not (1-a)^m but (1-a/2)^m-(a/2)^m.
-    line 5:  A calibration-only diagnostic predicts the required level within one point.
-          -> A calibration-only diagnostic predicts the required level within one coverage point.
-
-## 6. 冻结后复检清单（lead 通知数字冻结后执行）
-
-1. 运行 python 05_manuscript/audit_v3/consistency/consistency_check.py → 要求 P0=0（当前 48）。
-2. 在 audit_v3/consistency/build/ 用最新 v3 文件重编译两遍 → 要求 0 error、0 warning、0 undefined、0 multiply defined；overfull>5pt 清零（当前 3 处）。
-3. 用 grep 人工确认无 [A-Z] 形占位符；numbers.tex 无 X。
-4. 表格：8 个空表行数 >0；表内每格与 numbers.tex 宏一致；正文叙述数字与表一致（重点 tab_main、tab_arch、tab_resolution、tab_local、tab_mech、tab_external、tab_decision、tab_diag、tab_uncertainty）。
-5. 图：13 张图文件全部替换为最终版（非 9KB 占位、非 11-27 旧图）；每张图被正文至少引用一次；图注面板 (a)(b)(c) 与正文引用一致。
-6. 数字跨位置对照：摘要/Intro/Results/Discussion/Conclusion 中同一数值（55.3/90.2/8.7/34.9/11.3/6.47/99.07/5.38 等）逐一与 numbers.tex 宏对照；确认无“区间不含点估计”。
-7. 结构：主表数 6–8、图 13–16、Intro 750–900 词、正文 10k–14k、摘要 ≤250、Highlights 5 条 ≤85。
-8. 文献：\cite=115 键全部存在、无未引用；若有增删，重跑顺序检查。
-9. 数据可用性：[COMMIT] 已填、URL 可访问（benchmark-verifier 确认）、表述与 public/generated 一致。
-10. 最终 diff 记录：本报告行号基于 5811355a…；冻结版若行号变化，以 last_check.json 的实时行号为准。
-
-## 7. 需其他角色/lead 确认的问题
-
-| # | 问题 | 向谁确认 | 影响 |
-|---|---|---|---|
-| Q1 | \gapci/\kappaci/\astarci 是 seed-0 还是五模型合并区间？v3 是否重算？ | numbers-verifier / lead | P0-04 修法 |
-| Q2 | 主表参考配置数字是否仍取 v2 归档（10-epoch MLP）？E1 A1 充分训练后的新值何时替换？ | lead / exp-arch | P0-07、全部参考宏 |
-| Q3 | \refwidth 0.59 是否有新来源？若无则为笔误 0.60 | numbers-verifier | P1-08 |
-| Q4 | range ratio 三个口径（seed-0 全水平 1.094、primary set 1.02、留最紧两档 1.09）如何对应 \meffrange 与 \rangeratio？ | numbers-verifier | §5.2 宏、:398 |
-| Q5 | tab_external 究竟 4 行还是 6 行（Darcy 3 分辨率 vs 1 算例）？ | lead / exp-certified | P1-10 |
-| Q6 | tab_uncertainty 的 psi 行是主实现还是第二实现？ | lead / numbers-verifier | P1-09 |
-| Q7 | 附录 B.3 证明的“概率为 (α/2)(1−α/2)^{m−1}”是否改为“至少为该值并补比较步骤”（theory_section.tex 同句） | theory-verifier | P1-14 |
-| Q8 | 自适应分数（site-standardised）结果是否进入 v3？若不进，删除 Intro/Limitations 结论 | lead | P1-12 |
-
-## 8. 附录：证据与工具
-
-- 编译证据：audit_v3/consistency/build/pass1.txt、pass2.txt、manuscript.log（0 error/0 warning，59 页；overfull 明细见日志 Overfull \hbox 行）。
-- 机械检查：audit_v3/consistency/consistency_check.py（本轮新增，可复跑）；结果 audit_v3/consistency/last_check.json。
-- 快照：audit_v3/consistency/snapshots/2026-12-01T11-00-39/（manuscript/numbers/bib/tables/highlights 全量副本，用于冻结后 diff）；snapshots/LATEST.txt 记录最新快照 hash。
-- 外部证据引用：numbers-verification.md §2.1/§2.3/§2.4/§2.9；theory-verification.md（m_eff 5.3955 等）；journal_spec.md §8（词数/图/表/参考文献目标）。
+- 机械检查：audit_v3/consistency/consistency_check.py（P0=0、P1=3、P2=85；last_check.json、check_round5.txt）
+- 编译：build/manuscript.log（65 页、0 warning、overfull 6 处 ≤2.61pt）、build/supplement.log（9 页、0 warning、0 Float too large、0 overfull）、r5_m1/m2/m3.txt、r5_s1/s2.txt
+- 复核脚本：verify_final_r5.py、verify_numbers_r3.py、verify_text_r4.py、check_diag_r5.py
+- 快照：snapshots/2026-12-01T14-53-40/（manuscript/numbers/bib/supplement/tables/PDF/README/reproduce_all.sh 全量）
+- 发布包：07_GitHub/v3/（本轮核验）
+- 历史报告：consistency_report_round1.md / round2.md / round3.md / round4.md
 
 ---
-*第 1 轮结束。数字冻结后本报告将更新第 2 轮（行号与 P0/P1 状态以最终快照为准）。*
+**终版结论**：FEM v3 主稿（manuscript.pdf 65 页）与补充材料（supplement.pdf 9 页）在最终发布版本上**可干净编译、无占位符、无 undefined、无重复引用、0 overfull>5pt、无孤立标题**；14 图/12 表编号连续且全部被引用；补充表 S1–S11 与主文一致；115 引文完全一致；发布包与源树逐字节一致且 verify.py 22/22 通过。**一致性校对层面：终版通过。** 剩余仅 2 条 P2 措辞与 3 项期刊规格偏好（lead 决策），不构成阻断。

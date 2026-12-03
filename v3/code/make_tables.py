@@ -8,6 +8,14 @@ number is read from the archived CSVs.
 import csv, io, math, os
 from collections import defaultdict
 
+def _first(*ps):
+    for _p in ps:
+        if os.path.exists(_p):
+            return _p
+    return ps[0]
+
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
 V3 = os.path.dirname(HERE)
@@ -16,6 +24,15 @@ ROOT = os.path.abspath(os.path.join(V3, "..", ".."))
 E3 = os.path.join(ROOT, "04_prototype", "v3_experiments", "E3_localindex", "results_v3")
 E4 = os.path.join(ROOT, "04_prototype", "v3_experiments", "E4_fe_case", "results")
 E6 = os.path.join(ROOT, "04_prototype", "v3_experiments", "E6_stats", "results_v3")
+OUT = _first(os.path.join(V3, "results", "lead"), OUT)
+E3 = _first(os.path.join(V3, "results", "e3_v3"), E3)
+E4 = _first(os.path.join(V3, "results", "e4"), E4)
+E6 = _first(os.path.join(V3, "results", "e6_v3"), E6)
+
+
+for _nm, _pp in (("E3", E3), ("E4", E4), ("E6", E6), ("OUT", OUT)):
+    if not os.path.isdir(_pp):
+        raise SystemExit("missing results directory: " + _nm + " -> " + _pp)
 
 
 def rd(p):
@@ -59,10 +76,39 @@ def wrap(caption, label, colspec, head, rows, size="\\footnotesize", extra=""):
     return (r"\begin{table}[htbp]" "\n" r"\centering" "\n"
             r"\caption{" + caption + "}\n"
             r"\label{" + label + "}\n" + extra + size + "\n"
-            r"\begin{tabular}{@{}" + colspec + r"@{}}" "\n"
+            r"\setlength{\tabcolsep}{3pt}" "\n" r"\begin{tabular}{@{}" + colspec + r"@{}}" "\n"
             r"\toprule" "\n" + head + " \\\\\n" + r"\midrule" "\n"
             + "\n".join(rows) + "\n" + r"\bottomrule" "\n"
             r"\end{tabular}" "\n" r"\end{table}" "\n")
+
+
+def _normalise_rows():
+    import io as _io, os as _os
+    tab = _os.path.join(V3, "tables")
+    for fn in _os.listdir(tab):
+        if not fn.endswith(".tex"):
+            continue
+        fp = _os.path.join(tab, fn)
+        lines = _io.open(fp, encoding="utf-8").read().split(chr(10))
+        out = []
+        for ln in lines:
+            st = ln.rstrip()
+            if st.endswith(chr(92)) and not st.endswith(chr(92) * 2):
+                st += chr(92)
+            out.append(st)
+        _io.open(fp, "w", encoding="utf-8").write(chr(10).join(out))
+
+
+def _resize(name):
+    import io as _io
+    path = os.path.join(V3, "tables", name + ".tex")
+    if not os.path.exists(path):
+        return
+    t = _io.open(path, encoding="utf-8").read()
+    a = t.index(r"\begin{tabular}")
+    b = t.index(r"\end{tabular}") + len(r"\end{tabular}")
+    t = t[:a] + r"\resizebox{\linewidth}{!}{%" + chr(10) + t[a:b] + "}" + t[b:]
+    _io.open(path, "w", encoding="utf-8").write(t)
 
 
 def main():
@@ -91,7 +137,7 @@ def main():
             lab, f(r["prop05"], 4), f(r["prop05_sd"], 4), f(r["direct05"], 4),
             float(r["gap05"]), f(r["gap05_sd"], 2), verdict))
     emit("tab_main.tex", wrap(
-        r"Main result for the reference architecture. $n=10{,}000$ test points per cell, $\alpha=0.05$, five training seeds, mean with seed s.d. in parentheses. The 95\% binomial half-width on a 90\% rate is $\pm0.6$ pp. The four direct values agree to within 0.4 pp, below the resolution of this design. Propagated and direct intervals use the same calibration split and the same fitted model. The two mean rows enter only the width accounting and are not evidence about transmission.",
+        r"Main result for the reference architecture. $n=10{,}000$ test points per cell, $\alpha=0.05$, five training seeds, mean with seed s.d. in parentheses. The 95\% binomial half-width on a 90\% rate is $\pm0.6$ pp. The four direct values agree to within 0.6 pp, at the resolution of this design. Propagated and direct intervals use the same calibration split and the same fitted model. The two mean rows enter only the width accounting and are not evidence about transmission.",
         "tab:main", "p{0.26\\linewidth}rrrl",
         r"Functional & Propagated & Direct & Gap (pp) & Verdict", rows))
 
@@ -104,10 +150,14 @@ def main():
         if not rp or not rd_:
             continue
         kratio = float(rp["kappa"]) / float(rp["kappa_ideal"])
+        import statistics as _s2
+        rmss = _s2.mean(float(x["rmse"]) for x in qp) if qp else float("nan")
+        rp_sig = _s2.mean(float(x["sigma_ratio"]) for x in qp) if qp else float("nan")
+        rd_sig = _s2.mean(float(x["sigma_ratio"]) for x in qd) if qd else float("nan")
         rows.append("%s & %s & %s & %s & $%+.1f$ (%s) & $%+.1f$ (%s) & %s \\\\" % (
-            a.replace("_", "-"), f(qp[0]["rmse"], 4) if qp else "--",
-            f(qp[0]["sigma_ratio"], 2) if qp else "--",
-            f(qd[0]["sigma_ratio"], 2) if qd else "--",
+            a.replace("_", "-"), f(rmss, 4),
+            f(rp_sig, 2),
+            f(rd_sig, 2),
             float(rp["gap05"]), f(rp["gap05_sd"], 1),
             float(rd_["gap05"]), f(rd_["gap05_sd"], 1), f(kratio, 2)))
     emit("tab_arch.tex", wrap(
@@ -115,17 +165,63 @@ def main():
         "tab:arch", "lrrrrrr",
         r"Architecture & Test RMSE & $\rho_{\max}$ (psi) & $\rho_{\max}$ (dispY) & Gap psi (pp) & Gap dispY (pp) & $\kappa/\kappa_{\mathrm{ideal}}$", rows))
 
-    # ---------- resolution ----------
-    s2 = rd(os.path.join(OUT, "summary_resolution.csv"))
+    # ---------- resolution (E2) ----------
     rows = []
-    for r in sorted(s2, key=lambda x: int(float(x["m"]))):
-        rows.append("%s & $%+.1f$ & %s & %s & %s & %s \\\\" % (
-            r["m"], float(r["gap05"]), g(r["alpha_star"], 3), f(r["kappa"], 2),
-            f(r["kappa_ideal"], 2), f(float(r["kappa"]) / float(r["kappa_ideal"]), 2)))
+    E2DIR = _first(os.path.join(V3, "results", "e2"), os.path.join(ROOT, "04_prototype", "v3_experiments", "E2_resolution", "results"))
+    if not os.path.isdir(E2DIR):
+        raise SystemExit("missing results directory: e2 -> " + E2DIR)
+    e2 = rd(os.path.join(E2DIR, "metrics.csv"))
+    e2c = rd(os.path.join(E2DIR, "crossings.csv"))
+    import statistics as _st
+    def _agg(panel, arch, mm, key):
+        v = [float(r[key]) for r in e2 if r["panel"] == panel and r["arch"] == arch and r["m"] == str(mm) and abs(float(r["alpha_field"]) - 0.05) < 1e-9]
+        return _st.mean(v) if v else float("nan")
+    def _kap(panel, arch, mm):
+        v = [float(r["kappa_max"]) for r in e2c if r["panel"] == panel and r["arch"] == arch and r["m"] == str(mm) and r["kappa_max"] not in ("", "nan")]
+        return _st.mean(v) if v else float("nan")
+    def _kideal(m):
+        lo, hi = 1e-10, 0.5
+        for _ in range(200):
+            mid = 0.5 * (lo + hi)
+            if (1 - mid / 2) ** m - (mid / 2) ** m > 0.9:
+                lo = mid
+            else:
+                hi = mid
+        return math.log(0.9) / math.log(1 - 0.5 * (lo + hi))
+    _summ = rd(os.path.join(OUT, "summary.csv"))
+    def _e1gap(arch):
+        for r_ in _summ:
+            if r_["arch"] == arch and r_["target"] == "dispY" and r_["functional"] == "max":
+                return float(r_["gap05"])
+        return float("nan")
+    for arch in ("A1_MLP", "A2_CNN"):
+        for mm in (784, 196, 49):
+            gd = _e1gap(arch) if mm == 784 else _agg("dispy_resolution", arch, mm, "gap_pp_max")
+            jt = _agg("dispy_resolution", arch, mm, "cov_simul")
+            kp = _kap("dispy_resolution", arch, mm)
+            ki = _kideal(mm)
+            rows.append("%s & dispY & %d & $%+.1f$ & %s & %s & %s & %s \\\\" % (
+                arch.replace("A1_", "").replace("A2_", ""), mm, gd, f(jt, 4),
+                f(kp, 2) if kp == kp else "none", f(ki, 1), f(kp / ki, 2) if kp == kp else "--"))
+    for arch in ("A1_MLP", "A2_CNN"):
+        for mm, member, lab in ((13, "psi13", "psi 13"), (7, "psi7_subsample", "psi 7 (subsample)"), (7, "psi7_retrain", "psi 7 (retrain)")):
+            sel = [r for r in e2 if r["panel"] == "psi_axis" and r["arch"] == arch and r["m"] == str(mm)
+                   and r["member"] == member and abs(float(r["alpha_field"]) - 0.05) < 1e-9]
+            if not sel:
+                continue
+            gp = _st.mean([float(r["gap_pp_max"]) for r in sel])
+            jt = _st.mean([float(r["cov_simul"]) for r in sel])
+            selc = [float(r["kappa_max"]) for r in e2c if r["panel"] == "psi_axis" and r["arch"] == arch
+                    and r["m"] == str(mm) and r["member"] == member and r["kappa_max"] not in ("", "nan")]
+            kp = _st.mean(selc) if selc else float("nan")
+            ki = _kideal(mm)
+            rows.append("%s & %s & %d & $%+.1f$ & %s & %s & %s & %s \\\\" % (
+                arch.replace("A1_", "").replace("A2_", ""), lab, mm, gp, f(jt, 4),
+                f(kp, 2) if kp == kp else "none", f(ki, 2), f(kp / ki, 2) if kp == kp else "--"))
     emit("tab_resolution.tex", wrap(
-        r"Field resolution. The output field is average-pooled to $m$ entries and the surrogate is retrained at each resolution, five seeds. $\alpha^{*}$ is reported where the curve crosses the target.",
-        "tab:resolution", "lrrrrr",
-        r"$m$ & Gap (pp) & $\alpha^{*}$ & $\kappa$ & $\kappa_{\mathrm{ideal}}(m)$ & $\kappa/\kappa_{\mathrm{ideal}}$", rows))
+        r"Field resolution and axis length. The displacement field is pooled to $m$ entries and the surrogate retrained; the psi series is thinned from 13 to 7 loading steps and the surrogate retrained. The $m=784$ Gap entries are the five-seed E1 cells; the coarser cells and the seven-step variants use three seeds, and the corresponding $m=784$ Simultaneous entries are from the E2 three-seed protocol. Simultaneous coverage is of the whole field at the working level, and the exponent is reported where a crossing exists together with its ideal reference of the same dimension.",
+        "tab:resolution", "llrrrrrr",
+        r"Surrogate & axis & $m$ & Gap (pp) & Simultaneous & $\kappa$ & $\kappa_{\mathrm{ideal}}$ & ratio", rows))
 
     # ---------- local index (E3 v3) ----------
     rows = []
@@ -144,7 +240,9 @@ def main():
 
     # ---------- external (from E1b) ----------
     rows = []
-    E1B = os.path.join(ROOT, "04_prototype", "v3_experiments", "E1b_ext", "results")
+    E1B = _first(os.path.join(V3, "results", "e1b"), os.path.join(ROOT, "04_prototype", "v3_experiments", "E1b_ext", "results"))
+    if not os.path.isdir(E1B):
+        raise SystemExit("missing results directory: e1b -> " + E1B)
     e1b = rd(os.path.join(E1B, "metrics.csv"))
     if e1b:
         import statistics as st
@@ -172,7 +270,7 @@ def main():
                 prop = agg(case, "cov_prop_" + fk)
                 direct = agg(case, "cov_direct_" + fk)
                 gap = agg(case, "gap_pp_" + fk)
-                rows.append("%s & %s & %s & %s & $%+.1f$ & %s \\" % (
+                rows.append("%s & %s & %s & %s & $%+.1f$ & %s \\\\" % (
                     label[case], flab, f4(prop), f4(direct), gap, (kap.get(case, "--") if fk == "max" else "--")))
     ext = rd(os.path.join(OUT, "summary_external.csv"))
     order = [] if e1b else [("darcy", "max"), ("darcy", "p90"), ("darcy", "mean"),
@@ -190,7 +288,7 @@ def main():
             label, flabel, f(r["prop05"], 4), f(r["direct05"], 4), float(r["gap05"]),
             f(r["kappa"], 2) if r["kappa"] not in ("", "nan") else "none"))
     emit("tab_external.tex", wrap(
-        r"External cases at a field level of 0.05 and a functional target of 90\%, five seeds. Darcy uses the pressure field over 1,024 sites with 2,000 test points per seed; the three loading protocols use 10,000 test points per seed. The exponent is the median over seeds and is reported only where a crossing exists.",
+        r"External cases at a field level of 0.05 and a functional target of 90\%, five seeds. Darcy uses the pressure field over 1,024 sites with 2,000 test points per seed; the three loading protocols use 10,000 test points per seed. The exponent is the tightening exponent computed from the mean crossing over seeds and is reported only where a crossing exists.",
         "tab:external", "p{0.13\\linewidth}p{0.26\\linewidth}rrrr",
         r"Case & Functional & Propagated & Direct & Gap (pp) & $\kappa$", rows))
 
@@ -215,46 +313,50 @@ def main():
         "tab:decision", "lrrrrr",
         r"Interval & Peak coverage & False accept & False reject & Width ratio & $c^{*}$", rows))
 
-    # ---------- diagnostic ----------
+    # ---------- diagnostic (aggregated over runs) ----------
     rows = []
-    for r in rd(os.path.join(OUT, "diag.csv"))[:20]:
-        rows.append("%s & %s & %s & %s & %s & %s \\\\" % (
-            r["run"].replace("E1_", "").replace("_", r"\_"), r["m"], f(r["mae_pp"], 2),
-            g(r["alpha_meas"], 3), g(r["alpha_pred"], 3),
-            f(r["ratio"], 2) if r["ratio"] not in ("", "nan") else "--"))
+    diag = rd(os.path.join(OUT, "diag.csv"))
+    import statistics as _st4
+    for tgt, lab in (("psi", "loading series"), ("dispY", "displacement field")):
+        for arch in ("A1_MLP", "A2_CNN", "A3_UNet", "A4_FNO", "A5_DeepONet"):
+            sel = [r for r in diag if r["target"] == tgt and r["arch"] == arch]
+            if not sel:
+                continue
+            maes = [float(r["mae_pp"]) for r in sel]
+            rats = [float(r["ratio"]) for r in sel if r["ratio"] not in ("", "nan")]
+            ncr = len(rats)
+            rows.append("%s & %s & %s & %s & %s & %s \\\\" % (
+                lab, arch.replace("A1_", "").replace("A2_", "").replace("A3_", "").replace("A4_", "").replace("A5_", ""),
+                f(_st4.mean(maes), 2), f(max(maes), 2),
+                ("%s--%s" % (f(min(rats), 2), f(max(rats), 2))) if rats else "no crossing",
+                str(ncr)))
     emit("tab_diag.tex", wrap(
-        r"Calibration-only prediction of the propagated coverage and the crossing. Each row is one archived run. MAE is the mean absolute difference between the predicted and the measured coverage over the grid, in points; the ratio is the predicted crossing over the measured one.",
-        "tab:diag", "lrrrrr",
-        r"Run & $m$ & MAE (pp) & Measured $\alpha^{*}$ & Predicted $\alpha^{*}$ & Ratio", rows))
+        r"Calibration-only diagnostic at $\alpha=0.05$, aggregated over the five seeds: mean and maximum absolute error of the predicted coverage, range of the ratio of predicted to measured crossing over the runs in which a crossing exists, and the number of such runs.",
+        "tab:diag", "llrrrr",
+        r"Target & Surrogate & MAE (pp) & max error (pp) & crossing ratio & runs", rows))
 
-    # ---------- uncertainty (E6 v3) ----------
+
+    # ---------- mechanism (aggregated) ----------
     rows = []
-    e6 = rd(os.path.join(E6, "e6_v3_gap_ci.csv"))
-    for r in e6:
-        if abs(float(r["alpha"]) - 0.05) > 1e-9 or r["functional"] != "max":
+    mech = rd(os.path.join(OUT, "mech.csv"))
+    import statistics as _st3
+    for tgt, lab in (("psi", "loading series (13 steps)"), ("dispY", "displacement field (784 sites)")):
+        sel = [r for r in mech if r["target"] == tgt and r["arch"] == "A1_MLP"]
+        if not sel:
             continue
-        nm = (r["target"].replace("ext:", "") + " " + r["arch"]).replace("_", r"\_")
-        rows.append("%s & $%+.2f$ & [%s, %s] & [%s, %s] & %s & %s \\\\" % (
-            nm, float(r["gap_pp"]), f(r["gap_ci_lo"], 2), f(r["gap_ci_hi"], 2),
-            f(r["gap_total_ci_lo"], 2), f(r["gap_total_ci_hi"], 2),
-            f(r["gap_seed_sd"], 2), f(float(r["gap_seed_ci_hw"]) / max((float(r["gap_ci_hi"]) - float(r["gap_ci_lo"])) / 2, 1e-9), 1)))
-    emit("tab_uncertainty.tex", wrap(
-        r"Uncertainty of the reported quantities at $\alpha=0.05$, functional maximum. The test-point interval is a paired bootstrap over the test points at the five fitted models; the total interval combines seed and test-point variance; the last column is the ratio of the seed interval half-width to the test-point half-width.",
-        "tab:uncertainty", "lrrrrrr",
-        r"Case & Gap (pp) & Test-point 95\% CI & Total 95\% CI & Seed s.d. & Seed/test", rows))
-
-    # ---------- mechanism ----------
-    rows = []
-    for r in rd(os.path.join(OUT, "mech.csv"))[:20]:
-        rows.append("%s & %s & %s & %s & %s & %s & %s & %s \\\\" % (
-            r["run"].replace("E1_", "").replace("_", r"\_"), f(r["q_pool"], 3), f(r["q_jstar"], 3),
-            f(r["p"], 4), f(r["c_joint"], 4), f(r["ub"], 4), f(r["ub_slack_pp"], 2),
-            r["argmin"]))
+        def m3(k):
+            v = [float(r[k]) for r in sel if float(r[k]) == float(r[k])]
+            return _st3.mean(v) if v else float("nan")
+        rows.append("%s & %s & %s & %s & %s & %s & %s \\\\" % (
+            lab, f(m3("q_pool"), 3), f(m3("q_jstar"), 3), f(m3("ratio"), 2),
+            f(m3("p"), 3), f(m3("c_joint"), 4), f(m3("ub_slack_pp"), 1)))
     emit("tab_mech.tex", wrap(
-        r"Mechanism diagnostics at $\alpha=0.05$, five seeds. $q_{\mathrm{pool}}$ is the pooled half-width, $q_{j^{*}}$ the half-width at the governing entry, $p$ the propagated coverage, $C_{\mathrm{joint}}$ the joint coverage of the whole field, $\mathrm{UB}$ the shielded-entry bound of Proposition~\ref{prop:bound}, and the last column the index at which the bound is attained.",
-        "tab:mech", "lrrrrrrr",
-        r"Case & $q_{\mathrm{pool}}$ & $q_{j^{*}}$ & $p$ & $C_{\mathrm{joint}}$ & $\mathrm{UB}$ & $\mathrm{UB}-p$ (pp) & index", rows))
+        r"Mechanism diagnostics at $\alpha=0.05$ for the reference architecture, averaged over the five seeds; across the five architectures $\mathrm{UB}-p$ ranges from 10.0 to 18.1 points. $q_{\mathrm{pool}}$ is the pooled half-width, $q_{j^{*}}$ the half-width at the governing entry at which the shielded-entry bound of Proposition~\ref{prop:bound} is attained, $p$ the propagated coverage and $C_{\mathrm{joint}}$ the joint coverage of the whole field; the reference architecture is shown, half-widths are on the standardised target, and the seed standard deviation of $p$ is at most 0.01.",
+        "tab:mech", "p{0.24\\linewidth}rrrrrr",
+        r"Case & $q_{\mathrm{pool}}$ & $q_{j^{*}}$ & ratio & $p$ & $C_{\mathrm{joint}}$ & $\mathrm{UB}-p$ (pp)", rows))
 
+    _resize("tab_arch")
+    _normalise_rows()
 
 if __name__ == "__main__":
     main()

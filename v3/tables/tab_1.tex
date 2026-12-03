@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\caption{Four coverage criteria evaluated on one prediction.}
+\label{tab:1}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & Definition & Object covered \\
+\midrule
+$C_{\mathrm{entry}}$ & $\frac{1}{nm}\sum_i\sum_j \mathbf{1}\{y_{ij}\in[\ell_{ij},u_{ij}]\}$ & field entries, pooled \\
+$C_{\mathrm{sample}}$ & $\frac{1}{n}\sum_i\frac{1}{m}\sum_j \mathbf{1}\{y_{ij}\in[\ell_{ij},u_{ij}]\}$ & field entries, within sample \\
+$C_{\mathrm{simul}}$ & $\frac{1}{n}\sum_i \mathbf{1}\{y_{ij}\in[\ell_{ij},u_{ij}]\ \forall j\}$ & whole field of a sample \\
+$C_{\mathrm{QoI}}$ & $\frac{1}{n}\sum_i \mathbf{1}\{T(y_i)\in[L_i,U_i]\}$ & the derived scalar \\
+\bottomrule
+\end{tabular}
+\end{table}

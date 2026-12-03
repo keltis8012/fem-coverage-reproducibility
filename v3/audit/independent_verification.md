@@ -1,7 +1,7 @@
 # 独立验证报告（independent_verification.md）
 
 - 角色：independent-verifier（task-8）
-- 日期：2026-12-01（阶段 1 完成；阶段 2/3 待 lead 通知后执行）
+- 日期：2026-12-01（**2026-12-02 注：远端 tag 当前为 `9524c1c6`；§15–§17 的 `d965956/ab8bc7d8/ab3edeb6` 仅作历史记录，最新结论见 `FINAL_TRIAGE_ROUND2.md` 与本轮修复报告。**）（阶段 1、2、3 全部完成；阶段 2/3 针对 20:42–21:09 冻结稿执行，核验快照 21:12，hash 见 §12 开头；§15 为 22:20 对外部审稿意见修复项的独立复核（tag d965956），§16 为 23:10 对 tag ab8bc7d8 的复核，§17 为 23:22 对最终 tag v3.0 / commit ab3edeb6 的终验与终版判定）
 - 写权范围：仅本文件与 05_manuscript/audit_v3/independent/**；未修改 manuscript.tex、未修改任何其他代理的结论文件
 - 方法：**不复用任何其他代理的脚本**。四条验证线全部由本角色自己的代码重算，脚本落在 audit_v3/independent/，中间结果落在 audit_v3/independent/out/
 - 环境：Windows，C:\Program Files\Python311\python.exe（numpy 1.26.4 / scipy 1.12.0 / pandas 2.2.1）；文献查询走 Crossref API 与 arXiv API（2026-12-01 实查）
@@ -15,6 +15,8 @@
 | (b2) E6 重算 | E6_stats/results/*.csv + 归档 npz | 95 | 94 | 1 | 0 | 全部复现；1 处为 float32 精度差；bootstrap CI 本轮独立随机流与归档差 <0.05 pp，用归档随机流可精确复现 |
 | (c) 文献抽查 | refs_verified.md（115 条，逐条查 + 30 条详查） | 115 | 114 | 1 | 0 | 115/115 真实可寻址；0 条编造；0 条题名不符；4 个"可疑" arXiv 编号全部存在且题名/日期吻合；仅 holm1979simple 无 DOI 且 JSTOR 反爬不可 API 核实（refs_verified 自己已标 PARTIAL） |
 | (d) AUDIT_REVIEW 复核 | AUDIT_REVIEW.md 对审计报告的"确认/修正" | 53 | 48 | 0 | 2 | 主线确认几乎全部有据；**2 条 FAIL**：§4.5 机制句数学上不成立、§4.6 calibration-only 数字无证据文件；另有 3 条 INFO 级不一致 |
+| (e) 阶段 2 表格重算 | v3/tables/tab_*.tex（预测级 + 源级） | 643 | 601 | 20 | 22 | 表级结论见 §11：tab_main/mech/uncertainty/ideal PASS；tab_arch 的 RMSE 整列旧值、rho 定义混杂；tab_resolution m=784 与主表矛盾；E1b/E2/E3-v3/E4 预测未归档只能源级核对 |
+| (f) 阶段 3 冻结稿核验 | 正文/摘要 70 条数字 + PDF 19 项 + 仓库 9 项 + AUDIT_REVIEW | 98 | 71 | 1 | 21 | 见 §12：Data availability 3/4 不实；两定义数字正文/图注/讨论互相矛盾；场覆盖与偏差数字不符；tab_arch 旧值进入 PDF；其余 70 条数字复算一致 |
 
 关键独立结论（与现有审计链不同的地方）：
 
@@ -334,7 +336,7 @@ idx_te 与重放 test 切分逐位一致；5-seed 均值：
 
 ---
 
-## 10. 阶段 2/3 的预定工作（本轮未做，等 lead 通知）
+## 10. 阶段 2/3 的预定工作（**已于本文件 §11–§12 执行，以下为当时计划，保留作对照**）
 
 - **阶段 2**（E1/E2/E1b 完成后）：从 E1 预测 npz 独立重算 Table 4（架构族）与 Table 5（分辨率）全部数值、alpha*/kappa、gap CI；从 E2 npz 重算分辨率敏感性；重点核对 "gap 符号是否对所有架构成立" 与 "kappa 是否随 m 系统变化"。本阶段已写好可复用的独立函数（split conformal、functional coverage、crossing、kappa、paired bootstrap），届时只需替换数据读取路径。
 - **阶段 3**（最终稿）：独立重算正文/摘要/表格中至少 40 个数字；检查 PDF 编译产物（页数、图表编号、无占位符、amsthm 正常）；核对 data/code availability 声明与 GitHub 实际内容（当前 sha=2e29ab9e...，size 491377 KB，阶段 3 需重查 tag/内容）；复核 refs 与正文 claim 的对应关系。
@@ -357,3 +359,357 @@ idx_te 与重放 test 切分逐位一致；5-seed 均值：
 | audit_v3/independent/out/s03_e6_table.csv | 95 条 E6 比对；s03_e6_boot.csv 为 5 case bootstrap CI |
 | audit_v3/independent/out/s04_refs_table.csv | 115 条文献逐条核查；s04_refs_check.json 含 30 样本与统计 |
 | audit_v3/independent/out/s05_audit_review.csv | AUDIT_REVIEW 53 条核查 |
+| audit_v3/independent/s06_stage2.py | tab_main/tab_arch 的预测级独立重算（34 个 E1 run） |
+| audit_v3/independent/s06b_stage2.py | tab_mech/tab_diag/tab_uncertainty 预测级重算 + E1b/E2/E3v3/E4 源级核对 |
+| audit_v3/independent/s08_stage3.py | numbers.tex/正文 70 条数字 + PDF + Data availability + AUDIT_REVIEW |
+| audit_v3/independent/out/s06_part1_table.csv、s06_part2_table.csv | 阶段 2 逐条核对（79 + 564 条） |
+| audit_v3/independent/out/s08_claims.csv | 阶段 3 逐条核对（98 条） |
+| audit_v3/independent/out/v3_snapshot_hashes.json | 冻结稿快照 hash（manuscript.tex/pdf/numbers/tables/code-out） |
+
+
+---
+
+## 11. 阶段 2：v3 表格的独立重算（20:42–21:15 冻结稿）
+
+### 11.1 前置事实：归档预测的可用性（独立核实的第一个问题）
+
+阶段 2 的任务是从 E1/E2 归档预测独立重算表格。实际盘点（04_prototype/v3_experiments/*/results/preds/、GitHub 仓库 v3/、07_GitHub/v3/MANIFEST_v3.csv 三处交叉核对）：
+
+| 实验 | 应有预测文件 | 本地归档 | 公开仓库 | 后果 |
+|---|---:|---:|---:|---|
+| E1 架构族 | 50（5 架构 × 2 目标 × 5 seed） | **34** | 0（仓库无 v3 预测 npz） | A4-FNO dispY 全缺、A5-DeepONet 两个目标全缺、A4-FNO psi 缺 seed1；这 16 个 run 无法从预测独立重算 |
+| E1b 外部算例 | 20 run | **0**（仅 seed0 的 smoke 预测） | 0 | tab_external 无法从预测重算，只能对 E1b 自己的 CSV 做源级一致性核验 |
+| E2 分辨率 | 约 36 run | **0**（仅 6 个 smoke 预测） | 0（仅 CSV） | tab_resolution 无法从预测重算 |
+| E3 v3（E1b Darcy 模型） | 5 模型 | **0** | 0 | tab_local 无法从预测重算 |
+| E4 FE 决策 | 5 模型 | **0**（仅 e4_curves.npz 曲线） | 0 | tab_decision 无法从预测重算 |
+
+因此本轮独立重算覆盖：tab_main 全部 4 行、tab_arch 中 A1/A2/A3 全部及 A4-psi（4/5 seed）、tab_mech 全部 20 行、tab_diag 全部 20 行、tab_uncertainty 中 A1/A2/A3 的 6 行（剩余 A4/A5/外部行只做源级核对）、tab_ideal 全部。其余表格只能对冻结 CSV/JSON 做"源级一致性"核验（即验证表格数值可从冻结 CSV 复现），不能算独立重算——这一点必须在 Data availability 的表述里如实反映（见 12.3 的 FAIL）。
+
+### 11.2 逐表结论
+
+| 表 | 检查项 | PASS | PARTIAL/FAIL（真实问题） | 判定 |
+|---|---:|---:|---|---|
+| tab_main | 4 行 × 4 数值 | 16/16 | 无 | **PASS**：独立重算 0.6883(0.0101)/0.9023/+21.406(1.339) 等与表完全一致 |
+| tab_arch | 5 行 × 6 数值 | 31/36 | RMSE 列 5/5 行全部是旧值；rho 列定义混杂，dispY 的 A2/A3/A4 与独立 cal-RMS 不符；A5 dispY 的 rho 为 "--"（未核） | **FAIL（需修）** |
+| tab_resolution | 10 行 | 10 行现在存在（21:05 已补），与 E2 aggregate 一致 | MLP dispY m=784 的 gap −9.6 与 Table 3/4 的 −9.99 内部矛盾；E2 summary 自称 m=784 "re-used from E1" 但 aggregate n=3 且值 −9.567，自相矛盾 | **FAIL（内部不一致）** |
+| tab_local | 3 行 × 8 值 | 24/24（对 E3 v3 源 CSV） | 无法从预测独立重算（E1b 预测未归档） | 源级一致，独立重算不可行 |
+| tab_external | 4 行 × 4 值 | 16/16（对 E1b CSV，含 1 位小数舍入） | caption 写 "exponent is the median over seeds"，但表值等于 kappa(mean α*)：7.89/8.78/7.52（median 版本为 8.07/8.69/7.65）→ caption 与计算不符 | 源级 PASS，caption 需改 |
+| tab_mech | 20 行 × 7 值 | **140/140** | 无 | **PASS**：q_pool/q_jstar/p/C_joint/UB/UB−p/index 全部独立复现 |
+| tab_diag | 20 行 | 160/175 | predicted crossing/ratio 对独立 MC 流敏感：20 行中 5 行 ratio 偏差 0.03–0.08（MAE 与 measured crossing 均 PASS） | 基本 PASS，需注明 MC 流 |
+| tab_decision | 7 值 | 7/7（对 E4 summary） | 无法从预测独立重算；"1.94 = width deficit" 的旧措辞已改，现文"costs a factor of 1.94 in width"与 c* 定义一致 | 源级 PASS |
+| tab_uncertainty | A1/A2/A3 6 行 | 6 行 × 5 值全部（差异 ≤0.03 pp/≤0.2） | A4/A5/外部行只能对 E6 v3 CSV 核对（全部一致） | **PASS** |
+| tab_ideal | 4 行 × 3 值 | 12/12 | 无 | **PASS**（6.47/24.47/97.97/391.97；joint-reading ratio 2.01/2.00/2.00/2.00） |
+| tab_1/tab_checklist/tab_twoimpl | 定义表 | n/a | tab_twoimpl 仍是 57 B 占位且未被 manuscript 引用 | 非数值问题 |
+
+### 11.3 需修改的表格缺陷（按严重度）
+
+1. **tab_arch 的 Test RMSE 列整列过期。** 表值 vs 冻结 E1 五种子均值：A1 0.0246 vs 0.0252；A2 0.0166 vs 0.0164；A3 0.0095 vs 0.0101；A4 0.0163 vs 0.0169；A5 0.0155 vs 0.0151。表由 19:55 的 v3/code/out/model_quality.csv 生成，而 E1 在 20:22 才冻结最终结果（A3/A4 等 seed 在 19:50–20:09 被重跑）。**建议**：从 E1 frozen model_quality.csv 重生成该列（5 个值），并同步 tab_arch 生成脚本的输入。
+2. **tab_arch 的 rho 列混用了两种定义。** caption 定义"largest per-entry residual scale / pooled"（= analysis_main 的 calibration-RMS 比，我的独立复算：psi A1 2.513/A2 2.486/A3 2.433/A4 2.502；dispY A1 1.494/A2 3.774/A3 3.748）；表值 psi 为 2.50/2.47/2.42/2.50/2.46（与 test-based E1 max_site_sigma_ratio 一致），dispY 为 1.50/3.76/3.82/3.38/--（A2/A3 接近 cal-RMS 但过期，A4 两者都不符）。**建议**：选定一种定义（建议 cal-RMS，与 caption 一致），从冻结预测重算全部 5×2 值并写入生成脚本。
+3. **A5 dispY 的 rho 缺值 "--"**：因为 A5 dispY 预测未归档。若无法补预测，应在 caption 说明该单元不可得（而不是空单元格），否则审稿人会当作数据缺失。
+4. **tab_resolution 的 m=784 行与主表矛盾（−9.6 vs −9.99）。** E2 的 aggregate 记录 m=784 gap = −9.567（n=3），而 E1 冻结值 −9.994（n=5），且 E2 summary 自述 m=784 "re-used from E1"。三项事实互不一致。**建议**：要么用 E1 的 −9.99 覆盖该行并在 caption 注明"m=784 取自 E1"，要么明确说明 E2 在 m=784 也做了 3-seed 重训（并改 E2 summary 的 re-used 说法）。
+5. **tab_external caption 的 "median over seeds" 与表值（kappa(mean α*)）不符**：表 1.82/7.89/8.78/7.52 = kappa(mean α*)，median 口径为 1.84/8.07/8.69/7.65。改 caption 或改计算，二者取一。
+6. tab_diag 的固定 MC 流（每 run 同一 rng seed 12345）使 predicted crossing/ratio 可复现但不稳健：独立流下 ratio 最大偏移 0.08，仍在正文"11%"声称附近但会改变单行数字。建议 tab_diag 只报告 MAE 与 measured crossing（这两项稳定），把 predicted crossing 差值放到正文区间表述。
+
+---
+
+## 12. 阶段 3：正文/摘要数字、PDF、Data availability、AUDIT_REVIEW（冻结稿核验）
+
+**核验快照**：2026-12-01 21:12（Asia/Shanghai）。manuscript.tex 122,033 B，sha256 1580642bc9701c0f…；manuscript.pdf 934,019 B，sha256 3d62e7afb05ab7bd…；numbers.tex 4,236 B，sha256 9f2500e493e9c3a4…。冻结稿最后一次修改为 21:09（lead 在阶段 2 开始后又做了一轮修订，见 12.4 的残留项）。
+
+### 12.1 数字复核（numbers.tex 47 条 + 正文/摘要 23 条 = 70 条）
+
+结果：**PASS 71（含 5 条 INFO 中可核部分）、FAIL 21、PARTIAL 1**（s08 明细 out/s08_claims.csv）。下面列出真正需要修改的条目（其余全部复算一致）：
+
+| 条目 | 位置/宏 | 声称 | 独立复算（冻结源） | 判定 |
+|---|---|---|---:|---|
+| 场覆盖 psi | \fieldcov | 0.9511 | **0.95068**（E1 aggregate field_marginal_cov_mean；E6 v3 同值） | FAIL |
+| 场覆盖 dispY | 正文 0.9508 | 0.9508 | **0.951688**（同上） | FAIL |
+| 场覆盖 sd | \fieldcovsd 及正文 | 0.0008 / 0.0006 | **0.000375 / 0.000168** | FAIL（约 2–3.6 倍） |
+| 最大场偏差 | \fielddevmax 正文 | 0.54 pp | 全 runs 最大 **0.684 pp**（α=0.25, A5 psi seed2）；α=0.08 处最大 0.449；A1 最大 0.405 | FAIL |
+| α≤0.08 场偏差 | 正文 | 0.33 pp | 全 runs **0.449 pp**；A1 0.262 | FAIL |
+| 平均偏移 | 正文 | 0.11 pp（最松 level） | A1 mean 0.141；all-runs 0.123 | PARTIAL（措辞/口径） |
+| dispY 宽度比 | \dispwidth | 38.5 | **37.533**（E1 aggregate；out summary 同值） | FAIL |
+| 两定义 QoI 覆盖 | \twodefqoi 及正文 | 0.9985 | **1.0000**（E1，dispY max @0.05；E6 v3 同值） | FAIL |
+| 两定义 simultaneous | 正文（21:09 已改） | 0.012 | 0.0119 ✓ | PASS |
+| 两定义因子 | 正文 | 80 | 84.0 | PASS（"eighty"合理） |
+| 两定义所需 level 比 | 正文 + \twodefratio | ">450" | 只能给出 **>11**（QoI crossing 在 1e-4 网格点以下） | FAIL（无源支持） |
+| Figure 6 caption | fig:twodef | "simultaneous coverage 0.033" | **0.0119**（simultaneous @0.05，A1 dispY，E1 frozen） | FAIL（caption 未同步正文） |
+| Discussion | 正文 | "factor of thirty" | 84（应为 eighty） | FAIL（未同步正文） |
+| κ 的 sd | \kappasd | 0.33 | E6 v3 kappa_seed_sd = **0.276**；E1 per-seed kappa sd = 0.276 | PARTIAL |
+| α* 的 sd | \astarsd | 0.04×10−2 | 0.0441×10−2（四舍五入到 0.04 ✓） | PASS（舍入内） |
+| 诊断"within 11%" | 正文 | 11% | 最大偏离 **12.33%**（diag psi ratio min 0.877） | PARTIAL（1.3 pp） |
+| 诊断 ratio 宏 | \diagratiomin/max | 0.90/1.14 | diag.csv psi ratio 0.877–1.063 | PARTIAL（宏未被正文引用，但有源不符） |
+| 运行时间占位符 | \runtime | X | 正文未使用 \runtime（只用了 \runtimefam/"86 minutes on four workers"）；numbers.tex 仍留 placeholder X | FAIL（文档卫生） |
+| 页数 | AUDIT_REVIEW §11 | 64 | 最终 PDF **65** 页 | FAIL（快照过期） |
+
+已确认 PASS 的关键项（举例）：69%（0.68828 vs 0.6883）、+21.41（21.406）、−9.99（−9.994）、κ 8.11（8.1114）、1−α*=98.71%（98.705%）、收紧 3.88×（3.875×）、50 倍宽度比 37.533/0.75… 中的 46% 窄于直接区间（0.543）、外部 20.44/22.78/20.91 与 0.9084/−0.07、E3 0.932/0.920/0.969/0.172、FE 0.92%/0.08%/2.48%/4.16%/8.56%/1.94/0.554/0.903、机制段 0.03→6.7、pooled 2.87、ratio 2.34、adaptive 0.689/0.945/0.969、诊断 MAE 0.4/max 0.7、文献 115、图表数 14/12、FE 求解器验证 2.9813/2.2665/−2.29%/2.4e-13 等。
+
+### 12.2 PDF 编译产物
+
+- 页数 **65**；编号图 **14**（1–14，连续）；编号表 **12**（1–12，连续）。
+- **无 "??" 未定义引用、无 placeholder 字符串、无 LaTeX undefined reference/citation warning**（manuscript.log 中 0 条）。
+- Table 4（架构族）在 PDF 中 **5 行**（A1–A5，21:00 后已补）；Table 5（分辨率）**10 行**（21:05 后已补，不再是空表）；Table 6（local-index）**3 行**。
+- 仍需注意：Fig. 6 caption 的 0.033 与正文 0.012 不一致（见 12.1）；Table 4 的 RMSE/rho 列问题（见 11.3）已进入 PDF。
+
+### 12.3 Data availability / 仓库核验
+
+GitHub：仓库 keltis8012/fem-coverage-reproducibility 为公开仓库；commit 0644c36348d77e49438fd0354554c373e420088f 存在，tag **v3.0** 指向该 commit（20:47 用 GitHub API 核实；21:10 后 API 被限流，用 20:47 的树快照与 07_GitHub/v3 的 139 文件全量 hash 一致性交叉确认）。但：
+
+| 声称（正文 Data and code availability / Appendix A.3） | 仓库实际 | 判定 |
+|---|---|---|
+| archive contains code/verify/consistency_check.py | **不存在**（MANIFEST_v3.csv 138 条中无 code/verify/*） | FAIL |
+| archive contains code/verify/reproduce_all.sh | **不存在** | FAIL |
+| "the calibration and test predictions ... are archived" | v3 只有 results/e4/e4_curves.npz 与 data/fe_sample_200.npz；**没有 E1/E1b/E2/E4 的逐样本预测 npz**（MANIFEST 交叉确认） | FAIL |
+| "the plate-with-hole dataset generated for this paper ... archived" | 只有 data/fe_sample_200.npz（200 样本，5.9 MB）；6000 样本数据集未归档 | FAIL |
+| "under the tag v3.0 (commit 0644c36)" | tag/commit 存在，但**最终 manuscript.tex/PDF/10 张表/3 张图在 21:00–21:09 又被修改**，且 07_GitHub/v3 staging 在 21:09 重新同步（最终本地文件与 staging 44/44 一致）。commit 0644c36 的树是 20:42 的旧版，**不包含最终 PDF** | FAIL（需重新推送并更新 commit/tag） |
+
+结论：Data availability 的 4 条子声明中 3 条与仓库实际不符，1 条（tag/commit 一致性）成立但指向的是旧快照。建议：(i) 把 code/verify/* 与至少 E1/E2/E4 的逐样本预测（或明确的生成脚本+数据获取流程）真正加入发布包；(ii) 全量 FE 数据集要么发布、要么改写为"200-sample smoke subset is released; the full 6,000-sample set is available from the authors"；(iii) 重新 push 后把正文里的 commit/tag 改成新值，并在 MANIFEST 里登记最终 PDF/表格的 hash。
+
+### 12.4 最终 AUDIT_REVIEW 的复核
+
+- §10 三项更正**已落实**：10.1 撤回"审计误判 Prop.3 条件界"（含"该指控不成立"）、10.2 修正 §4.5 机制句、10.3 补挂 diag_and_bound.py/diag.csv 证据。✓
+- §11 快照数字抽验：ψ gap +21.41 ✓、FE gap +34.84 ✓、E3 认证 0.9322 ≥ 0.9204 ✓、external +20.44 ✓、Darcy −0.07 ✓；**页数 64 与最终 PDF 65 不一致**（表格补行后页数增加，快照未更新）。
+- 残留问题：§0.3/§6.2/§8.1(T1) 仍保留旧的"审计误判/表述错误"措辞，虽被 §10 声明"替换"，但正文没有就地加指向 §10 的注释，读者会读到互相矛盾的两处结论。建议在这三处各加一句"（更正见 §10.1）"。
+- §5 评分与 benchmark_verification 的差 1 分问题（Clarity 8 vs 7、Repro 5 vs 6）在最终版仍未统一。
+
+---
+
+## 13. 阶段 2/3 的总判定与处置建议（按严重度）
+
+**P0（投稿前必须修）**
+1. Data availability 三处不实 + commit 指向旧快照（12.3）：这是审稿人一查即穿的可复现性问题，必须重发归档并更新 commit/tag。
+2. tab_arch 的 RMSE 列整列旧值、rho 列定义混杂/过期（11.3-1/2）：一列 5 个数全部与冻结结果不符，审稿人对照正文"2.5/5.6 倍"时可能发现。
+3. 正文/图注/讨论的三处两定义数字互相矛盾（0.012 vs 0.033、eighty vs thirty、450 无源支持）以及 QoI 覆盖 0.9985 vs 1.0000（12.1）：同一段文字内自相矛盾。
+4. 场覆盖与场偏差数字（0.9511/0.9508、0.54/0.33、sd 0.0008/0.0006）与冻结 E1/E6 不符（12.1）。
+
+**P1（强烈建议修）**
+5. tab_resolution 的 m=784 行与主表矛盾（−9.6 vs −9.99），且 E2 summary 与 aggregate 自相矛盾（11.3-4）。
+6. tab_external caption 的 median 措辞与计算不符（11.3-5）。
+7. \dispwidth=38.5、\kappasd=0.33、诊断 11%→12.3% 等小偏差（12.1）。
+8. AUDIT_REVIEW §11 页数 64→65，以及 §0/§6/§8 旧措辞未加就地指向（12.4）。
+
+**P2（文档卫生）**
+9. numbers.tex 的 \runtime{X}、\platetest{700}、\platefa{0.0} 等未使用/占位宏应删除。
+10. tab_twoimpl 占位表未被引用，可从 tables/ 移除。
+11. tab_arch A5 dispY rho 的 "--" 应配 caption 说明。
+
+---
+
+## 14. 本轮复现说明（阶段 2/3）
+
+    cd D:\Paper\FEM\05_manuscript\audit_v3\independent
+    & 'C:\Program Files\Python311\python.exe' s06_stage2.py      # tab_main / tab_arch 的预测级重算（34 个 E1 run）
+    & 'C:\Program Files\Python311\python.exe' s06b_stage2.py     # tab_mech / tab_diag / tab_uncertainty 预测级重算 + E1b/E2/E3/E4 源级核对
+    & 'C:\Program Files\Python311\python.exe' s08_stage3.py      # numbers.tex/正文 70 条数字、PDF、Data availability、AUDIT_REVIEW
+
+中间结果：out/s06_stage2_part1.json、s06_stage2_part2.json、s08_stage3_final.json、s06_part1/2_table.csv、s08_claims.csv。阶段 2 共 643 条检查（s06a 79 + s06b 564），阶段 3 共 98 条检查（s08）。核验快照 hash 与时间见 §12 开头与 out/v3_snapshot_hashes.json。
+
+**残余限制**：E1b/E2/E3-v3/E4 的逐样本预测不在本地也不在公开仓库，因此这四张表只能做"源级可复现"（表格→冻结 CSV→实验脚本字段）核验，不能做预测级独立重算；阶段 3 的 Data availability FAIL 也正是由这一缺口直接导致。
+
+
+---
+
+## 15. 外部审稿意见修复项的独立复核（2026-12-01 22:20，目标版本 tag v3.0 / commit d965956）
+
+**复核对象与快照**：lead 指定版本为 tag **v3.0 → commit d9659564401a32f2795a72609f5d9f515c1fe4c7**。我用 GitHub API 核实 tag 指向该 commit，并从该 commit 下载 v3 包（manuscript/、tables/、code/、reproduce_all.sh、manuscript.pdf，共 32 个文件）到 audit_v3/independent/out/commit_v3/，所有下列行号均指该快照的 manuscript.tex（122,743 B）。commit 的 manuscript.pdf 为 **64 页**（sha256 ade5c6bd735401ea…）。
+
+**重要状态说明**：核对时发现本地工作树在 22:17–22:18 又被重建过（manuscript.tex 123,333 B、manuscript.pdf **65 页** 861,087 B、supplement.pdf **9 页**、tab_resolution 已改成 12 行 6 个 psi 单元、supplement 输入 11 张 S 表）。本地工作树**已不等于** tag v3.0 的 22:04 构建。本 §15 的结论针对 tag v3.0（lead 声明的版本）；如果 22:18 的本地修改是最终稿，需要重新 push/re-tag 后再复核一次。
+
+### 15.1 11 项逐条结论（PASS 8 / FAIL 3）
+
+| # | 复核项 | 结论 | 证据（tag 快照） |
+|---|---|---|---|
+| 1 | κ 二值只有 8.11 与 1.25 | **PASS** | manuscript.tex 中无 11.3/1.75/11.31（正则全查 + PDF 全文）；numbers.tex: \kappaval=8.11、\kapparatio=1.25；8.1114/6.473553=1.2530 舍入 1.25；正文行 412 用 \kappaval，行 238/263/613 用宏，无硬编码 |
+| 2 | FE 划分 6000/4000/1000/1000 | **PASS** | e4_summary.json meta: n=6000, n_fit=4000, n_cal=1000, n_test=1000；numbers.tex: \nsamp=6000,\nfit=4000,\ncal=1000,\ntest=1000；正文行 562 用这四个宏描述切分 |
+| 3 | 宽度措辞 about half the width | **PASS** | 正文行 381 gives about half the width needed in one case and thirty-eight times ... in the other；\refwidth=0.543；行 428 的 46\% narrower 与 1−0.543=0.457 一致；\dispwidth=37.5 与 thirty-eight times 一致（37.5 舍入到 38） |
+| 4 | Prop C(iv) 方向一致 | **PASS** | 正文行 253 if P(e_{j*}>q(α))≥α/2, as site-wise normalisation ...；附录 B.4 行 705 p(α*)≤P(e≤q)=1−P(e>q)≤1−α*/2 under the stated excess-probability condition，方向与 ≥ 假设自洽；全文无残留 ≤α/2 假设（Corollary A.2 的对称性版本 P(|e|>q)=α 是另一条，正确） |
+| 5 | 复现链 | **FAIL（部分通过）** | 通过：code/fill_numbers.py、make_figs_layout.py、make_supp_tables.py、verify.py、reproduce_all.sh 都存在；reproduce_all 有 set -e、无 2>/dev/null / 无 || true / 无 set +e；链含 fill_numbers/make_tables/make_figs/_layout/_supp/make_bib/verify。失败：(a) README 手写序列漏掉 make_figs_layout.py 与 make_supp_tables.py；(b) 发布包布局与脚本假设不一致：fill_numbers.py 写 V3/numbers.tex（包内为 v3/manuscript/numbers.tex）、make_tables.py 写 V3/tables（包内为 v3/manuscript/tables）、reproduce_all.sh 在 v3/ 下执行 pdflatex manuscript.tex（包内为 v3/manuscript/manuscript.tex）。实测（源树副本）：fill_numbers 重生成 numbers.tex 的 103 个宏与冻结版 0 处不同；make_tables 重生成 21 张表与冻结版逐字节相同；make_bib 输出 hash 相同。即数据到宏/表/文献的重生成成立，但下载发布包后跑 ./reproduce_all.sh 按包内路径跑不通 |
+| 6 | 版本声明自洽（以 tag v3.0 为权威） | **FAIL** | tag v3.0 → d965956 ✓（API）；但 FINAL_REPORT.md 写 v3 主稿（LaTeX 源 + 65 页 PDF），tag 的 manuscript.pdf 是 64 页；INDEPENDENT_V3_EVALUATION.md 仍写 实际 65 页、v3.0 commit 9c6d0b0（旧 commit）；FINAL_REPORT 的备份口径写 _BACKUP_FEM_v3_20261201_204421（20:44 快照），而最新备份 _BACKUP_FEM_v3_FINAL_20261201_212757 的 manuscript.pdf hash=3c373bcf… 也不等于 tag 的 ade5c6bd…，即 tag v3.0 的 22:04 构建没有任何备份。三份文档的页数/commit/备份口径互不一致 |
+| 7 | theory_section 旧草稿移出 v3 | **PASS** | v3/ 根目录无 theory_section.tex；草稿在 audit_v3/archive/theory_section_draft_v0.tex（24,280 B）；manuscript.tex 无 \input/\include theory_section；tag 仓库 v3/ 下也无 theory_section 文件（草稿仅本地 audit 保存） |
+| 8 | Prop B 渐近二阶项 | **PASS** | 正文行 220 α*_ideal=2L/m−L²/m²+O(m⁻³)、行 222 κ_ideal=m/2−L/4+O(m⁻¹)；附录 B.3 行 695 明确 a=L/m−L²/(2m²)+O(m⁻³) 并给出展开推导（m(−a−a²/2−a³/3+…) 与 e^{−L}=1−L+… 匹配）；两处一致 |
+| 9 | E7 诊断宏使用且口径正确 | **PASS** | \diagmae/\diagmaemax 在行 591 使用（mean absolute error of 0.4 coverage points ... largest 0.7）；\diagratiomin/\diagratiomax 在行 593 使用（quantile ratios between 0.28 and 1.16）；值 vs code/out/diag.csv：psi MAE mean 0.3899→0.4、max 0.7173→0.7、dispY ratio 0.2833→0.28 与 1.1644→1.16，全部在显示精度内；within 13% vs 最大偏离 12.33% 一致；空间轴 5 to 8 points vs 4.52–8.07（下沿取整到 5） |
+| 10 | tab_resolution 与正文一致 | **FAIL（m=784 已修，psi 行仍有脚本 bug）** | m=784 dispY 行现为 −10.0/−9.1，与主表 −9.99/−9.14 一致 ✓；正文行 491 明确 m=784 的单元是五种子 E1 单元、更粗的单元用三种子协议 ✓；但 tag 快照的 tab_resolution.tex 中 psi 四行 gap 全部为 −9.3（应为 +20.9/+16.8→+17.5/+22.3/+17.9→+17.5）：根因是 code/make_tables.py 的 psi 循环误用上一轮 dispY 循环遗留变量 gd（正确应为 gp），把 A2_CNN dispY m=49 的 −9.3 写进四行；且 caption 仍写 Three seeds per cell，与正文 m=784 五种子矛盾。另：本地 22:17 工作树已把该表改为 12 行（拆分 psi7 subsample/retrain，gap 恢复 +20.9/+16.8/+17.5/+22.3/+17.9/+17.5），但该修复未进 tag d965956 |
+| 11 | 文献修正与 0 编造 | **PASS** | manuscript_bib.tex 115 条，正文 115 个 cite key，全部一一对应（0 missing/0 uncited）；79 个 DOI 全部经 Crossref 解析、33 个 arXiv 全部解析，title-cover 相似度全部 ≥0.8（0 处失败）；3 条 URL-only（shafer2008tutorial、holm1979simple、srivastava2014dropout）为真实教程/论文 URL。点名条目：guan2023localized = Biometrika 110 (2023) 33–50（Crossref issued=2022，为 online-first 年份；卷期 2023 正确）、dehaan2006extreme 2 作者 ✓、pickands1975statistical 1 作者 ✓、naeini2015obtaining 3 作者 ✓、stocker2025gentle 4 作者 ✓（Stocker, Małgorzewicz, Fontana, Ben Taieb, arXiv:2511.13608） |
+
+### 15.2 排版复核（tag 快照的 manuscript.pdf，64 页）
+
+- 页数 **64**（与 lead 声明一致；FINAL_REPORT 的 65 与本地 22:18 的 65 都不对应 tag）。
+- 图 **14** 张（编号 1–14 连续）、表 **12** 张（编号 1–12 连续）。
+- 无 ?? 未定义引用（全文 0 次）、无 placeholder 字符串、无 Markdown 星号。
+- Overfull \hbox：在 22:04 构建的 manuscript.log（tag 对应构建）中 6 条，最大 **2.61 pt**，全部 ≤5 pt；supplement.log 0 条 → 无 overfull >5pt。
+- 孤立标题：用 pdftotext 分页检查每页最后一行是否为章节标题，0 处。
+- 图表 caption：14 个 \includegraphics 目标全部存在；12 张表文件全部存在；所有 caption 的前 28 字符都能在 PDF 文本中找到（格式差异已归一化）→ 无 caption 与内容错配、无图表缺失。
+- Supplement：tag 中只有 supplement.tex（无 supplement.pdf），其 \input 的 S1–S7 七张表在 tag 中都存在 → S1–S7 结构 PASS；supplement.pdf 5 页是 22:09 时工作树 22:04 构建的实测值，但 supplement.pdf 没有进 tag v3.0 仓库；本地 22:18 重建后为 9 页（S3a/b、S4a–d 拆分）→ 归档与页数声明需在下次 push 时一并更新。
+
+### 15.3 遗留问题（11 项之外，但会影响审稿）
+
+1. **factor of 450 仍在 tag 正文行 435**（differ by more than a factor of 450）：冻结数据只能支持 >11（QoI 的 90% crossing 在 1e-4 网格点以下，无解），无法支持 450；\twodefratio=450 也仍在 numbers.tex。这是 §12 已报的 P0 残留，tag 未修。
+2. Discussion 行 649 more than two orders of magnitude in the level needed：同理只能支持 >11（一个数量级余量），除非把 QoI 所需 level 另行定义并给出依据。
+3. tab_resolution 的 Three seeds per cell caption 与 m=784 五种子混排（见 item 10）。
+4. Data availability 的 code/verify/* 与逐样本预测缺口（§12.3）本轮未复查是否已补，tag 中是否仍缺需下一轮确认。
+
+### 15.4 复现命令
+
+    python audit_v3/independent/s17_fetch_commit.py
+    python audit_v3/independent/s18_commit_checks.py
+    python audit_v3/independent/s12_refs.py
+    python audit_v3/independent/s14_repro_local.py
+    python audit_v3/independent/s15_pkg_test.py
+
+**总判定**：11 项中 **8 PASS / 3 FAIL**（item 5 复现链、item 6 版本声明、item 10 tab_resolution psi 行）；排版 8/8 PASS（64 页、14 图、12 表、无 overfull>5pt、无孤立标题、无 ??、无 placeholder、caption 一致）。若把本地 22:18 的修改（11 张 S 表结构 + tab_resolution 12 行修复 + 65 页 PDF）作为最终稿，必须重新 push、重打 tag v3.0（或 v3.1），并同步 FINAL_REPORT/INDEPENDENT 的页数、commit、备份口径后再复核；否则审稿人拉取的 tag 版本仍含 item 10 的 psi 行数字 bug。
+
+
+---
+
+## 16. 新 tag（v3.0 = commit ab8bc7d8）复核与"是否可作终版"结论（2026-12-01 23:10）
+
+**目标版本**：GitHub tag **v3.0 → commit ab8bc7d858bc672bf6a1d37eeccd8fb9d03df7a4**（推送时间 2026-12-01T14:52:38Z，即北京时间 22:52），v3 包 283 个 blob，布局已改为与源树同构（v3/manuscript.tex、v3/tables/、v3/figs/、v3/code/、v3/results/、v3/supplement.tex/pdf、v3/reproduce_all.sh；v3/manuscript/ 旧目录已删除）。
+**核对方式**：本地 05_manuscript/v3 的 39 个关键文件（manuscript.tex、numbers.tex、manuscript_bib.tex、supplement.tex/pdf、manuscript.pdf、tables/*.tex、code/*.py、reproduce_all.sh、README）与 tag 树的 git blob 逐一相同（39/39，0 差异），因此下列文件级检查等同 tag 检查；被删除的 results/ 目录用本地实验产物的对应文件重建，其中 27 个关键 CSV/JSON 与 tag blob 逐一相同（out/s26 结果），所以重建包对链式测试是忠实的。
+（codeload 打包下载实测仅约 23 KB/s，14.4 MB 需 >10 分钟且多次连接重置，故改用上述"本地同构文件 + blob 校验过的 results"重建；这是唯一的方法偏差，不影响任何源码级结论。）
+
+### 16.1 上一轮 3 个 FAIL 的重核
+
+**FAIL 5（复现链）→ 部分修复，仍有 1 个阻塞缺陷（结论：FAIL）**
+- 通过：8 个生成脚本（fill_numbers、make_tables、make_figs、make_figs_extra、make_figs_layout、make_supp_tables、make_bib、verify）全部 exit 0；fill_numbers.py 重生成的 numbers.tex 与 tag 版 byte 相同（sha256 3e2c3caf…）；make_bib.py 输出与 tag 版 byte 相同；verify.py 22/22 PASS、exit 0；27/27 图文件存在且文件大小与 tag 一致（fig01 为示意图、不由链生成）；3 遍 LaTeX 全部 exit 0；0 LaTeX error、overfull 最大 2.61 pt（无 >5pt）。
+- 失败（关键）：发布包内整链跑通并不会生成正确的表。tag 的 code 里仍有 3 处硬编码的 ROOT/04_prototype/... 路径没有包内回退：
+  - code/make_tables.py:165 E2DIR = os.path.join(ROOT, "04_prototype", ..., "E2_resolution", "results")
+  - code/make_tables.py:236 E1B = os.path.join(ROOT, "04_prototype", ..., "E1b_ext", "results")
+  - code/make_supp_tables.py:141 e6 = rd(os.path.join(E, "E6_stats", "results_v3", "e6_v3_gap_ci.csv"))
+  在发布包布局下 ROOT=v3 的父目录，不存在 04_prototype，于是这些输入被静默当空：tab_resolution.tex 变成 +nan/--（仅 784 行用 summary 里的 E1 值），tab_external.tex 变成 0 数据行，s6_uncertainty.tex 变成 0 数据行；3 遍 LaTeX 仍然 exit 0，最终 manuscript.pdf 变成 64 页（tag 是 65 页），正文-表格错位。这正是 set -e 不报错但结果错：rd() 找不到文件只返回空列表，不抛错。
+- 修复验证：在重建包中只加 3 行 _first(...) 包内回退（E2DIR、E1B、e6 三处），重跑 make_tables + make_supp_tables + LaTeX 后，23/23 张表与 tag byte 相同、manuscript 65 页、supplement 9 页，且重编译 PDF 的 pdftotext 文本与 tag PDF 完全相等（相似度 1.0），0 error、overfull 仍 2.61 pt。→ 结论：链的修复只差这 3 行，但当前 tag 的发布包仍不能复现自己；同时建议 rd() 对缺失输入改为 fail-fast（至少打印 FAIL 并 exit≠0），否则 set -e 形同虚设。
+- 另：README（tag 版）的 Script 序列已补 make_figs_layout.py、make_supp_tables.py ✓，但注释仍写 "supplementary tables S1-S7"（实际 S1–S11），是残留笔误。
+
+**FAIL 6（版本口径）→ 仍有不一致（结论：FAIL）**
+- FINAL_REPORT.md：已写 65 页 PDF ✓；commit 写"最终 commit 见 tag v3.0"（以 tag 为准，可接受）；但没有 supplement 9 页的表述（lead 所说的"补充材料 9 页"未写入），也没有 REVIEW_RESPONSE 所称的 §5.1；备份行仍写 _BACKUP_FEM_v3_20261201_204421（20:44 快照）。
+- REVIEW_RESPONSE.md（tag 内 audit/REVIEW_RESPONSE.md）：开头仍写 "manuscript.pdf 64 页 + supplement.pdf 5 页；tag v3.0 → commit d9659564"，与当前 tag 的 65 页/9 页/ab8bc7d8 不符；正文"FINAL_REPORT 页数改 64"与 FINAL_REPORT 的 65 页矛盾；"新增 supplement.pdf 5 页（S1–S7）"与实际的 9 页/S1–S11 矛盾；两处引用"FINAL_REPORT §5.1"但 FINAL_REPORT 中不存在该节。
+- INDEPENDENT_V3_EVALUATION.md：仍写 tag 指向 9c6d0b0、终版备份 _FINAL_212757 与终版一致；实际 tag=ab8bc7d8，且没有任何备份与 tag 逐字节相同（最新 TERMINAL_225337 备份的 numbers.tex 与 tag 相同 3e2c3caf…，但 manuscript.tex blob 54118fe0… ≠ tag 9423800870…）。
+- 结论：三份文档口径仍不一致；FINAL_REPORT 只完成一半更新，REVIEW_RESPONSE/INDEPENDENT 仍是旧版本，建议在重推 tag 前一并修改（尤其 REVIEW_RESPONSE 是公开仓库内的审稿回应记录，审稿人会直接看到 64/5/d9659564 与 65/9/ab8bc7d8 的矛盾）。
+
+**FAIL 10（tab_resolution）→ 数字已修，caption 未改（结论：PASS（数值）/ FAIL（caption 声明））**
+- 12 行全部从 E2/E1 源 CSV 复算通过（容差 0.06 pp / 0.02 κ）：
+  - dispY：MLP 784/196/49 = −10.0/−9.9/−9.7（784 用 E1 五种子值 −9.994；196/49 用 E2 三种子 −9.887/−9.733）；CNN = −9.1/−9.4/−9.3（−9.140/−9.377/−9.257）。
+  - psi：MLP 13 = +20.9（κ 8.26，源 20.873/8.257）、7-subsample = +16.8（6.33，源 16.790/6.334）、7-retrain = +17.5（6.54，源 17.477/6.542）；CNN 13 = +22.3（7.80，源 22.293/7.803）、7-subsample = +17.9（6.04，源 17.893/6.036）、7-retrain = +17.5（6.02，源 17.497/6.020）。
+  - 正文行 491 仍明确"m=784 的单元是五种子 E1 单元、更粗单元三种子"，与表结构一致 ✓。
+- 残留：tag 的 tables/tab_resolution.tex caption 仍写 "Three seeds per cell."（lead 说"caption 已改"不属实）；应改为"m=784 为 E1 五种子、196/49 为三种子"。
+
+**残留项（twodefratio / orders）→ PASS**
+- numbers.tex \twodefratio=45；正文 435 行 "differ by more than a factor of 45"（0.05/1.1e-3=45.45 > 45，用 "more than" 成立）；435/649 行 "factor of eighty-four"（1.000/0.0119=84.0 ✓）；649 行 "more than an order of magnitude"（45.45≈1.66 个数量级，"an order" 成立）；全文无 450 / two orders 残留。
+
+### 16.2 其余 8 项（沿用上轮方法，针对新 tag 重跑）
+
+| # | 项 | 结论 | 证据（新 tag 行号/值） |
+|---|---|---|---|
+| 1 | κ 只有 8.11/1.25 | **PASS** | 无 11.3/1.75；\kappaval=8.11、\kapparatio=1.25（1.2530 舍入）；正文 238/263/412/613 行用宏 |
+| 2 | FE 划分 | **PASS** | e4_summary meta 6000/4000/1000/1000；宏同值；正文 562 行 |
+| 3 | 宽度措辞 | **PASS** | 381 行 "about half the width needed"；\refwidth=0.543；428 行 46%=1−0.543 |
+| 4 | Prop C(iv) 方向 | **PASS** | 正文 253 行 ≥α/2；B.4 行 705 链 1−P(e>q)≤1−α*/2；无 ≤ 方向残留 |
+| 7 | theory_section 移出 | **PASS** | v3/ 无该文件；草稿在 audit_v3/archive/；正文不 input；tag 仓库也无 |
+| 8 | Prop B 二阶项 | **PASS** | 正文 220/222 行；B.3 行 695 有 a=L/m−L²/(2m²)+O(m⁻³) |
+| 9 | E7 宏 | **PASS** | 591/593 行使用 diagmae/diagmaemax/diagratiomin/diagratiomax；值 0.4/0.7/0.28/1.16 对 diag.csv 显示精度一致；"within 13%"=12.33% |
+| 11 | 文献 115 条 | **PASS** | manuscript_bib.tex 与上一 tag 同一 blob（8207d981…），上轮 115/115（79 DOI Crossref + 33 arXiv 全解析、0 题名不符）结论直接适用；点名 5 条已修（guan 2023 卷期、de Haan、Pickands III、Naeini、Stocker 4 作者） |
+
+### 16.3 排版与补充材料
+
+- manuscript.pdf 65 页、supplement.pdf 9 页（本地文件与 tag byte 相同，已验证）。
+- 14 图编号 1–14 连续；12 表编号 1–12 连续；0 个 "??"；0 个 placeholder；manuscript.log/supplement.log 0 error、0 undefined；overfull 共 6 条、最大 2.61 pt（无 >5pt）；0 孤立标题（逐页最后一行非章节标题）；14 个图文件全部存在；所有 caption 均可在 PDF 文本中找到。
+- 补充材料：PDF 中 Table S1–S11 共 11 张 ✓；正文 664 行 "Tables S1--S11" ✓。
+- 但节标题只到 S1–S7（supplement.tex 有 7 个 \section*{S1.…}…{S7.…}），与 11 张表不对齐：S3 节下是 Table S3–S4，S4 节下是 S5–S8，S7 节下是 Table S11。lead 所说"节标题与 S1–S11 一致"不严格成立（表号-正文一致，节标题不一致）；建议把节标题改为不含 S 编号的描述性标题（或改为 "Field resolution (Tables S3–S4)" 之类），并同步 README 的 "S1-S7" 笔误。这是非阻塞排版问题。
+
+### 16.4 最终 PASS/FAIL 清单
+
+| 类别 | 项 | 结论 |
+|---|---|---|
+| 审稿 11 项 | 1,2,3,4,7,8,9,11 | **PASS（8 项）** |
+| | 5 复现链 | **FAIL**（numbers.tex/verify 通过；发布包 3 处硬编码致 3 表静默损坏、PDF 64 页；加 3 行回退后 23/23 表、65/9 页、PDF 文本全同） |
+| | 6 版本口径 | **FAIL**（REVIEW_RESPONSE 仍 64/5/d9659564 且引用不存在的 §5.1；INDEPENDENT 仍 9c6d0b0/旧备份；FINAL_REPORT 65 页 ✓ 但缺 9 页/§5.1/新备份） |
+| | 10 tab_resolution | **数值 PASS（12/12 复算）、caption FAIL**（仍 "Three seeds per cell"） |
+| 残留 | \twodefratio=45、eighty-four、an order of magnitude | **PASS**（0.05/1.1e-3=45.45；1.000/0.0119=84.0） |
+| 排版 | 65/9 页、14 图、12 表连续、0 "??"、0 placeholder、0 error、0 undefined、0 overfull>5pt、0 孤立标题、caption 全在 | **PASS（8/8）** |
+| | 补充表 S1–S11 与正文一致 | **表格/正文 PASS；节标题 S1–S7 与 11 表不对齐（PARTIAL）** |
+
+### 16.5 是否可作为终版
+
+**内容与 PDF 层面：可以视为终版候选。** 理论 4 项、FE 划分、κ 二值、宽度措辞、E7 宏、文献 115 条、排版全部通过；唯一实质内容缺陷是 tab_resolution 的 caption 一句话（数值已对）。加上"补充节标题/README S1-S11"两处文案，属于 15 分钟级修改。
+
+**发布包层面：暂不能称"可复现终版"。** tag v3.0 的 README 声称 "or run ./reproduce_all.sh, which executes the same sequence"，但按包内布局实际运行会在不报错的情况下损坏 3 张表并产出 64 页 PDF；这对以"可复现"为卖点的投稿是硬伤（审稿人只要跑一次就会看到）。修复只需 3 行 _first 回退 + 把 rd() 的缺文件改为 fail-fast；我已用修改后的副本验证：23/23 表 byte 相同、PDF 65/9 页、文本与 tag PDF 完全一致。另有 3 处文档口径（REVIEW_RESPONSE 的 64/5/d9659564 与不存在的 §5.1、INDEPENDENT 的 9c6d0b0/旧备份、FINAL_REPORT 缺 supplement 9 页与 §5.1）必须同步，否则公开仓库自相矛盾。
+
+**结论**：若目标是投稿 PDF —— PASS，可作终版（建议顺手修 caption 与节标题）。若目标是 "tag v3.0 作为可复现发布包" —— FAIL，需 3 行代码 + 3 处文档 + caption 修完后重新 push/re-tag（建议 v3.0.1 或 v3.1），我可在 10 分钟内对新 tag 复跑本轮全部检查。
+
+### 16.6 复现命令（本轮）
+
+    python audit_v3/independent/s19_probe_tag.py        # tag ab8bc7d8 与树
+    python audit_v3/independent/s20_hashcmp.py          # 本地 39 文件 == tag blob
+    python audit_v3/independent/s21_ab8_checks.py       # 11 项数值 + 排版
+    python audit_v3/independent/s26_blobmap.py          # results 源文件 blob 对拍（27/27）
+    python audit_v3/independent/s27_recon_chain.py      # 同构包全链（暴露 3 处硬编码）
+    python audit_v3/independent/s33_fix_demo.py         # 加 3 行 _first 后 23/23 表 + 65/9 页 + 文本全同
+    python audit_v3/independent/s24_final_probe.py      # 文档口径与残留项
+
+
+---
+
+## 17. tag v3.0 = commit ab3edeb6 终验（2026-12-01 23:22）与"是否可作终版发布"的最终结论
+
+**目标**：GitHub tag **v3.0 → commit ab3edeb6f641367dafe459da8e1ceb50bccef8f5**（2026-12-01T15:19:05Z，即 23:19 CST），v3 包 283 个 blob。**本地 05_manuscript/v3 的 72 个文件与 tag 树 git blob 逐一相同（0 差异）**，因此下列全部为 tag 实体核验。相对上一 tag（ab8bc7d8）只改动 15 个 blob：code/make_tables.py、code/make_supp_tables.py、tables/tab_resolution.tex、supplement.tex/pdf、manuscript.tex/pdf、README.md、MANIFEST，以及 audit 内 5 个文档与我的核验报告。
+
+### 17.1 本轮 4 项修复的复核
+
+**1) FAIL 5（复现链）→ PASS**
+在全新的同构包（本地 == tag 的文件 + 27 个 blob 校验相等的 results 源文件重建；codeload 仍限速，方法已在 §16 注明）中实跑：
+- fill_numbers → make_tables → make_figs → make_figs_extra → make_figs_layout → make_supp_tables → make_bib → verify → pdflatex ×2 + supplement，**11 个步骤全部 exit 0**；
+- **numbers.tex 与 tag byte 相同**（sha256 3e2c3caf…）；**manuscript_bib.tex 与 tag byte 相同**；
+- **23/23 张表与 tag byte 相同（table diffs: 0）**——包括此前损坏的 tab_resolution（12 行 +20.9/+16.8/+17.5 / +22.3/+17.9/+17.5 与 6.33/6.54）、tab_external（8 行）、s6_uncertainty（完整行）；
+- **verify.py 22/22 PASS、exit 0**；
+- 重编译 manuscript **65 页**、supplement **9 页**；两 PDF 的 pdftotext 文本与 tag PDF **完全相等**；0 LaTeX error、overfull 共 6 条最大 2.61 pt（无 >5pt）。
+- 代码修复确认：make_tables.py 的 E2DIR/E1B 均已加 _first(V3/results/…)，make_supp_tables.py 的 e6 同样，OUT 改为 _first(V3/results/lead, code/out)。
+- 唯一残留（非阻塞）：fail-fast 只守 E3/E4/E6；E2DIR/E1B/OUT 不在其中。实测把 results/e2 暂时藏起后 make_tables 仍 rc=0 并静默产出 nan 行。建议把这三项加入同一守卫（1 行改动），否则"缺目录 fail-fast"只覆盖了一部分路径。
+
+**2) FAIL 6（版本口径）→ 基本修复，仍有 3 处残留（结论：PARTIAL）**
+- FINAL_REPORT：已写"65 页 PDF"与"补充材料（9 页，Tables S1–S11）"✓；新增 §5.1 版本与备份口径（权威=GitHub tag v3.0；本地 07_GitHub 为 staging）✓；但开头备份行写"最新 _BACKUP_FEM_v3_TERMINAL_*（以目录时间戳最新者为准）"——实际与 tag 逐字节一致的是 **_BACKUP_FEM_v3_FINAL2_20261201_231924**（manuscript.tex/numbers.tex/两个 PDF 全部相同），而 TERMINAL_225337 与 tag 不同；建议改为 FINAL2_231924。
+- REVIEW_RESPONSE：开头已改"**manuscript.pdf 65 页 + supplement.pdf 9 页；GitHub tag v3.0（commit 以 GitHub 为准）**"，正文"FINAL_REPORT 页数改 65""新增 §5.1""supplement 9 页（Tables S1–S11）"均与现状一致 ✓；不再出现 64/5/d9659564 ✓。
+- INDEPENDENT_V3_EVALUATION：§3.6 表格的页数行已改"65（补充材料 9 页）"、commit 行已改"以 GitHub tag v3.0 为准"✓；但仍有 **2 处旧句未改**：(a) §2 第 6 条仍写"refs/tags/v3.0 指向 9c6d0b0..."；(b) §3.6 表格备份行仍写"终版备份 … 212757 与终版一致"（实际 212757 与 tag 不同，FINAL2_231924 才相同）。这两处会与已改行自相矛盾，建议同步。
+
+**3) Item 10（tab_resolution caption）→ PASS**
+新 caption 精确为："Field resolution and axis length. … The $m=784$ cells are the five-seed E1 cells; the coarser cells and the seven-step variants use three seeds. …"，与表结构/正文 491 行一致 ✓；12 行数值复算仍全部通过（见 §16.1）。
+
+**4) 补充材料节标题/README → PASS**
+supplement.tex 的 7 个节标题现在带表范围：S1 (Table S1)、S2 (Table S2)、S3 (Tables S3–S4)、S4 (Tables S5–S8)、S5 (Table S9)、S6 (Table S10)、S7 (Table S11)；PDF 中 Table S1–S11 齐全；正文 664 行 "Tables S1--S11"；README 已改 "S1-S11"（无 S1-S7 残留）✓。
+
+**5) 最终 PDF → PASS**
+manuscript **65 页**、supplement **9 页**；14 图编号 1–14 连续、12 表 1–12 连续；0 个 "??"、0 placeholder、0 LaTeX error/undefined；overfull 6 条最大 **2.61 pt**（无 >5pt）；0 孤立标题；所有 caption 可在 PDF 找到。
+
+### 17.2 其余各项（未受本轮修改影响，重跑均 PASS）
+
+| # | 项 | 结论 | 关键值 |
+|---|---|---|---|
+| 1 | κ 二值 | PASS | 无 11.3/1.75；\kappaval=8.11、\kapparatio=1.25 |
+| 2 | FE 划分 | PASS | 6000/4000/1000/1000（e4 meta 与宏一致；正文 562 行） |
+| 3 | 宽度措辞 | PASS | "about half the width"；\refwidth=0.543；46%=1−0.543 |
+| 4 | Prop C(iv) | PASS | 正文 253 行 ≥α/2；B.4 行 705 链一致；无错误方向残留 |
+| 7 | theory_section | PASS | 已移入 audit_v3/archive，正文/仓库均无旧文件 |
+| 8 | Prop B 二阶项 | PASS | 正文 220/222 行；B.3 行 695 有 a=L/m−L²/(2m²)+O(m⁻³) |
+| 9 | E7 宏 | PASS | 591/593 行使用；0.4/0.7/0.28/1.16 与 diag.csv 显示精度一致 |
+| 11 | 文献 115 条 | PASS | bib blob 与已验证 tag 相同；115/115、79 DOI + 33 arXiv 全解析、0 编造 |
+
+### 17.3 最终 PASS/FAIL 清单
+
+| 类别 | 项 | 结论 |
+|---|---|---|
+| 审稿 11 项 | 1,2,3,4,5,7,8,9,10,11 | **PASS（10 项）** |
+| | 6 版本口径 | **PARTIAL**（FINAL_REPORT/REVIEW_RESPONSE 已一致；INDEPENDENT 仍有 2 处旧句；FINAL_REPORT 备份 wildcard 名不准确） |
+| 复现链 | numbers.tex / 23 表 / bib / verify 22/22 / PDF 65+9 / PDF 文本 | **PASS（全部 byte 或文本一致）**；fail-fast 覆盖 E3/E4/E6 而非 E2/E1B/OUT（建议 1 行补全） |
+| 排版 | 65/9 页、14 图、12 表、0 "??"、0 placeholder、0 error、0 undefined、0 overfull>5pt、0 孤立标题、caption 全在 | **PASS（8/8）** |
+| 补充材料 | Tables S1–S11、正文引用、节标题表范围、README | **PASS（4/4）** |
+
+### 17.4 是否可作为终版发布
+
+**结论：可以。** 本轮 lead 的 5 项声明中，4 项经独立复核成立（复现链 23/23 表 byte 相同 + 65/9 页 + PDF 文本全同；caption；补充节标题/README；PDF 排版）；仅"版本口径"仍有 3 处文字残留（INDEPENDENT 2 处旧句、FINAL_REPORT 备份目录名），全部是 audit 文档内的文字问题，不影响 manuscript.pdf/supplement.pdf、tag 源码树与发布包的可复现性。
+
+因此：**manuscript + supplement + tag v3.0 包本身 = PASS，可作终版投稿/发布**；建议在最终公开前花 5 分钟同步这 3 处 audit 文字（并把 fail-fast 的 3 个目录补进守卫），无须再改正文或重跑实验。若 lead 修完后重新 push 同一 tag 或新 tag，我可再在 10 分钟内复核收尾。
+
+### 17.5 本轮复现命令
+
+    python audit_v3/independent/s35_newtag_probe.py    # tag ab3edeb6、本地 72/72 blob 相同、tag 差异清单
+    python audit_v3/independent/s36_final_chain.py     # 同构包全链：23/23 表 + numbers/bib + verify 22/22 + 65/9 页 + PDF 文本相等
+    python audit_v3/independent/s37_final_checks.py    # 文档口径、caption、补充节标题/README、排版
+    python audit_v3/independent/s38_items.py           # 11 项其余各项 + 备份对比 + fail-fast 覆盖检查

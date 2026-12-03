@@ -1,0 +1,9 @@
+[E1_A1_MLP_psi_seed1] ep   1 train 0.027974 val 0.002809 lr 1.00e-03
+[E1_A1_MLP_psi_seed1] ep   2 train 0.007177 val 0.002497 lr 1.00e-03
+[E1_A1_MLP_psi_seed1] ep   3 train 0.005891 val 0.002100 lr 1.00e-03
+[E1_A1_MLP_psi_seed1] ep  10 train 0.002714 val 0.004200 lr 9.98e-04
+[E1_A1_MLP_psi_seed1] ep  20 train 0.001696 val 0.002226 lr 9.90e-04
+[E1_A1_MLP_psi_seed1] ep  30 train 0.001128 val 0.001152 lr 9.77e-04
+[E1_A1_MLP_psi_seed1] ep  40 train 0.000832 val 0.000911 lr 9.59e-04
+[E1_A1_MLP_psi_seed1] ep  50 train 0.000647 val 0.001049 lr 9.36e-04
+[E1_A1_MLP_psi_seed1] DONE m=13 best_ep=39 epochs=59 val=0.000692 test_rmse=0.0261 r2=0.9993 sigma_ratio=2.51 params=270093 time=172.2s

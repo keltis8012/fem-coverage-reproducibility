@@ -1,0 +1,21 @@
+[E1_A1_MLP_dispY_seed4] ep   1 train 0.054022 val 0.011273 lr 1.00e-03
+[E1_A1_MLP_dispY_seed4] ep   2 train 0.015064 val 0.006903 lr 1.00e-03
+[E1_A1_MLP_dispY_seed4] ep   3 train 0.011513 val 0.006415 lr 1.00e-03
+[E1_A1_MLP_dispY_seed4] ep  10 train 0.006243 val 0.003615 lr 9.98e-04
+[E1_A1_MLP_dispY_seed4] ep  20 train 0.005028 val 0.002951 lr 9.90e-04
+[E1_A1_MLP_dispY_seed4] ep  30 train 0.004215 val 0.002870 lr 9.77e-04
+[E1_A1_MLP_dispY_seed4] ep  40 train 0.003740 val 0.002395 lr 9.59e-04
+[E1_A1_MLP_dispY_seed4] ep  50 train 0.003311 val 0.002516 lr 9.36e-04
+[E1_A1_MLP_dispY_seed4] ep  60 train 0.003090 val 0.002283 lr 9.08e-04
+[E1_A1_MLP_dispY_seed4] ep  70 train 0.003006 val 0.002147 lr 8.76e-04
+[E1_A1_MLP_dispY_seed4] ep  80 train 0.002892 val 0.002180 lr 8.40e-04
+[E1_A1_MLP_dispY_seed4] ep  90 train 0.002833 val 0.002185 lr 8.00e-04
+[E1_A1_MLP_dispY_seed4] ep 100 train 0.002766 val 0.002019 lr 7.57e-04
+[E1_A1_MLP_dispY_seed4] ep 110 train 0.002736 val 0.002019 lr 7.11e-04
+[E1_A1_MLP_dispY_seed4] ep 120 train 0.002693 val 0.001963 lr 6.63e-04
+[E1_A1_MLP_dispY_seed4] ep 130 train 0.002649 val 0.001923 lr 6.13e-04
+[E1_A1_MLP_dispY_seed4] ep 140 train 0.002591 val 0.001894 lr 5.62e-04
+[E1_A1_MLP_dispY_seed4] ep 150 train 0.002542 val 0.001859 lr 5.10e-04
+[E1_A1_MLP_dispY_seed4] ep 160 train 0.002507 val 0.001819 lr 4.58e-04
+[E1_A1_MLP_dispY_seed4] ep 170 train 0.002458 val 0.001800 lr 4.07e-04
+[E1_A1_MLP_dispY_seed4] DONE m=784 best_ep=153 epochs=173 val=0.001761 test_rmse=0.0417 r2=0.9983 sigma_ratio=1.50 params=468240 time=253.3s

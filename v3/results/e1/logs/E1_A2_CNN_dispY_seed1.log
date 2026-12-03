@@ -1,0 +1,17 @@
+[E1_A2_CNN_dispY_seed1] ep   1 train 0.132582 val 0.076943 lr 1.00e-03
+[E1_A2_CNN_dispY_seed1] ep   2 train 0.073012 val 0.069086 lr 1.00e-03
+[E1_A2_CNN_dispY_seed1] ep   3 train 0.067542 val 0.066523 lr 1.00e-03
+[E1_A2_CNN_dispY_seed1] ep  10 train 0.058958 val 0.059863 lr 9.98e-04
+[E1_A2_CNN_dispY_seed1] ep  20 train 0.055828 val 0.056985 lr 9.90e-04
+[E1_A2_CNN_dispY_seed1] ep  30 train 0.054308 val 0.055476 lr 9.77e-04
+[E1_A2_CNN_dispY_seed1] ep  40 train 0.053415 val 0.055045 lr 9.59e-04
+[E1_A2_CNN_dispY_seed1] ep  50 train 0.052790 val 0.055163 lr 9.36e-04
+[E1_A2_CNN_dispY_seed1] ep  60 train 0.052304 val 0.054554 lr 9.08e-04
+[E1_A2_CNN_dispY_seed1] ep  70 train 0.051919 val 0.054611 lr 8.76e-04
+[E1_A2_CNN_dispY_seed1] ep  80 train 0.051579 val 0.053815 lr 8.40e-04
+[E1_A2_CNN_dispY_seed1] ep  90 train 0.051356 val 0.053959 lr 8.00e-04
+[E1_A2_CNN_dispY_seed1] ep 100 train 0.051094 val 0.054079 lr 7.57e-04
+[E1_A2_CNN_dispY_seed1] ep 110 train 0.050848 val 0.053916 lr 7.11e-04
+[E1_A2_CNN_dispY_seed1] ep 120 train 0.050668 val 0.053938 lr 6.63e-04
+[E1_A2_CNN_dispY_seed1] ep 130 train 0.050495 val 0.053553 lr 6.13e-04
+[E1_A2_CNN_dispY_seed1] DONE m=784 best_ep=115 epochs=135 val=0.053430 test_rmse=0.2301 r2=0.9469 sigma_ratio=1.92 params=96643 time=523.1s

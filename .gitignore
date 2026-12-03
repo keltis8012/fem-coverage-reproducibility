@@ -12,3 +12,37 @@ audit/_frozen_paper_v2.md
 audit/_superseded_results_version.md
 audit/snapshot_*.md
 audit/consistency_report_v1_snapshot*.md
+
+# v3: the manuscript text, the supplement and their compiled PDFs are not part of
+# the public data/code archive; request them from the corresponding author.
+v3/manuscript.tex
+v3/manuscript_bib.tex
+v3/manuscript.pdf
+v3/supplement.tex
+v3/supplement.pdf
+v3/reproduce_all.sh
+
+# v3: working files and internal drafting notes
+v3/_preview/
+v3/ms.txt
+v3/refs_verified.md
+v3/cover_letter.md
+v3/highlights.txt
+v3/numbers_backup.tex
+v3/figs_legacy/
+v3/code/out/
+v3/*.aux
+v3/*.log
+v3/*.spl
+
+# v3: internal audit drafts (the released audit records are tracked separately)
+v3/audit/*_20261202.md
+v3/audit/REVIEW_RESPONSE.md
+v3/audit/FINAL_REPORT.md
+v3/audit/INDEPENDENT_V3_EVALUATION.md
+v3/audit/benchmark/
+
+# v3: internal release TODO, kept out of the archive
+v3/RELEASE_STATUS.md
+v3/supp.txt
+v3/*_text.txt
