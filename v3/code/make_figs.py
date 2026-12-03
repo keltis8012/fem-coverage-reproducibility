@@ -110,6 +110,9 @@ def mean_sd(vals):
 
 # --------------------------------------------------------------------------- #
 def fig02_calibration(rows):
+    # figures that mirror the main table use the reference architecture; the
+    # architecture axis itself is the subject of fig08
+    rows = [r for r in rows if r["arch"] == "A1_MLP"]
     fig, axes = plt.subplots(1, 2, figsize=(6.6, 2.5))
     nom = np.array([1 - a for a in sorted(set(r["alpha"] for r in rows))])
     ax = axes[0]
@@ -127,7 +130,7 @@ def fig02_calibration(rows):
     ax.plot(aa, 1 - aa, "--", color="#999999", lw=0.8, label="nominal")
     ax.set_xscale("log"); ax.invert_xaxis(); ax.set_xlim(0.6, 8e-5)
     ax.set_xlabel("field level $\\alpha$ (tighter to the right)"); ax.set_ylabel("empirical coverage")
-    ax.legend(loc="lower left"); panel(ax, "(a)")
+    ax.legend(loc="lower right"); panel(ax, "(a)")
     ax = axes[1]
     for tgt, c, lab in (("psi", C["blue"], "psi"), ("dispY", C["red"], "disp")):
         xs, ys = [], []
@@ -141,11 +144,12 @@ def fig02_calibration(rows):
     ax.axhspan(-0.6, 0.6, color="#dddddd", alpha=0.5, lw=0)
     ax.set_xscale("log"); ax.invert_xaxis(); ax.set_xlim(0.6, 8e-5)
     ax.set_xlabel("field level $\\alpha$ (tighter to the right)"); ax.set_ylabel("deviation (pp)")
-    ax.legend(loc="lower left"); panel(ax, "(b)")
+    ax.legend(loc="lower right"); panel(ax, "(b)")
     fig.tight_layout(); save(fig, "fig02_calibration")
 
 
 def fig03_curves(rows):
+    rows = [r for r in rows if r["arch"] == "A1_MLP"]
     fig, axes = plt.subplots(1, 2, figsize=(6.6, 2.8))
     ax = axes[0]
     for tgt, c, lab in (("psi", C["blue"], "max over loading steps (psi)"),
@@ -179,12 +183,14 @@ def fig03_curves(rows):
     ax.set_xscale("log"); ax.invert_xaxis(); ax.set_xlim(3e-2, 7e-3)
     ax.set_xlabel("$\\alpha$ (zoom on the crossing)"); ax.set_ylabel("coverage of the maximum")
     panel(ax, "(b)")
-    handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", ncol=2, fontsize=6, frameon=False, bbox_to_anchor=(0.5, 0.01))
-    fig.tight_layout(rect=(0, 0.10, 1, 1)); save(fig, "fig03_coverage_crossing")
+    axes[0].legend(loc="lower right", fontsize=6, frameon=False)
+    fig.tight_layout(); save(fig, "fig03_coverage_crossing")
 
 
 def fig05_width(rows):
+    # the text quotes the reference architecture (five-seed mean with the seed s.d.),
+    # so the curve and the quoted numbers must come from the same subset
+    rows = [r for r in rows if r["arch"] == "A1_MLP"]
     fig, axes = plt.subplots(1, 2, figsize=(6.6, 2.6))
     ax = axes[0]
     styles = [("psi", "max", C["blue"], "max psi"), ("dispY", "max", C["red"], "max dispY"),
@@ -198,8 +204,10 @@ def fig05_width(rows):
             xs.append(a); ms.append(m); ss.append(s)
         ax.errorbar(xs, ms, yerr=ss, fmt="o-", color=c, label=lab, capsize=1.5, elinewidth=0.7)
     ax.axhline(1.0, ls="--", color="#444444", lw=0.8)
-    ax.set_xscale("log"); ax.invert_xaxis(); ax.set_xlim(0.6, 8e-5); ax.set_xlabel("field level $\\alpha$ (tighter to the right)"); ax.set_ylabel("width ratio (propagated / direct)")
-    ax.legend(loc="upper right", ncol=2); panel(ax, "(a)")
+    ax.set_xscale("log"); ax.set_yscale("log"); ax.invert_xaxis(); ax.set_xlim(0.6, 8e-5)
+    ax.set_xlabel("field level $\\alpha$ (tighter to the right)")
+    ax.set_ylabel("width ratio, propagated / direct (log)")
+    ax.legend(loc="lower right", ncol=2); panel(ax, "(a)")
     ax = axes[1]
     for tgt, c, lab in (("psi", C["blue"], "max psi"), ("dispY", C["red"], "max dispY")):
         xs, ys = [], []
@@ -209,12 +217,15 @@ def fig05_width(rows):
             xs.append(np.mean([r["width_ratio"] for r in sel])); ys.append(np.mean([r["prop"] for r in sel]))
         ax.plot(xs, ys, "o-", color=c, label=lab)
     ax.axhline(0.90, ls="--", color="#444444", lw=0.8)
-    ax.set_xlabel("width ratio"); ax.set_ylabel("coverage of the maximum")
+    ax.set_xscale("log")
+    ax.set_xlabel("width ratio (log)"); ax.set_ylabel("coverage of the maximum")
     ax.legend(loc="lower right"); panel(ax, "(b)")
     fig.tight_layout(); save(fig, "fig05_width_frontier")
 
 
 def fig06_twodef(rows):
+    # same reason as fig05: the text quotes the ratio of these two curves
+    rows = [r for r in rows if r["arch"] == "A1_MLP"]
     fig, ax = plt.subplots(figsize=(3.4, 2.6))
     sel = [r for r in rows if r["target"] == "dispY" and r["functional"] == "max"]
     for key, c, lab in (("prop", C["blue"], "QoI, propagated"), ("joint", C["orange"], "simultaneous, all sites")):
@@ -226,7 +237,7 @@ def fig06_twodef(rows):
         ax.fill_between(xs, np.array(ms) - ss, np.array(ms) + ss, color=c, alpha=0.18, lw=0)
     ax.axhline(0.90, ls="--", color="#444444", lw=0.8)
     ax.set_xscale("log"); ax.invert_xaxis(); ax.set_xlim(0.6, 8e-5); ax.set_xlabel("field level $\\alpha$ (tighter to the right)"); ax.set_ylabel("coverage")
-    ax.legend(loc="center right"); fig.tight_layout(); save(fig, "fig06_two_definitions")
+    ax.legend(loc="lower right"); fig.tight_layout(); save(fig, "fig06_two_definitions")
 
 
 def fig07_kappa(rows):
@@ -252,6 +263,9 @@ def fig07_kappa(rows):
         m, s = mean_sd(v); xs.append(a); ms.append(m); ss.append(s)
     if xs:
         ax.errorbar(xs, ms, yerr=ss, fmt="o-", color=C["red"], capsize=1.5)
+        # m_eff is negative where the field interval over-covers, so the lower bars
+        # must not be clipped at zero
+        ax.set_ylim(bottom=float(np.min(np.array(ms) - np.array(ss))) - 0.02)
         ax.set_xscale("log"); ax.invert_xaxis(); ax.set_xlim(0.6, 8e-5); ax.set_xlabel("field level $\\alpha$ (tighter to the right)"); ax.set_ylabel("$m_{\\rm eff}(\\alpha)$")
     else:
         ax.text(0.5, 0.5, "no level below the saturation cut", ha="center", va="center", transform=ax.transAxes)
@@ -302,32 +316,9 @@ def fig08_arch(rows):
     fig.tight_layout(); save(fig, "fig08_architecture")
 
 
-def fig14_uncertainty():
-    rows = read_csv(_first(os.path.join(E6, "e6_v3_gap_ci.csv"),
-                           os.path.join(OUT, "gap_ci.csv")))
-    if not rows:
-        print("no gap CI csv; skipping fig14"); return
-    cases = []
-    for r in rows:
-        c = r.get("case") or r.get("run") or (r.get("arch", "") + " " + r.get("target", "")).strip()
-        if c and c not in cases:
-            cases.append(c)
-    fig, ax = plt.subplots(figsize=(3.6, 2.5))
-    for i, c in enumerate(cases):
-        sel = [r for r in rows if (r.get("case") or r.get("run") or (r.get("arch", "") + " " + r.get("target", "")).strip()) == c]
-        r = sel[0]
-        pt = fl(r.get("gap", r.get("gap_pp", "nan")))
-        lo = fl(r.get("test_lo", r.get("gap_ci_lo", r.get("ci_lo", "nan"))))
-        hi = fl(r.get("test_hi", r.get("gap_ci_hi", r.get("ci_hi", "nan"))))
-        lo2 = fl(r.get("total_lo", r.get("gap_total_ci_lo", "nan")))
-        hi2 = fl(r.get("total_hi", r.get("gap_total_ci_hi", "nan")))
-        ax.plot([lo2, hi2], [i, i], "-", color="#333333", lw=1.0)
-        ax.plot([lo, hi], [i, i], "-", color=C["red"], lw=2.2)
-        ax.plot(pt, i, "o", color="#333333", ms=3)
-    ax.axvline(0, ls=":", color="#999999", lw=0.8)
-    ax.set_yticks(range(len(cases))); ax.set_yticklabels(cases)
-    ax.set_xlabel("coverage gap (pp)")
-    fig.tight_layout(); save(fig, "fig14_uncertainty")
+# fig14 (two panels, as the caption describes) is produced by make_figs_layout.py;
+# an earlier single-panel version here silently overwrote it and, being 3.6 in wide,
+# was then scaled up by the 1.0\linewidth inclusion.
 
 
 def main():
@@ -349,7 +340,6 @@ def main():
     run("fig06_two_definitions", fig06_twodef)
     run("fig07_kappa", fig07_kappa)
     run("fig08_architecture", fig08_arch)
-    run("fig14_uncertainty", fig14_uncertainty)
 
 
 if __name__ == "__main__":

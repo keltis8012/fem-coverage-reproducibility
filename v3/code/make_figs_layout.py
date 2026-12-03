@@ -108,7 +108,7 @@ def fig09():
     ax.axhline(0.90, color="#444444", ls=":", lw=0.8)
     ax.set_xscale("log"); ax.invert_xaxis(); ax.set_ylim(-0.02, 1.02)
     ax.set_xlabel("field level $\\alpha$"); ax.set_ylabel("coverage")
-    ax.legend(loc="lower left", ncol=2, handlelength=1.0); tag(ax, "(b)")
+    ax.legend(loc="lower right", ncol=1, handlelength=1.0); tag(ax, "(b)")
     # (c) psi thinning
     ax = axes[2]
     for mm, c, lab in ((13, C["blue"], "$m=13$"), (7, C["red"], "$m=7$")):
@@ -122,7 +122,7 @@ def fig09():
     ax.axhline(0.90, color="#444444", ls=":", lw=0.8)
     ax.set_xscale("log"); ax.invert_xaxis(); ax.set_ylim(0.4, 1.02)
     ax.set_xlabel("field level $\\alpha$"); ax.set_ylabel("coverage of the maximum")
-    ax.legend(loc="lower left"); tag(ax, "(c)")
+    ax.legend(loc="lower right"); tag(ax, "(c)")
     fig.tight_layout(); save(fig, "fig09_resolution")
 
 
@@ -199,7 +199,7 @@ def fig11():
     ax.axhline(0.90, color="#444444", ls=":", lw=0.8)
     ax.set_xscale("log"); ax.invert_xaxis()
     ax.set_xlabel("field level $\\alpha$ (Darcy)"); ax.set_ylabel("coverage")
-    ax.legend(loc="lower left"); tag(ax, "(b)")
+    ax.legend(loc="lower right"); tag(ax, "(b)")
     fig.tight_layout(); save(fig, "fig11_external")
 
 
