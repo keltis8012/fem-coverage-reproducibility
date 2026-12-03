@@ -46,3 +46,7 @@ v3/audit/benchmark/
 v3/RELEASE_STATUS.md
 v3/supp.txt
 v3/*_text.txt
+
+# v2 leftovers that render paper content
+tables/Supplementary_Tables.*
+figures/source/preview.*
